@@ -3,26 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>
-// First-time visitors land on the playable portfolio at play/. It sets mk-seen-game, so after one visit
-// (or when arriving from another page of this site, or via a #section link) the homepage shows as normal.
-(function () {
-  try {
-    if (localStorage.getItem('mk-seen-game') || location.hash) return;
-    if (document.referrer && new URL(document.referrer).origin === location.origin) return;
-    if (/bot|crawl|spider|slurp|facebookexternalhit|lighthouse/i.test(navigator.userAgent)) return;
-    document.documentElement.style.visibility = 'hidden';
-    location.replace('play/');
-  } catch (e) { /* storage blocked: show the homepage */ }
-})();
-</script>
 <title>Mahfudh Khoiri Amran — UI/UX &amp; Product Designer</title>
 <meta name="description" content="Mahfudh Khoiri Amran is a product designer based in Medan, Indonesia, shipping web and mobile UI for a Kuala Lumpur software house and independent Islamic-tech products.">
 <meta name="theme-color" content="#0c0c0e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Onest:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=r3-7">
+<link rel="stylesheet" href="styles.css?v=r3-14">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="is-home">
@@ -81,13 +68,13 @@
 <section class="work-intro" id="work" data-bg="#0c0c0e" data-accent="#9db4ff">
   <div class="wrap">
     <p class="eyebrow" data-reveal>Selected work</p>
-    <h2 class="display" data-reveal><span class="sr-only">Eight products, eight different worlds.</span><span class="lines" aria-hidden="true"><span class="w"><span>Eight</span></span> <span class="w"><span>products,</span></span> <span class="w"><span>eight</span></span> <span class="w"><span>different</span></span> <span class="w"><span>worlds.</span></span> </span></h2>
+    <h2 class="display" data-reveal><span class="sr-only">Three products, three different worlds.</span><span class="lines" aria-hidden="true"><span class="w"><span>Three</span></span> <span class="w"><span>products,</span></span> <span class="w"><span>three</span></span> <span class="w"><span>different</span></span> <span class="w"><span>worlds.</span></span> </span></h2>
     <p class="lede" data-reveal>Each one shipped end to end: research, wireframes, UI, and a working build or live product on the other side.</p>
   </div>
 </section>
 
 <div class="work">
-  <nav class="work-index" aria-label="Projects"><p class="eyebrow">Index</p><ol><li><a href="#p-riverlens" data-index-link="0"><span>01</span>RiverLens</a></li><li><a href="#p-arafa" data-index-link="1"><span>02</span>Arafa</a></li><li><a href="#p-seda" data-index-link="2"><span>03</span>SEDA</a></li><li><a href="#p-napz" data-index-link="3"><span>04</span>NapzBox</a></li><li><a href="#p-noorcoffee" data-index-link="4"><span>05</span>TheNoor &amp; NoorCoffee</a></li><li><a href="#p-alafasy" data-index-link="5"><span>06</span>Alafasy</a></li><li><a href="#p-ommri" data-index-link="6"><span>07</span>Ommri</a></li><li><a href="#p-thenoor" data-index-link="7"><span>08</span>TheNoor</a></li></ol></nav>
+  <nav class="work-index" aria-label="Projects"><p class="eyebrow">Index</p><ol><li><a href="#p-riverlens" data-index-link="0"><span>01</span>RiverLens</a></li><li><a href="#p-alafasy" data-index-link="1"><span>02</span>Alafasy</a></li><li><a href="#p-jale" data-index-link="2"><span>03</span>Jale</a></li></ol></nav>
   <section class="project" id="p-riverlens" data-bg="#0b1a36" data-accent="#6d93ff" data-index="0">
   <div class="wrap project-grid">
     <div class="project-text">
@@ -104,74 +91,10 @@
     </div></a>
   </div>
 </section>
-<section class="project is-flip" id="p-arafa" data-bg="#07352a" data-accent="#35e0a5" data-index="1">
+<section class="project is-mobile is-flip" id="p-alafasy" data-bg="#0d2f5c" data-accent="#82caff" data-index="1">
   <div class="wrap project-grid">
     <div class="project-text">
-      <p class="project-num" data-reveal><span>02</span><i></i>Concept</p>
-      <h3 class="project-name" data-reveal><a href="case-arafa.html">Arafa</a></h3>
-      <p class="project-tag" data-reveal>a structured way to save for Umrah</p>
-      <p class="project-desc" data-reveal>A savings and booking platform helping Muslim families plan Umrah with transparent, Shariah-compliant packages.</p>
-      <div data-reveal><ul class="chips"><li>Fintech</li><li>Islamic finance</li></ul></div>
-      <a class="pill pill-paper project-cta" href="case-arafa.html" data-reveal data-magnetic>View case study <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-    <a class="project-media" href="case-arafa.html" data-cursor-text="View" aria-label="Arafa case study" style="view-transition-name: media-arafa"><div class="stack web" data-parallax-group>
-      <div class="browser br-back"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="browser-body"><img src="images/arafa-features.webp" width="1440" height="900" alt="Arafa secondary page" loading="lazy" decoding="async"></div></div>
-      <div class="browser br-front"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="browser-body"><img src="images/arafa-hero.webp" width="1440" height="900" alt="Arafa homepage hero with savings dashboard mockup" loading="lazy" decoding="async"></div></div>
-    </div></a>
-  </div>
-</section>
-<section class="project" id="p-seda" data-bg="#17205c" data-accent="#8fb0ff" data-index="2">
-  <div class="wrap project-grid">
-    <div class="project-text">
-      <p class="project-num" data-reveal><span>03</span><i></i>2023</p>
-      <h3 class="project-name" data-reveal><a href="case-seda.html">SEDA</a></h3>
-      <p class="project-tag" data-reveal>a training system for renewable energy</p>
-      <p class="project-desc" data-reveal>A five-role platform for Malaysia&#x27;s energy authority, from public course registration to admin reporting.</p>
-      <div data-reveal><ul class="chips"><li>Government</li><li>Freelance</li></ul></div>
-      <a class="pill pill-paper project-cta" href="case-seda.html" data-reveal data-magnetic>View case study <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-    <a class="project-media" href="case-seda.html" data-cursor-text="View" aria-label="SEDA case study" style="view-transition-name: media-seda"><div class="stack web" data-parallax-group>
-      <div class="browser br-back"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="browser-body"><img src="images/seda-admin-dashboard.webp" width="1440" height="1080" alt="SEDA secondary page" loading="lazy" decoding="async"></div></div>
-      <div class="browser br-front"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="browser-body"><img src="images/seda-public-dashboard.webp" width="1443" height="897" alt="SEDA STAR public portal with training statistics and a course calendar" loading="lazy" decoding="async"></div></div>
-    </div></a>
-  </div>
-</section>
-<section class="project is-flip" id="p-napz" data-bg="#4a2a0e" data-accent="#ffb54d" data-index="3">
-  <div class="wrap project-grid">
-    <div class="project-text">
-      <p class="project-num" data-reveal><span>04</span><i></i>2024</p>
-      <h3 class="project-name" data-reveal><a href="case-napz.html">NapzBox</a></h3>
-      <p class="project-tag" data-reveal>self-check-in for a smart pod hotel</p>
-      <p class="project-desc" data-reveal>A booking platform for Malaysia&#x27;s first smart pod hotel, from room search through to self-check-in.</p>
-      <div data-reveal><ul class="chips"><li>Hospitality</li><li>Freelance</li></ul></div>
-      <a class="pill pill-paper project-cta" href="case-napz.html" data-reveal data-magnetic>View case study <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-    <a class="project-media" href="case-napz.html" data-cursor-text="View" aria-label="NapzBox case study" style="view-transition-name: media-napz"><div class="stack web" data-parallax-group>
-      <div class="browser br-back"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="browser-body"><img src="images/napz-about.webp" width="1440" height="1250" alt="NapzBox secondary page" loading="lazy" decoding="async"></div></div>
-      <div class="browser br-front"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="browser-body"><img src="images/napz-home.webp" width="1440" height="897" alt="NapzBox homepage hero with a live-style booking widget" loading="lazy" decoding="async"></div></div>
-    </div></a>
-  </div>
-</section>
-<section class="project" id="p-noorcoffee" data-bg="#5e1339" data-accent="#ff7cb8" data-index="4">
-  <div class="wrap project-grid">
-    <div class="project-text">
-      <p class="project-num" data-reveal><span>05</span><i></i>2022–25</p>
-      <h3 class="project-name" data-reveal><a href="case-noorcoffee.html">TheNoor &amp; NoorCoffee</a></h3>
-      <p class="project-tag" data-reveal>one company&#x27;s website and its coffee sub-brand</p>
-      <p class="project-desc" data-reveal>The marketing site for TheNoor, plus NoorCoffee, its franchise sub-brand, complete with a cafe-partner application flow.</p>
-      <div data-reveal><ul class="chips"><li>Marketing site</li><li>Freelance</li></ul></div>
-      <a class="pill pill-paper project-cta" href="case-noorcoffee.html" data-reveal data-magnetic>View case study <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-    <a class="project-media" href="case-noorcoffee.html" data-cursor-text="View" aria-label="TheNoor &amp; NoorCoffee case study" style="view-transition-name: media-noorcoffee"><div class="stack web" data-parallax-group>
-      <div class="browser br-back"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="browser-body"><img src="images/thenoor-web-about.webp" width="1200" height="1458" alt="TheNoor &amp; NoorCoffee secondary page" loading="lazy" decoding="async"></div></div>
-      <div class="browser br-front"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="browser-body"><img src="images/thenoor-web-hero.webp" width="1920" height="1272" alt="TheNoor website homepage hero, The Awesome Lifestyle Muslim App" loading="lazy" decoding="async"></div></div>
-    </div></a>
-  </div>
-</section>
-<section class="project is-mobile is-flip" id="p-alafasy" data-bg="#0d2f5c" data-accent="#82caff" data-index="5">
-  <div class="wrap project-grid">
-    <div class="project-text">
-      <p class="project-num" data-reveal><span>06</span><i></i>2025</p>
+      <p class="project-num" data-reveal><span>02</span><i></i>2025</p>
       <h3 class="project-name" data-reveal><a href="case-alafasy.html">Alafasy</a></h3>
       <p class="project-tag" data-reveal>an all-in-one companion for daily Islamic practice</p>
       <p class="project-desc" data-reveal>A prayer-times, Qur&#x27;an, and dhikr companion app shipped as part of RiverLens&#x27; product lineup, live on the App Store, Play Store, and AppGallery with adaptive sky-toned theming that shifts with the time of day.</p>
@@ -185,41 +108,35 @@
     </div></a>
   </div>
 </section>
-<section class="project is-mobile" id="p-ommri" data-bg="#6e1a18" data-accent="#ff8a73" data-index="6">
+<section class="project" id="p-jale" data-bg="#1b1356" data-accent="#66d18b" data-index="2">
   <div class="wrap project-grid">
     <div class="project-text">
-      <p class="project-num" data-reveal><span>07</span><i></i>2025</p>
-      <h3 class="project-name" data-reveal><a href="case-ommri.html">Ommri</a></h3>
-      <p class="project-tag" data-reveal>Badal Umrah, performed on your behalf, verified end to end</p>
-      <p class="project-desc" data-reveal>A two-sided marketplace connecting customers who&#x27;ve booked a Badal Umrah package with verified performers in Mecca, with GPS-tracked rituals and recorded proof at every step.</p>
-      <div data-reveal><ul class="chips"><li>Mobile app</li><li>Two-sided marketplace</li></ul></div>
-      <a class="pill pill-paper project-cta" href="case-ommri.html" data-reveal data-magnetic>View case study <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <p class="project-num" data-reveal><span>03</span><i></i>2026</p>
+      <h3 class="project-name" data-reveal><a href="case-jale.html">Jale</a></h3>
+      <p class="project-tag" data-reveal>a navigation app where drivers look out for each other</p>
+      <p class="project-desc" data-reveal>A redesign of the marketing site for an iPhone navigation app for Malaysian roads, with live phone demos, a full features page, and light and dark themes.</p>
+      <div data-reveal><ul class="chips"><li>Website</li><li>RiverLens</li><li>Navigation</li></ul></div>
+      <a class="pill pill-paper project-cta" href="case-jale.html" data-reveal data-magnetic>View case study <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
-    <a class="project-media" href="case-ommri.html" data-cursor-text="View" aria-label="Ommri case study" style="view-transition-name: media-ommri"><div class="stack phones" data-parallax-group>
-      <div class="phone ph ph-back"><img src="images/ommri-marketplace-packages.webp" width="865" height="1800" alt="Ommri screen" loading="lazy" decoding="async"></div>
-      <div class="ph ph-front"><img src="images/ommri-homepage-mockup.webp" width="863" height="1800" alt="Ommri shown in an iPhone frame" loading="lazy" decoding="async"></div>
-      <div class="phone ph ph-side"><img src="images/ommri-tracking-taskdetail.webp" width="865" height="1800" alt="Ommri screen" loading="lazy" decoding="async"></div>
-    </div></a>
-  </div>
-</section>
-<section class="project is-mobile is-flip" id="p-thenoor" data-bg="#46133c" data-accent="#f184d6" data-index="7">
-  <div class="wrap project-grid">
-    <div class="project-text">
-      <p class="project-num" data-reveal><span>08</span><i></i>2022–25</p>
-      <h3 class="project-name" data-reveal><a href="case-thenoor.html">TheNoor</a></h3>
-      <p class="project-tag" data-reveal>a Muslim lifestyle app built around daily habits</p>
-      <p class="project-desc" data-reveal>An all-in-one Islamic lifestyle app bundling prayer tools, an AI-powered Qur&#x27;an memorization checker, mood-based wellness, and a membership tier that layers in donation and Takaful insurance.</p>
-      <div data-reveal><ul class="chips"><li>Mobile app</li><li>Freelance</li><li>Muslim lifestyle</li></ul></div>
-      <a class="pill pill-paper project-cta" href="case-thenoor.html" data-reveal data-magnetic>View case study <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-    <a class="project-media" href="case-thenoor.html" data-cursor-text="View" aria-label="TheNoor case study" style="view-transition-name: media-thenoor"><div class="stack phones" data-parallax-group>
-      <div class="phone ph ph-back"><img src="images/thenoor-dashboard-2.webp" width="375" height="812" alt="TheNoor screen" loading="lazy" decoding="async"></div>
-      <div class="ph ph-front"><img src="images/thenoor-mockup.webp" width="863" height="1800" alt="TheNoor shown in an iPhone frame" loading="lazy" decoding="async"></div>
-      <div class="phone ph ph-side"><img src="images/thenoor-verses.webp" width="576" height="1212" alt="TheNoor screen" loading="lazy" decoding="async"></div>
+    <a class="project-media" href="case-jale.html" data-cursor-text="View" aria-label="Jale case study" style="view-transition-name: media-jale"><div class="stack web" data-parallax-group>
+      <div class="browser br-back"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="browser-body"><img src="images/jale-features-hero.webp" width="1920" height="1200" alt="Jale features page" loading="lazy" decoding="async"></div></div>
+      <div class="browser br-front"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="browser-body"><img src="images/jale-hero.webp" width="1920" height="1200" alt="Jale website hero with a driving phone and speedometer" loading="lazy" decoding="async"></div></div>
     </div></a>
   </div>
 </section>
 </div>
+
+<section class="seeall" id="all-products" data-bg="#0c0c0e" data-accent="#9db4ff">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-reveal>More work</p>
+      <h2 class="display" data-reveal><span class="sr-only">Eleven more products to see.</span><span class="lines" aria-hidden="true"><span class="w"><span>Eleven</span></span> <span class="w"><span>more</span></span> <span class="w"><span>products</span></span> <span class="w"><span>to</span></span> <span class="w"><span>see.</span></span> </span></h2>
+      <p class="lede" data-reveal>Government platforms, a smart hotel, a clinic, a football club and a tuition app. Shipped client work comes with a full case study. Work still in progress shows four screens.</p>
+    </div>
+    <ul class="chips" data-reveal><li>Arafa</li><li>SEDA</li><li>NapzBox</li><li>TheNoor &amp; NoorCoffee</li><li>Ommri Badal Umrah</li><li>TheNoor</li><li>Ommri Care</li><li>Ommri Care Admin</li><li>SiberGuru</li><li>Tawfir</li><li>KL City</li></ul>
+    <a class="pill pill-paper" href="products.html" data-reveal data-magnetic>See all products <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</section>
 
 <section class="exp" data-bg="#0c0c0e" data-accent="#9db4ff">
   <div class="wrap">
@@ -302,6 +219,6 @@
   <button type="button" class="viewer-nav viewer-prev" data-lb-prev aria-label="Previous screen">←</button>
   <button type="button" class="viewer-nav viewer-next" data-lb-next aria-label="Next screen">→</button>
 </dialog>
-<script src="script.js?v=r3-7" defer></script>
+<script src="script.js?v=r3-14" defer></script>
 </body>
 </html>
