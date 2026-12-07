@@ -7,19 +7,15 @@
   const EMAIL = 'mahfudhkhoiri2906@gmail.com';
   const pad = n => String(n).padStart(2, '0');
 
-  // ---------- Rooms: the page repaints to the colour of whatever sits at the middle of the screen ----------
-  const theme = $('meta[name="theme-color"]');
-  const rooms = $$('[data-bg]');
-  const paint = el => {
-    root.style.setProperty('--bg', el.dataset.bg);
-    root.style.setProperty('--accent', el.dataset.accent);
-    theme?.setAttribute('content', el.dataset.bg);
-  };
-  if ('IntersectionObserver' in window) {
-    const rio = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) paint(en.target); }),
-      { rootMargin: '-40% 0px -60% 0px' });
-    rooms.forEach(r => rio.observe(r));
-  }
+  // ---------- Rooms: each product slab carries its own brand colour; the page itself stays pearl ----------
+  // Slabs read data-bg / data-accent into --room / --accent. Pearl sections that carry a brand (case bodies) use the deep brand colour as their accent.
+  const SLAB = '.project, .case-hero, .next, .scene.explore, .cta, .foot';
+  $$('[data-bg]').forEach(el => {
+    el.style.setProperty('--room', el.dataset.bg);
+    if (el.matches(SLAB)) el.style.setProperty('--accent', el.dataset.accent);
+    else if (el.matches('.case-body')) el.style.setProperty('--accent', el.dataset.bg);
+  });
+  $('meta[name="theme-color"]')?.setAttribute('content', '#f3f4f7');
 
   // ---------- Header: solid once scrolled, tucks away while reading down ----------
   const top = $('[data-top]');
@@ -176,12 +172,8 @@
       row.addEventListener('pointerenter', () => {
         pimg.src = row.dataset.preview;
         preview.classList.add('is-on');
-        paint({ dataset: { bg: row.dataset.room, accent: row.dataset.roomAccent } });
       });
-      row.addEventListener('pointerleave', () => {
-        preview.classList.remove('is-on');
-        paint(row.closest('[data-bg]'));
-      });
+      row.addEventListener('pointerleave', () => preview.classList.remove('is-on'));
       row.addEventListener('pointermove', e => { preview.style.left = `${e.clientX + 170}px`; preview.style.top = `${e.clientY}px`; });
     });
   }
