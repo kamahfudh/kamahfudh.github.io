@@ -249,6 +249,39 @@
     sx = null;
   });
 
+  // ---------- Drifting gallery: moves right to left, stops under the pointer. Touch and reduced motion keep the plain scroller ----------
+  if (fine && !reduce && 'IntersectionObserver' in window) $$('[data-drift]').forEach(gal => {
+    const shots = $$('.shot', gal);
+    const track = document.createElement('div');
+    track.className = 'drift-track';
+    track.append(...shots);
+    shots.forEach(shot => {
+      const copy = shot.cloneNode(true);
+      copy.removeAttribute('data-shot'); // keeps the viewer's count to the real screens
+      copy.tabIndex = -1;
+      copy.setAttribute('aria-hidden', 'true');
+      copy.addEventListener('click', () => shot.click());
+      track.append(copy);
+    });
+    gal.append(track);
+    gal.classList.add('is-drifting', 'is-away');
+    // Keyboard focus can land on a screen that has drifted out of view: bring it to the left edge.
+    track.addEventListener('focusin', e => {
+      if (!e.target.matches(':focus-visible')) return;
+      const g = gal.getBoundingClientRect();
+      const r = e.target.getBoundingClientRect();
+      if (r.left >= g.left && r.right <= g.right) return;
+      const anim = track.getAnimations()[0];
+      const { duration } = anim.effect.getComputedTiming();
+      const left = Math.max(0, e.target.offsetLeft - track.offsetLeft - g.width * 0.06);
+      anim.currentTime = duration * left / (track.offsetWidth / 2);
+    });
+    new IntersectionObserver(([en]) => {
+      gal.classList.toggle('is-away', !en.isIntersecting);
+      if (en.isIntersecting) $$('img', track).forEach(i => { i.loading = 'eager'; });
+    }, { rootMargin: '200px 0px' }).observe(gal);
+  });
+
   // ---------- Contact: opens a prefilled email ----------
   const contact = $('#contact-form');
   if (contact) {

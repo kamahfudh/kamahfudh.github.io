@@ -329,6 +329,11 @@ ul, ol { padding: 0; list-style: none; }
 .shots.n4.is-tall { max-width: 1160px; margin-inline: auto; }
 .shots.gallery { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 16px; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
 .shots.gallery .shot { flex: 0 0 min(230px, 58vw); scroll-snap-align: start; }
+/* Drifting gallery: script.js doubles the set, so moving by half the track loops without a seam. */
+.shots.gallery.is-drifting { display: block; overflow: clip; padding: 10px 0 70px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.drift-track { display: flex; align-items: flex-start; gap: 18px; width: max-content; padding-right: 18px; animation: drift 110s linear infinite; }
+.drift-track:has(.shot:hover), .is-drifting:has(:focus-visible) .drift-track, .is-drifting.is-away .drift-track { animation-play-state: paused; }
+@keyframes drift { to { transform: translateX(-50%); } }
 .shot { display: block; width: 100%; padding: 0; overflow: hidden; border-radius: 16px; background: #0a0d18; cursor: zoom-in; box-shadow: 0 40px 70px -40px rgba(10, 14, 40, .6); transition: transform .7s var(--ease); }
 .shot img { width: 100%; transition: transform 1.2s var(--ease); }
 .shot:hover { transform: translateY(-6px); }
