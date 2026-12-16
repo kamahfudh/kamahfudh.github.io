@@ -1,0 +1,151 @@
+/* Zenith showcase (zenith.html). Sits on top of styles.css; its classes start with z-.
+   The pill is made of real captures of the app. --u is one unit of the app's own layout, so the pill, its tabs and the taskbar keep their true proportions. */
+@property --w { syntax: '<number>'; inherits: true; initial-value: 663.3; }
+@property --h { syntax: '<number>'; inherits: true; initial-value: 250; }
+@property --ca { syntax: '<color>'; inherits: true; initial-value: #7c63d8; }
+@property --cb { syntax: '<color>'; inherits: true; initial-value: #1d1641; }
+@property --cc { syntax: '<color>'; inherits: true; initial-value: #cfc1ff; }
+
+.is-zenith ::selection { background: #7c63d8; color: #fff; }
+.z-hero { padding: clamp(96px, 11vh, 124px) 0 clamp(28px, 3vw, 44px); }
+.z-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px clamp(28px, 5vw, 88px); align-items: end; }
+.z-hero .case-title { margin-top: 10px; font-size: clamp(72px, 9vw, 132px); }
+.z-hero .z-wide { margin-top: clamp(16px, 1.8vw, 26px); }
+.z-lead { display: grid; gap: 22px; padding-bottom: 14px; }
+.z-tag { font: 400 clamp(21px, 1.9vw, 28px)/1.25 var(--f-display); letter-spacing: -.025em; max-width: 24ch; text-wrap: balance; }
+.z-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.pill:hover .z-down { transform: translateY(2px); }
+.z-wide { width: min(1400px, 100% - 2 * clamp(10px, 2.4vw, 40px)); margin: clamp(24px, 3vw, 44px) auto 0; }
+
+/* ---------- The screen: hills under a sky in Zenith's own colours ---------- */
+[data-phase="lilac"] { --ca: #6a54bd; --cb: #17113a; --cc: #e3a3bd; --sx: 1180px; --sy: 420px; }
+[data-phase="dawn"] { --ca: #a8668f; --cb: #35295f; --cc: #ffb8a8; --sx: 300px; --sy: 520px; }
+[data-phase="day"] { --ca: #3a8fe2; --cb: #123a6b; --cc: #a8d8ff; --sx: 1120px; --sy: 130px; }
+[data-phase="golden"] { --ca: #b86a4c; --cb: #4d2541; --cc: #ffca86; --sx: 1330px; --sy: 400px; }
+[data-phase="dusk"] { --ca: #7a3f7d; --cb: #20174a; --cc: #f7aed4; --sx: 1430px; --sy: 590px; }
+[data-phase="night"] { --ca: #262a66; --cb: #090b22; --cc: #5a5fae; --sx: 1260px; --sy: 170px; }
+.z-screen, .z-band { transition: --ca 1.1s var(--ease-io), --cb 1.1s var(--ease-io), --cc 1.1s var(--ease-io); }
+.z-sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.z-sky .k0 { stop-color: var(--cb); }
+.z-sky .k1 { stop-color: var(--ca); }
+.z-sky .k2, .z-sky .kg { stop-color: var(--cc); }
+.z-sky .disc { fill: color-mix(in oklab, var(--cc) 45%, #fff); }
+.z-sun { transform: translate(var(--sx), var(--sy)); transition: transform 1.4s var(--ease-io); }
+.z-sky .r1 { fill: color-mix(in oklab, var(--ca) 62%, var(--cc)); }
+.z-sky .r2 { fill: color-mix(in oklab, var(--ca) 82%, var(--cb)); }
+.z-sky .r3 { fill: color-mix(in oklab, var(--ca) 40%, var(--cb)); }
+.z-sky .r4 { fill: color-mix(in oklab, var(--cb) 88%, #000); }
+.z-screen { --units: 1180; container-type: inline-size; position: relative; aspect-ratio: 16 / 8.2; overflow: hidden; border: 10px solid #0a0d18; border-radius: clamp(20px, 2.2vw, 30px); background: #0a0d18; box-shadow: var(--shadow-dev); }
+.z-screen > * { --u: calc(100cqw / var(--units)); }
+
+/* ---------- The pill: one shape that grows and shrinks, as the app does ---------- */
+.z-drop { position: absolute; left: 0; right: 0; top: calc(8 * var(--u)); display: flex; justify-content: center; pointer-events: none; filter: drop-shadow(0 calc(12 * var(--u)) calc(16 * var(--u)) rgba(6, 4, 24, .5)); }
+.z-shell { --w: 663.3; --h: 250; position: relative; flex: none; width: calc(663.3 * var(--u)); height: calc(250 * var(--u)); pointer-events: auto;
+  background: linear-gradient(#2b2258, #0b0918 60%);
+  clip-path: inset(0 calc((663.3 - var(--w)) / 2 * var(--u)) calc((250 - var(--h)) * var(--u)) round calc(min(var(--h) / 2, 40) * var(--u)));
+  transition: --w .62s cubic-bezier(.2, 1, .32, 1), --h .62s cubic-bezier(.2, 1, .32, 1); }
+.z-view { position: absolute; top: 0; left: calc((663.3 - var(--vw)) / 2 * var(--u)); width: calc(var(--vw) * var(--u)); max-width: none; height: auto; opacity: 0; filter: blur(6px); transition: opacity .22s, filter .22s; }
+.z-view.is-on { opacity: 1; filter: none; transition: opacity .4s .12s, filter .45s .12s; }
+.z-nav { position: absolute; left: 0; right: 0; bottom: calc(10 * var(--u)); height: calc(38 * var(--u)); display: flex; justify-content: center; }
+.z-nav button { flex: none; width: calc(35 * var(--u)); border-radius: calc(18 * var(--u)); transition: background-color .2s; }
+.z-nav button:hover { background: rgba(255, 255, 255, .12); }
+.z-nav button.is-on { width: calc(var(--on) * var(--u)); background: none; }
+.z-shell.no-nav .z-nav { display: none; }
+.z-bar { position: absolute; left: 50%; bottom: calc(12 * var(--u)); width: calc(720 * var(--u)); max-width: none; transform: translateX(-50%); filter: drop-shadow(0 calc(8 * var(--u)) calc(12 * var(--u)) rgba(6, 4, 24, .45)); }
+/* The line about the view: a caption in the display face, so it never reads as more tabs. */
+.z-cap { margin: 26px auto 28px; padding: 0 16px; max-width: 1080px; min-height: 1.35em; text-align: center; font: 400 clamp(19px, 1.6vw, 23px)/1.35 var(--f-display); letter-spacing: -.02em; color: var(--fg); text-wrap: balance; }
+/* The tabs: one bar of their own. Where they don't all fit, the bar scrolls sideways. */
+.z-tabs { display: flex; gap: 2px; width: fit-content; max-width: 100%; margin-inline: auto; padding: 5px; border-radius: 999px; background: rgba(255, 255, 255, .08); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.z-tabs::-webkit-scrollbar { display: none; }
+.z-tabs button:focus-visible { outline-offset: -3px; border-radius: 999px; }
+.z-tabs button { flex: none; min-height: 40px; padding: 0 13px; border-radius: 999px; font-size: 14.5px; font-weight: 500; color: var(--fg-2); white-space: nowrap; transition: background-color .25s, color .25s; }
+.z-tabs button:hover { color: var(--fg); background: rgba(255, 255, 255, .1); }
+.z-tabs button[aria-pressed="true"] { background: #fff; color: #17113a; }
+
+/* ---------- Body ---------- */
+.z-two { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px clamp(32px, 6vw, 104px); align-items: start; }
+.z-two .h2 { max-width: 15ch; }
+.z-prose { display: grid; gap: 16px; color: var(--fg-2); font-size: clamp(17px, 1.3vw, 19px); max-width: 56ch; padding-top: 8px; }
+.z-prose .case-meta { margin-top: 14px; }
+.z-prose dd { color: var(--fg); }
+
+.z-closeup { --units: 900; aspect-ratio: 16 / 8; }
+.z-pane { position: absolute; left: 50%; top: 44%; width: calc(663.3 * var(--u)); height: calc(250 * var(--u)); transform: translate(-50%, -50%); }
+.z-shade, .z-blur, .z-face { position: absolute; inset: 0; border-radius: calc(40 * var(--u)); }
+.z-shade { box-shadow: 0 calc(16 * var(--u)) calc(30 * var(--u)) calc(-6 * var(--u)) rgba(6, 4, 24, .55); }
+.z-blur { opacity: 0; transition: opacity .5s; -webkit-backdrop-filter: blur(var(--blur, 22px)); backdrop-filter: blur(var(--blur, 22px)); }
+[data-surface="glass"] .z-blur, [data-surface="clear"] .z-blur, [data-surface="smoke"] .z-blur { opacity: 1; }
+.z-face { width: 100%; height: 100%; opacity: 0; transition: opacity .6s var(--ease-io); }
+.z-face.is-on { opacity: 1; }
+.z-ctl { position: absolute; left: 50%; bottom: clamp(14px, 2.6vw, 34px); transform: translateX(-50%); display: flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 999px; background: rgba(10, 8, 28, .78); color: #f4f6fc; font-size: 14.5px; white-space: nowrap; }
+.z-range { display: flex; align-items: center; gap: 16px; }
+.z-range[hidden] { display: none; }
+.z-range output { min-width: 6.2em; font-weight: 500; font-variant-numeric: tabular-nums; }
+.z-range input { -webkit-appearance: none; appearance: none; width: clamp(110px, 22vw, 300px); height: 28px; margin: 0; background: none; cursor: grab; }
+.z-range input:active { cursor: grabbing; }
+.z-range input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .34); }
+.z-range input::-moz-range-track { height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .34); }
+.z-range input::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -9px; border-radius: 50%; background: #fff; }
+.z-range input::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: #fff; }
+.z-range input:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 14px; }
+.z-swatches { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 22px; }
+.z-swatches button { flex: none; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px 0 9px; border-radius: 999px; font-size: 14.5px; font-weight: 500; color: var(--fg-2); transition: background-color .25s, color .25s; }
+.z-swatches i { width: 26px; height: 26px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(11, 11, 16, .14) inset; }
+.z-swatches button:hover { color: var(--fg); background: rgba(11, 11, 16, .06); }
+.z-swatches button[aria-pressed="true"] { background: var(--fg); color: var(--inv); }
+
+.z-band { position: relative; overflow: hidden; height: clamp(190px, 27vw, 380px); border-radius: var(--r-slab); display: flex; align-items: flex-end; justify-content: center; }
+.z-band img { position: relative; width: min(1000px, 92%); margin-bottom: clamp(18px, 2.4vw, 34px); filter: drop-shadow(0 16px 22px rgba(6, 4, 24, .5)); }
+.z-habits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 64px); margin-top: clamp(24px, 3vw, 44px); }
+.z-habits > div { padding: 18px 0 20px; border-bottom: 1px solid var(--line); }
+.z-habits dt { font-weight: 600; }
+.z-habits dd { margin-top: 2px; color: var(--fg-2); }
+
+.z-solo { max-width: 18ch; }
+.z-moments { display: grid; gap: clamp(44px, 5.6vw, 88px); margin-top: clamp(36px, 4.4vw, 68px); }
+.z-moment { display: grid; grid-template-columns: minmax(0, 663px) minmax(0, 1fr); gap: 24px clamp(28px, 5vw, 80px); align-items: center; }
+.z-moment img { width: calc(var(--mw, 663) / 663 * 100%); border-radius: 6.03% / 16%; justify-self: center; filter: drop-shadow(0 22px 26px rgba(20, 14, 60, .32)); }
+.z-moment img[src*="msg"] { border-radius: 7.5% / 22%; }
+.z-moment h3 { font: 500 clamp(24px, 2.1vw, 32px)/1.1 var(--f-display); letter-spacing: -.035em; }
+.z-moment p { margin-top: 10px; color: var(--fg-2); max-width: 42ch; }
+
+.z-get { padding: clamp(64px, 8vw, 120px) 0; }
+.z-get-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(32px, 6vw, 104px); align-items: end; }
+.z-get-h { font: 500 clamp(56px, 8vw, 112px)/.92 var(--f-display); letter-spacing: -.06em; align-self: start; }
+.z-steps { display: grid; gap: 16px; counter-reset: s; color: var(--fg-2); grid-row: span 2; }
+.z-steps li { counter-increment: s; position: relative; padding-left: 34px; max-width: 52ch; }
+.z-steps li::before { content: counter(s); position: absolute; left: 0; font-weight: 600; color: var(--accent); }
+.z-steps b { color: var(--fg); font-weight: 500; }
+.z-steps kbd { font: 500 13px/1 var(--f-text); padding: 4px 8px; border-radius: 7px; background: rgba(255, 255, 255, .14); color: var(--fg); }
+
+@media (max-width: 1100px) { .z-cap { min-height: 2.7em; max-width: 34em; } }
+@media (max-width: 900px) {
+  .z-hero .z-wide { margin-top: 32px; }
+  .z-head, .z-two, .z-get-in, .z-moment { grid-template-columns: minmax(0, 1fr); }
+  .z-lead { padding-bottom: 0; }
+  .z-two .h2, .z-solo { max-width: 20ch; }
+  .z-habits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .z-steps { grid-row: auto; }
+}
+@media (max-width: 760px) {
+  .z-cap { margin: 22px auto 24px; }
+  .z-screen { --units: 690; aspect-ratio: 1 / .86; border-width: 6px; }
+  .z-bar { width: calc(640 * var(--u)); }
+  .z-closeup { aspect-ratio: 1 / .82; }
+  .z-pane { top: 38%; }
+  .z-wide { width: calc(100% - 16px); }
+  .z-swatches { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding: 4px 12px; }
+  .z-swatches { width: 100%; }
+  .z-tabs button { min-height: 44px; }
+  .z-ctl { padding: 0 18px; }
+  .z-range { gap: 12px; }
+  .z-range output { min-width: 5.6em; }
+}
+@media (max-width: 480px) {
+  .z-cap { min-height: 4.05em; }
+  .z-habits { grid-template-columns: minmax(0, 1fr); }
+  .z-ctas .pill { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .z-shell, .z-view, .z-view.is-on, .z-face, .z-blur, .z-sun, .z-screen, .z-band { transition: none; }
+}

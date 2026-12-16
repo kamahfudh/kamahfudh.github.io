@@ -276,7 +276,8 @@ ul, ol { padding: 0; list-style: none; }
 .foot-links a { color: var(--fg-2); transition: color .25s; }
 .foot-links a:hover { color: var(--fg); }
 .foot-time { font-size: 15px; }
-.foot-mark { margin-top: 70px; text-align: center; font: 600 20vw/.8 var(--f-display); letter-spacing: -.07em; color: rgba(255, 255, 255, .06); white-space: nowrap; }
+/* Decorative: its glyph box spills up over the footer links, so it must never take clicks or selection. */
+.foot-mark { pointer-events: none; -webkit-user-select: none; user-select: none; margin-top: 70px; text-align: center; font: 600 20vw/.8 var(--f-display); letter-spacing: -.07em; color: rgba(255, 255, 255, .06); white-space: nowrap; }
 .foot-mark span { color: var(--accent); opacity: .6; }
 
 /* ---------- Case study ---------- */
@@ -468,6 +469,11 @@ ul, ol { padding: 0; list-style: none; }
 .t-ph:nth-child(3) { transform: translateY(8%) rotate(5deg); }
 .t-ph.framed { border: 0; border-radius: 0; background: none; box-shadow: none; aspect-ratio: auto; filter: drop-shadow(0 34px 34px rgba(0, 0, 0, .55)); }
 .t-ph.framed img { height: auto; }
+/* Zenith: the app's own panel, lying along the foot of its tile. */
+.t-pill { position: absolute; z-index: 1; right: clamp(22px, 4vw, 64px); bottom: -7%; width: min(64%, 840px); filter: drop-shadow(0 40px 50px rgba(0, 0, 0, .55)); transition: transform 1s var(--ease); }
+.t-pill img { width: 100%; border-radius: 6.03% / 16%; box-shadow: 0 0 0 1px rgba(207, 193, 255, .16); }
+.tile:hover .t-pill, .tile:focus-visible .t-pill { transform: translateY(-14%); }
+@media (max-width: 760px) { .t-pill { left: 14px; right: auto; width: 150%; } }
 @media (min-width: 1100px) { .s-12x4 .t-phones { left: 24%; right: 24%; } }
 .s-4x5 .t-ph { width: 31%; } .s-4x5 .t-ph:nth-child(2) { width: 37%; }
 .tile:hover .t-ph:nth-child(1), .tile:focus-visible .t-ph:nth-child(1) { transform: translate(-16%, -6%) rotate(-9deg); }
