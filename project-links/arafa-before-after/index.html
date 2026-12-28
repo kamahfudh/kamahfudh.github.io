@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arafa mockup: before and after</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#E9E5D8,#0A1814);--bar:#04120E;--ink:light-dark(#10231C,#EDE9DC);--mu:light-dark(#4F5E52,#A9B3A6);--g:#E7C98A;--line:light-dark(#D3CEBD,#1E302A);--pane:light-dark(#F4F1E8,#04120E)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{background:var(--bar);color:#F4F1E8;display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;padding:10px 16px}
+h1{font-size:17px;font-weight:500;margin:0;letter-spacing:-.01em;margin-right:auto}
+h1 span{color:var(--g)}
+.ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+label.sel{display:flex;align-items:center;gap:8px;font-size:13px;color:#C7D3BA}
+select{font:inherit;font-size:16px;color:#F4F1E8;background:#0F2A24;border:1px solid #2F5148;border-radius:10px;height:44px;padding:0 34px 0 12px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23E7C98A' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.seg{display:inline-flex;background:#0F2A24;border:1px solid #2F5148;border-radius:999px;padding:3px;gap:2px}
+.seg button{font:inherit;font-size:14px;border:0;background:transparent;color:#C7D3BA;border-radius:999px;min-height:36px;padding:0 14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--g);color:#04120E;font-weight:500}
+.tog{display:flex;align-items:center;gap:8px;font-size:14px;color:#C7D3BA;cursor:pointer;min-height:44px}
+.tog input{width:20px;height:20px;accent-color:var(--g);margin:0}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:12px;min-height:0}
+.pane{display:flex;flex-direction:column;min-height:0;gap:8px}
+.cap{display:flex;align-items:baseline;gap:12px;padding:0 4px;white-space:nowrap}
+.cap b{font-size:16px;font-weight:600;flex:none}
+.cap small{color:var(--mu);font-size:13px;flex:1;overflow:hidden;text-overflow:ellipsis}
+.cap a{color:var(--ink);font-size:13px;text-underline-offset:3px;flex:none}
+.after .cap b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#1F9A74;margin-right:8px;vertical-align:1px}
+.before .cap b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#9AA39A;margin-right:8px;vertical-align:1px}
+.stage{flex:1;position:relative;overflow:hidden;border-radius:14px;background:var(--pane);border:1px solid var(--line)}
+.after .stage{box-shadow:0 0 0 2px #1F9A74}
+.stage.m{background:var(--bg);border-color:transparent}
+.stage iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#F4F1E8}
+.stage.m iframe{border-radius:28px;box-shadow:0 0 0 8px #04120E,0 18px 40px rgba(4,18,14,.25)}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mu);font-size:14px;background:var(--pane);transition:opacity .3s}
+.load.done{opacity:0;pointer-events:none}
+footer{padding:0 16px 10px;color:var(--mu);font-size:13px}
+@media(max-width:760px){
+ main{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+ h1{width:100%}
+ label.sel span{display:none}
+}
+@media(prefers-reduced-motion:reduce){.load{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <h1>Arafa mockup V6.2 <span>before and after</span></h1>
+ <div class="ctl">
+  <label class="sel" for="pg"><span>Page</span>
+   <select id="pg"></select>
+  </label>
+  <div class="seg" role="group" aria-label="Screen size" id="dev">
+   <button type="button" data-d="d" aria-pressed="true">Desktop</button>
+   <button type="button" data-d="m" aria-pressed="false">Phone</button>
+  </div>
+ </div>
+</header>
+<main>
+ <section class="pane before" aria-label="Original">
+  <div class="cap"><b>Original V6.2</b><small>As delivered</small><a href="original.html" target="_blank" rel="noopener">Open full size ↗</a></div>
+  <div class="stage" id="s0"><iframe id="f0" title="Original mockup" src="original.html"></iframe><div class="load">Loading the original…</div></div>
+ </section>
+ <section class="pane after" aria-label="Improved">
+  <div class="cap"><b>Improved</b><small>Layouts, tap targets, heroes, tables, placeholders, motion</small><a href="improved.html" target="_blank" rel="noopener">Open full size ↗</a></div>
+  <div class="stage" id="s1"><iframe id="f1" title="Improved mockup" src="improved.html"></iframe><div class="load">Loading the improved version…</div></div>
+ </section>
+</main>
+<footer>Same words, figures and placeholders in both. Only design changed. Each side scrolls on its own. Picking a page, here or in either mockup's menus, opens it on both sides.</footer>
+<script>
+{
+const PAGES=[['home','Home'],['umrah','Umrah Investments'],['wealth','Islamic Wealth Systems'],['digital','Digital Assets'],['takaful','Takaful'],['real-estate','Arafa Real Estate'],['reits','REITs'],['homes','Arafa Homes'],['waqf','Arafa Property Waqf'],['consulting','Corporate Consulting'],['about','Our story'],['shariah-trust','Shariah & Trust'],['partners','Partners'],['contact','Contact & Waitlist']];
+const ids=PAGES.map(p=>p[0]);
+const pg=document.getElementById('pg');
+pg.innerHTML=PAGES.map(p=>`<option value="${p[0]}">${p[1].replace('&','&amp;')}</option>`).join('');
+const fr=[document.getElementById('f0'),document.getElementById('f1')];
+const st=[document.getElementById('s0'),document.getElementById('s1')];
+let dev='d',page='home';
+try{const s=JSON.parse(localStorage.getItem('arafa-ba')||'{}');if(s.dev)dev=s.dev}catch(e){}
+const h0=location.hash.slice(1);if(ids.includes(h0))page=h0;
+function save(){try{localStorage.setItem('arafa-ba',JSON.stringify({dev}))}catch(e){}}
+function win(i){try{return fr[i].contentWindow}catch(e){return null}}
+function doc(i){try{return fr[i].contentDocument}catch(e){return null}}
+
+function layout(){
+  const W=dev==='d'?1440:390;
+  st.forEach((s,i)=>{
+    const f=fr[i],pw=s.clientWidth,ph=s.clientHeight;
+    s.classList.toggle('m',dev==='m');
+    if(dev==='d'){
+      const k=pw/W;
+      f.style.width=W+'px';f.style.height=(ph/k)+'px';f.style.transform=`scale(${k})`;
+    }else{
+      const H=844,k=Math.min(1,(ph-24)/H,(pw-24)/W);
+      f.style.width=W+'px';f.style.height=H+'px';
+      f.style.transform=`translate(${(pw-W*k)/2}px,${(ph-H*k)/2}px) scale(${k})`;
+    }
+  });
+}
+function setDev(d){dev=d;document.querySelectorAll('#dev button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===d?'true':'false'));layout();save()}
+document.getElementById('dev').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setDev(b.dataset.d)});
+new ResizeObserver(layout).observe(document.querySelector('main'));
+
+function goPage(id,from){
+  if(!ids.includes(id))return;
+  page=id;pg.value=id;
+  if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);
+  fr.forEach((f,i)=>{
+    if(i===from)return;
+    const w=win(i);
+    try{if(w&&w.location.hash.slice(1)!==id)w.location.hash=id}catch(e){f.src=f.src.split('#')[0]+'#'+id}
+  });
+}
+pg.addEventListener('change',()=>goPage(pg.value,-1));
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(ids.includes(h)&&h!==page)goPage(h,-1)});
+
+function init(i){
+  const w=win(i),d=doc(i);
+  if(!w||!d||d.readyState!=='complete'||!/\.html/.test(w.location.href)||w.__ba)return;
+  w.__ba=1;
+  st[i].querySelector('.load').classList.add('done');
+  try{
+    if(w.location.hash.slice(1)!==page)w.location.hash=page;
+    w.addEventListener('hashchange',()=>{const h=w.location.hash.slice(1);if(ids.includes(h)&&h!==page)goPage(h,i)});
+  }catch(e){}
+}
+fr.forEach((f,i)=>{f.addEventListener('load',()=>{init(i);st[i].querySelector('.load').classList.add('done')});init(i)});
+pg.value=page;setDev(dev);
+}
+</script>
+</body>
+</html>

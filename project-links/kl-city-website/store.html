@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D0D12">
+<title>KL City Store</title>
+<meta name="description" content="Official KL City F.C. kits, training wear, fan gear and gift cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,400..900;1,600..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="dash.css">
+<link rel="stylesheet" href="page.css">
+<link rel="icon" href="assets/badges/msl-kuala-lumpur-city.png">
+</head>
+<body class="theme-dark" data-page="store">
+<main id="main">
+  <section class="phead">
+    <span class="wm" aria-hidden="true">STORE</span>
+    <div class="wrap phead-in">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a><span aria-hidden="true">/</span><span>City Store</span></nav>
+        <span class="stk" style="--r:-4deg">26/27 kits are in</span>
+        <h1>City <em>Store</em></h1>
+        <p class="lead">Kits, training wear, fan gear and gift cards. Wear it to Cheras on Sunday.</p>
+        <div class="poster-cta"><a class="btn white" href="#all"><span data-ic="shirt"></span>Shop everything</a><button class="btn ghost" type="button" data-open="home">Home shirt</button></div>
+      </div>
+      <div class="phead-vis kit-hero" id="kitHero" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="page-sec wrap" aria-label="Shop by category">
+    <div class="cat-tiles" id="catTiles"></div>
+  </section>
+
+  <div class="filterbar" id="all">
+    <div class="wrap fb-in">
+      <div class="chips" id="catChips" role="tablist" aria-label="Category"></div>
+      <div class="fb-r">
+        <label class="sr" for="sq">Search the store</label><input class="inp" id="sq" type="search" placeholder="Search the store">
+        <label class="sr" for="ssort">Sort products</label><select class="inp" id="ssort"><option value="feat">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap" aria-label="Products">
+    <p class="dim store-count" id="sCount" aria-live="polite"></p>
+    <div class="store-grid" id="sGrid"></div>
+    <p class="empty-s" id="noS" hidden>Nothing matches that search. Try "jersey", "scarf" or "gift".</p>
+    <p class="muted-note">Prices are placeholders until the club confirms its 26/27 range.</p>
+  </section>
+
+  <section class="page-sec wrap" aria-label="More from the club">
+    <div class="xsell">
+      <a class="xs red" href="./#tickets"><span class="stk ink sm" style="--r:-3deg">Sunday</span><b>Match tickets</b><span>KL City v DPMM from RM15. Pick your stand.</span><span data-ic="arrowUR" data-size="26"></span></a>
+      <a class="xs" href="membership.html"><span class="stk red sm" style="--r:3deg">Free</span><b>Membership</b><span>Join the City Boys and unlock early merch drops at Legend.</span><span data-ic="arrowUR" data-size="26"></span></a>
+    </div>
+  </section>
+</main>
+<script type="module">
+import { $, $$, esc, icon, openDrawer, closeDrawer, toast, confetti, reveal, paintBag } from './site.js';
+import { CATALOG, CATS, byId, art, rm, bagAdd } from './catalog.js';
+
+$('#kitHero').innerHTML = `<span class="kh kh2">${art(byId('away'), 300)}</span><span class="kh kh1">${art(byId('home'), 380)}</span>`;
+const firstOf = (c) => CATALOG.find((p) => p.cat === c);
+$('#catTiles').innerHTML = CATS.map((c, i) => `<button class="cat-tile ${i === 0 ? 'hot' : ''}" type="button" data-cat="${c}"><span class="ct-art">${art(firstOf(c), 140)}</span><span class="ct-t"><b>${c}</b><small>${CATALOG.filter((p) => p.cat === c).length} items</small></span></button>`).join('');
+
+let cat = 'All', sort = 'feat';
+$('#catChips').innerHTML = ['All', ...CATS].map((c) => `<button class="chip" role="tab" data-chip="${c}" aria-selected="${c === cat}">${c}</button>`).join('');
+const setCat = (c) => { cat = c; $$('#catChips .chip').forEach((x) => x.setAttribute('aria-selected', x.dataset.chip === c)); render(); };
+function render() {
+  const q = $('#sq').value.trim().toLowerCase();
+  let list = CATALOG.filter((p) => (cat === 'All' || p.cat === cat) && (!q || (p.name + ' ' + p.cat + ' ' + p.blurb).toLowerCase().includes(q)));
+  if (sort === 'lo') list = [...list].sort((a, b) => a.price - b.price);
+  if (sort === 'hi') list = [...list].sort((a, b) => b.price - a.price);
+  if (sort === 'feat') list = [...list].sort((a, b) => (a.featured || 99) - (b.featured || 99));
+  $('#sGrid').innerHTML = list.map((p) => `<article class="item">
+    <button class="it-art" type="button" data-open="${p.id}" aria-label="View ${esc(p.name)}">${p.tag ? `<span class="stk sm" style="--r:-3deg">${p.tag}</span>` : ''}${art(p, 220)}</button>
+    <div class="it-i"><span><small>${p.cat}</small><b>${esc(p.name)}</b><span class="pr">${rm(p.price)}</span></span>
+    <button class="add" type="button" data-open="${p.id}">${icon(p.sizes[0] === 'One size' ? 'plus' : 'shirt', 17)}${p.sizes[0] === 'One size' ? 'Add' : 'Choose'}</button></div></article>`).join('');
+  $('#sCount').textContent = `${list.length} product${list.length === 1 ? '' : 's'}${cat === 'All' ? '' : ' in ' + cat}`;
+  $('#noS').hidden = !!list.length;
+}
+$('#catChips').addEventListener('click', (e) => { const b = e.target.closest('[data-chip]'); if (b) setCat(b.dataset.chip); });
+$('#catTiles').addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (!b) return; setCat(b.dataset.cat); $('#all').scrollIntoView({ behavior: 'smooth' }); });
+$('#sq').addEventListener('input', render);
+$('#ssort').addEventListener('change', (e) => { sort = e.target.value; render(); });
+render();
+
+/* Product panel: size, quantity, add to bag */
+function openProduct(id) {
+  const p = byId(id); if (!p) return;
+  let size = p.sizes.length === 1 ? p.sizes[0] : null, qty = 1;
+  openDrawer(`<div class="pd-art">${art(p, 300)}</div><div class="db">
+    <span class="stk ${p.tag ? 'red' : ''} sm" style="--r:-3deg">${p.tag || p.cat}</span>
+    <h2 id="drawerTitle" class="pd-name">${esc(p.name)}</h2><p class="pd-price">${rm(p.price)}</p><p class="lede" style="margin-top:10px">${esc(p.blurb)}</p>
+    <div class="field" style="margin-top:22px"><span class="lbl" id="sz-l">Size</span>
+      <div class="radio-chips" role="radiogroup" aria-labelledby="sz-l">${p.sizes.map((s) => `<label><input type="radio" name="size" value="${s}" ${p.sizes.length === 1 ? 'checked' : ''}><span>${s}</span></label>`).join('')}</div>
+      <p class="err" id="sz-err"></p></div>
+    <div class="pd-row"><span class="qty"><button type="button" data-q="-1" aria-label="One fewer" disabled>${icon('minus', 18)}</button><output id="pdQ" aria-live="polite">1</output><button type="button" data-q="1" aria-label="One more">${icon('plus', 18)}</button></span>
+      <button class="btn red" type="button" id="pdAdd">${icon('cart', 20)}Add to bag</button></div>
+    <p class="foot">Price is a placeholder. ${p.kind === 'kit' ? 'Shirts are standard fit.' : ''}</p></div>`);
+  const d = $('#drawer');
+  d.querySelector('.radio-chips').addEventListener('change', (e) => { size = e.target.value; $('#sz-err').textContent = ''; });
+  d.querySelector('.qty').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-q]'); if (!b) return;
+    qty = Math.min(10, Math.max(1, qty + +b.dataset.q)); $('#pdQ').textContent = qty;
+    d.querySelector('[data-q="-1"]').disabled = qty <= 1; d.querySelector('[data-q="1"]').disabled = qty >= 10;
+  });
+  $('#pdAdd').addEventListener('click', (e) => {
+    if (!size) { $('#sz-err').textContent = 'Choose a size first.'; d.querySelector('.radio-chips input').focus(); return; }
+    bagAdd(p.id, size, qty); paintBag(true);
+    const r = e.currentTarget.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top);
+    toast(`${qty} × ${p.name}${size !== 'One size' ? `, size ${size}` : ''} added`, 'cart'); closeDrawer();
+  });
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) openProduct(b.dataset.open); });
+if (location.hash && byId(location.hash.slice(1))) openProduct(location.hash.slice(1));
+addEventListener('hashchange', () => { if (byId(location.hash.slice(1))) openProduct(location.hash.slice(1)); });
+
+const fb = $('#all');
+new IntersectionObserver(([en]) => fb.classList.toggle('stuck', en.intersectionRatio < 1), { threshold: [1], rootMargin: '-77px 0px 0px 0px' }).observe(fb);
+reveal('.cat-tile, .xs');
+</script>
+</body>
+</html>

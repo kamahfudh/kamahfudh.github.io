@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D0D12">
+<title>KL City TV</title>
+<meta name="description" content="Highlights, interviews and stories from KL City F.C.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,400..900;1,600..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="dash.css">
+<link rel="stylesheet" href="page.css">
+<link rel="icon" href="assets/badges/msl-kuala-lumpur-city.png">
+</head>
+<body class="theme-dark" data-page="tv">
+<main id="main">
+  <section class="phead">
+    <span class="wm" aria-hidden="true">WATCH</span>
+    <div class="wrap phead-in">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a><span aria-hidden="true">/</span><span>KL City TV</span></nav>
+        <span class="stk ink" style="--r:-4deg"><span data-ic="play" data-size="15"></span>On demand</span>
+        <h1>KL City <em>TV</em></h1>
+        <p class="lead">Match highlights, the coach's view and life around Cheras, all in one place.</p>
+      </div>
+      <div class="phead-vis"><img class="phead-photo" src="assets/img/celebration.webp" alt="KL City players celebrating a goal"></div>
+    </div>
+  </section>
+
+  <section class="page-sec wrap" aria-label="Featured video">
+    <button class="tv-feat" type="button" data-video="v1">
+      <img src="assets/img/tifo-fans.webp" alt="">
+      <span class="tf-in">
+        <span class="stk red sm" style="--r:-3deg">Featured</span>
+        <h2>Josué at the death: City 1–0 DPMM</h2>
+        <p>Ten men, 92nd minute, first win of the season. Every angle of the winner in Cheras.</p>
+      </span>
+      <span class="play" aria-hidden="true"><span data-ic="play" data-size="30"></span></span>
+    </button>
+  </section>
+
+  <section class="page-sec wrap" aria-labelledby="h-lib">
+    <div class="sec-row"><h2 class="hype-l" id="h-lib">The <em>library</em></h2><div class="chips" id="tvChips" role="tablist" aria-label="Video type"></div></div>
+    <div class="tv-grid" id="tvGrid"></div>
+    <p class="muted-note">Sample library: titles are written from real 2026/27 match reports. Video files are added at launch.</p>
+  </section>
+</main>
+<script type="module">
+import { $, $$, esc, icon, openDrawer, reveal } from './site.js';
+
+const V = [
+  { id: 'v1', cat: 'Highlights', img: 'tifo-fans', title: 'Josué at the death: City 1–0 DPMM', when: '29 Aug', dek: 'Paulo Josué scored in the 92nd minute at Cheras, a minute after Gary Steven Robbat was sent off.', src: 'https://www.nst.com.my/sports/football/2026/08/1521388/josue-strikes-late-10-man-kl-city-beat-dpmm', srcl: 'New Straits Times' },
+  { id: 'v2', cat: 'Highlights', img: 'celebration', title: 'Comeback in Kota Bharu: Kelantan RW 1–3 City', when: '4 Sep', dek: 'Adam Nor Azlin equalised on 51 minutes, then the captain struck on 57 and 89.', src: 'https://www.molekfm.audio/kl-city-bangkit-atasi-krw/', srcl: 'Molek FM' },
+  { id: 'v3', cat: 'Interviews', img: 'training', title: 'Dollah Salleh after Selangor: "We know the gap"', when: '14 Sep', dek: 'The head coach on the 3–0 defeat at MBPJ and the switch to a 5-4-1 during the match.', src: 'https://berita.rtm.gov.my/?p=693682', srcl: 'RTM Berita' },
+  { id: 'v4', cat: 'Highlights', img: 'stadium-night', title: 'Cup night: City 0–0 Perak', when: '9 Sep', dek: 'A goalless Malaysia Cup night in Cheras.', src: '', srcl: '' },
+  { id: 'v5', cat: 'Behind the scenes', img: 'signing', title: 'The week the squad got sick', when: '25 Aug', dek: 'How an influenza outbreak hitting 13 players shaped the opening fortnight of the season.', src: 'https://www.nst.com.my/sports/football/2026/08/1518489/kl-citys-player-shortage-ends-rm50000-fine-and-3-0-loss', srcl: 'New Straits Times' },
+  { id: 'v6', cat: 'Behind the scenes', img: 'stadium-night', title: 'Matchday in Cheras: DPMM preview', when: '7 Oct', dek: 'The build-up to Sunday’s Malaysia Cup tie at Kuala Lumpur Stadium.', src: '', srcl: '' },
+];
+let cat = 'All';
+$('#tvChips').innerHTML = ['All', 'Highlights', 'Interviews', 'Behind the scenes'].map((c) => `<button class="chip" role="tab" data-cat="${c}" aria-selected="${c === cat}">${c}</button>`).join('');
+$('#tvGrid').innerHTML = V.map((v) => `<button class="vcard" type="button" data-video="${v.id}" data-cat="${v.cat}">
+  <span class="vthumb"><img src="assets/img/${v.img}.webp" alt="" loading="lazy"><span class="stk sm" style="--r:-3deg">${v.cat}</span><span class="play" aria-hidden="true">${icon('play', 20)}</span></span>
+  <span><b>${esc(v.title)}</b><small>${v.when}</small></span></button>`).join('');
+$('#tvChips').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-cat]'); if (!b) return; cat = b.dataset.cat;
+  $$('#tvChips .chip').forEach((c) => c.setAttribute('aria-selected', c === b));
+  $$('.vcard').forEach((c) => c.classList.toggle('out', cat !== 'All' && c.dataset.cat !== cat));
+});
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-video]'); if (!b) return;
+  const v = V.find((x) => x.id === b.dataset.video);
+  openDrawer(`<div class="player-box"><img src="assets/img/${v.img}.webp" alt=""><div class="pb-msg"><span class="play" style="margin:0 auto">${icon('play', 30)}</span><b>Video arrives at launch</b><span>This preview has no video files yet.</span></div></div>
+    <div class="db"><span class="stk sm" style="--r:-3deg">${v.cat}</span><h2 id="drawerTitle" style="font:italic 900 30px/1.02 var(--font);text-transform:uppercase;margin:16px 0 12px;text-wrap:balance">${esc(v.title)}</h2>
+    <p class="lede">${esc(v.dek)}</p>${v.src ? `<a class="srcl" href="${v.src}" target="_blank" rel="noopener">Read the report: ${v.srcl} ${icon('arrowUR', 16)}</a>` : ''}<p class="foot">${v.when}, 2026</p></div>`);
+});
+reveal('.tv-feat, .vcard');
+</script>
+</body>
+</html>

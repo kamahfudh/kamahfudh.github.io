@@ -1,0 +1,243 @@
+<!doctype html><html><head><meta charset=utf8><meta name="robots" content="noindex, nofollow"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="theme-color" content="#0D0D12">
+<title>KL City F.C.</title>
+<meta name="description" content="The home of KL City F.C.: next match, news, fixtures and results, the Liga Super table, the squad, tickets and the club shop.">
+<!--
+THESIS: The official KL City F.C. website, played straight at top-club-site fidelity (user steer: "an actual website", not an app preview or admin console). Refuses sidebars, KPI cards and app promo.
+OWN-WORLD: The app's Hype world: PRD red ramp drenching hero and ticket band, Gray 900 ground, Urbanist black italic at poster scale, die-cut white-edged stickers, slanted ticker, crest roundels.
+STORY: Fans see the next match and countdown, buy tickets or add it to a calendar, read club news, check fixtures, form and the table, meet the first team, pick a stand, buy a kit, learn the club.
+FIRST VIEWPORT: Transparent nav over a full-bleed red poster: stickers, "KL CITY v DPMM" display, four-cell countdown, crests and venue, Buy tickets primary; die-cut player breaking the frame right; ticker on the fold.
+FORM: Canon club homepage (standing exit taken by the user's words); seed 16664733 sticker-album grammar kept only for player cards.
+Data: app's real snapshot (7 Oct 2026); poll split, ticket availability and prices are samples. Clock = snapshot day + time on page.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,400..900;1,600..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="dash.css">
+<link rel="icon" href="assets/badges/msl-kuala-lumpur-city.png">
+<script>document.documentElement.classList.add("theme-dark")</script>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="KL City F.C. home">
+      <span class="brand-crest"><img src="assets/badges/msl-kuala-lumpur-city.png" alt=""></span>
+      <span class="brand-t">KL City <small>F.C.</small></span>
+    </a>
+    <nav class="links" id="links" aria-label="Main"></nav>
+    <div class="nav-r">
+      <button class="icbtn" id="themeBtn" type="button" aria-label="Switch to light mode"><span data-ic="sun"></span></button>
+      <button class="icbtn" id="searchBtn" type="button" aria-label="Search (press /)"><span data-ic="search"></span></button>
+      <button class="icbtn" id="bagBtn" type="button" aria-label="Your bag, empty"><span data-ic="cart"></span><b class="dot-n" id="bagN" hidden>0</b></button>
+      <a class="cta hide-m" href="#app"><span data-ic="phone"></span>Get the app</a>
+      <button class="icbtn burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span class="bars"><i></i><i></i></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav class="menu-links" id="menuLinks" aria-label="Main"></nav>
+  <a class="cta wide" href="#app"><span data-ic="phone"></span>Get the app</a>
+</div>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top" aria-label="Next match">
+    <div class="hero-bg" aria-hidden="true"><i class="beam b1"></i><i class="beam b2"></i><span class="wm">CHERAS</span></div>
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <div class="poster-stk"><span class="stk ink" style="--r:-4deg">Next match</span><span class="stk" style="--r:3deg"><span data-ic="trophy"></span>Malaysia Cup</span></div>
+        <h1 class="hero-h">KL City <span>v</span> DPMM</h1>
+        <div class="count" id="count" role="timer">
+          <span class="cd"><b data-cd="d">4</b><i>days</i></span>
+          <span class="cd"><b data-cd="h">08</b><i>hrs</i></span>
+          <span class="cd"><b data-cd="m">15</b><i>min</i></span>
+          <span class="cd s"><b data-cd="s">00</b><i>sec</i></span>
+        </div>
+        <div class="fixture">
+          <span class="crests"><span class="crest-lg"><img src="assets/badges/msl-kuala-lumpur-city.png" alt="KL City"></span><span class="crest-lg"><img src="assets/badges/msl-dpmm.png" alt="DPMM"></span></span>
+          <span class="fx-meta"><b>Sunday 11 October, 8.15pm</b><span>Kuala Lumpur Stadium, Cheras</span></span>
+        </div>
+        <div class="poster-cta">
+          <a class="btn white" href="#tickets"><span data-ic="ticket"></span>Buy tickets</a>
+          <button class="btn ghost" id="calBtn" type="button"><span data-ic="clock"></span>Add to calendar</button>
+        </div>
+      </div>
+      <img class="player diecut" src="assets/img/player-celebrate.webp" alt="" width="464" height="1100">
+    </div>
+    <div class="ticker" aria-hidden="true"><div class="track" id="ticker"></div></div>
+  </section>
+
+  <!-- NEWS -->
+  <section class="sec wrap" id="news" aria-labelledby="h-news">
+    <div class="sec-row"><h2 class="hype-l" id="h-news">Latest <em>news</em></h2><div class="chips" id="newsChips" role="tablist" aria-label="News filter"></div></div>
+    <div class="news" id="newsGrid"></div>
+  </section>
+
+  <!-- MATCHES -->
+  <section class="sec wrap" id="matches" aria-labelledby="h-matches">
+    <div class="sec-row"><h2 class="hype-l" id="h-matches">Fixtures <em>&amp; results</em></h2><div class="chips" id="compChips" role="tablist" aria-label="Competition"></div></div>
+    <div class="split">
+      <ol class="results" id="results"></ol>
+      <aside class="poll" id="poll">
+        <div class="poll-h"><h3 class="hype-s">Fan poll</h3><span class="stk red sm" style="--r:4deg">Sunday</span></div>
+        <p class="lead">Who wins the cup tie? Pick one to see how other fans voted.</p>
+        <div class="pick" role="radiogroup" aria-label="Your pick">
+          <button type="button" role="radio" aria-checked="false" data-pick="klc"><img src="assets/badges/msl-kuala-lumpur-city.png" alt=""><b>KL City</b><span class="pct">0%</span><i class="fill"></i></button>
+          <button type="button" role="radio" aria-checked="false" data-pick="draw"><span class="draw-ic">=</span><b>Draw</b><span class="pct">0%</span><i class="fill"></i></button>
+          <button type="button" role="radio" aria-checked="false" data-pick="dpm"><img src="assets/badges/msl-dpmm.png" alt=""><b>DPMM</b><span class="pct">0%</span><i class="fill"></i></button>
+        </div>
+        <p class="foot" id="pickNote">Vote split shown is sample data.</p>
+        <h4 class="mini-h">Last time</h4>
+        <button class="h2h-row" type="button" data-match="klc-dpm"><img src="assets/badges/msl-kuala-lumpur-city.png" alt=""><b>1 – 0</b><img src="assets/badges/msl-dpmm.png" alt=""><span>29 Aug. Josué 90+2′ with ten men.</span><span data-ic="chevR"></span></button>
+      </aside>
+    </div>
+    <div class="season" id="season" aria-label="Season so far"></div>
+    <figure class="chart-box">
+      <figcaption><b>Goals, game by game</b><span class="legend"><i class="k for"></i>Scored <i class="k ag"></i>Conceded</span></figcaption>
+      <div class="chart" id="goalChart"></div>
+      <p class="foot" id="chartNote"></p>
+    </figure>
+  </section>
+
+  <!-- TABLE -->
+  <section class="sec wrap" id="table" aria-labelledby="h-table">
+    <div class="sec-row"><h2 class="hype-l" id="h-table">Liga Super <em>table</em></h2>
+      <div class="seg" id="tblSeg" role="radiogroup" aria-label="Table view"><button type="button" role="radio" data-v="full" aria-checked="true">Full table</button><button type="button" role="radio" data-v="near" aria-checked="false">Around us</button></div></div>
+    <div class="split">
+      <div class="tbl-box">
+        <div class="tbl-wrap"><table class="tbl" id="tbl"><thead><tr><th scope="col">#</th><th scope="col" class="l">Club</th><th scope="col">P</th><th scope="col">W</th><th scope="col">D</th><th scope="col">L</th><th scope="col" class="hide-s">GF</th><th scope="col" class="hide-s">GA</th><th scope="col">GD</th><th scope="col">Pts</th></tr></thead><tbody></tbody></table></div>
+        <p class="foot">As of 13 Sep 2026. Round one was awarded 3–0 to Negeri Sembilan.</p>
+      </div>
+      <div>
+        <h3 class="h-s">Golden Boot race</h3>
+        <ol class="scorers" id="scorers"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SQUAD -->
+  <section class="sec" id="squad" aria-labelledby="h-squad">
+    <div class="wrap sec-row"><h2 class="hype-l" id="h-squad">First <em>team</em></h2><div class="sec-tools"><div class="chips" id="posChips" role="tablist" aria-label="Position"></div><a class="see-all" href="squad.html">All players<span data-ic="arrowUR" data-size="18"></span></a></div></div>
+    <div class="squad-rail wrap">
+      <button class="rail-btn prev" type="button" aria-label="Scroll players left" data-rail="-1"><span data-ic="chevL"></span></button>
+      <div class="squad" id="squadList" tabindex="0" aria-label="Players"></div>
+      <button class="rail-btn next" type="button" aria-label="Scroll players right" data-rail="1"><span data-ic="chevR"></span></button>
+    </div>
+  </section>
+
+  <!-- TICKETS: full-bleed red band -->
+  <section class="band" id="tickets" aria-labelledby="h-tix">
+    <div class="wrap band-grid">
+      <div class="tix-copy">
+        <span class="stk ink sm" style="--r:-3deg">On sale</span>
+        <h2 class="hype-xl" id="h-tix">Be in <em>Cheras</em></h2>
+        <p class="lead">KL City v DPMM, Malaysia Cup. Sunday 11 October, 8.15pm. Pick a stand on the map.</p>
+        <div class="stadium" id="stadium" role="radiogroup" aria-label="Choose a stand"></div>
+      </div>
+      <div class="order" id="order" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section class="sec wrap" id="shop" aria-labelledby="h-shop">
+    <div class="sec-row"><h2 class="hype-l" id="h-shop">Club <em>shop</em></h2><div class="sec-tools"><p class="sec-note">2026/27 kits and matchday gear. Prices are placeholders.</p><a class="see-all" href="store.html">Visit the store<span data-ic="arrowUR" data-size="18"></span></a></div></div>
+    <div class="shop" id="shopGrid"></div>
+  </section>
+
+  <!-- CLUB -->
+  <section class="sec wrap" id="club" aria-labelledby="h-club">
+    <div class="club">
+      <div class="club-img"><img src="assets/img/tifo-fans.webp" alt="KL City supporters in the stands" loading="lazy"></div>
+      <div class="club-copy">
+        <h2 class="hype-l" id="h-club">The <em>club</em></h2>
+        <p class="lead">Kuala Lumpur City Football Club play their home games at Kuala Lumpur Stadium in Cheras, in the Malaysia Super League and the Malaysia Cup.</p>
+        <dl class="facts" id="facts"></dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- GET THE APP -->
+  <section class="sec wrap" id="app" aria-labelledby="h-app">
+    <div class="appband">
+      <div class="app-copy">
+        <span class="stk red sm" style="--r:-3deg">Official app</span>
+        <h2 class="hype-l" id="h-app">Matchday in your <em>pocket</em></h2>
+        <p class="lead">Live scores, kick-off alerts and your tickets in one place. At home games, Tap-Tap turns your taps into noise at Cheras.</p>
+        <ul class="app-feats" id="appFeats"></ul>
+        <div class="stores">
+          <a class="store" href="#app" data-store="App Store"><span data-ic="apple"></span><span><small>Download on the</small><b>App Store</b></span></a>
+          <a class="store" href="#app" data-store="Google Play"><span data-ic="google"></span><span><small>Get it on</small><b>Google Play</b></span></a>
+        </div>
+        <p class="foot">Store links go live at launch. Until then, <a class="ul" href="https://mahfudh.art/project-links/kl-city/" target="_blank" rel="noopener">try the app preview</a>.</p>
+      </div>
+      <div class="phones" id="phones" aria-label="Screens from the KL City app">
+        <div class="notif n1" aria-hidden="true"><span class="n-ic"><img src="assets/badges/msl-kuala-lumpur-city.png" alt=""></span><span class="n-t"><span class="n-h"><b>KL City</b><small>now</small></span><b>Kick-off in 1 hour</b><span>KL City v DPMM, Malaysia Cup. 8.15pm at Kuala Lumpur Stadium.</span></span></div>
+        <div class="notif n2" aria-hidden="true"><span class="n-ic"><img src="assets/badges/msl-kuala-lumpur-city.png" alt=""></span><span class="n-t"><span class="n-h"><b>KL City</b><small>29 Aug</small></span><b>GOAL! Josué 90+2′</b><span>Ten-man City lead DPMM 1–0 in Cheras.</span></span></div>
+        <span class="stk red n-live" aria-hidden="true" style="--r:6deg">Live alerts</span>
+        <figure class="ph-frame l"><img src="img/app-match.jpg" alt="Match preview screen with AI insights" width="372" height="830" loading="lazy"></figure>
+        <figure class="ph-frame r"><img src="img/app-taptap.jpg" alt="Tap-Tap screen with stadium speaker meter" width="372" height="830" loading="lazy"></figure>
+        <figure class="ph-frame c"><img src="img/app-home.jpg" alt="App home screen with kick-off countdown" width="372" height="830" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <a class="sf-logo" href="#top" aria-label="KL City F.C. home"><span class="sf-crest"><img src="assets/badges/msl-kuala-lumpur-city.png" alt=""></span><b>KL City<br>F.C.</b></a>
+        <p class="sf-addr">Kuala Lumpur Stadium, Cheras</p>
+        <h4 class="sf-h">Follow us</h4>
+        <ul class="socials">
+          <li><a href="#" data-soon="Instagram">Instagram</a></li>
+          <li><a href="#" data-soon="TikTok">TikTok</a></li>
+          <li><a href="#" data-soon="Facebook">Facebook</a></li>
+          <li><a href="#" data-soon="X" aria-label="X (Twitter)">X</a></li>
+          <li><a href="#" data-soon="YouTube">YouTube</a></li>
+        </ul>
+      </div>
+      <nav class="sf-cols" aria-label="Footer">
+        <div><h4 class="sf-h">Club</h4><ul>
+          <li><a href="#news">News</a></li><li><a href="tv.html">KL City TV</a></li><li><a href="squad.html">Squad</a></li><li><a href="#table">Table</a></li></ul></div>
+        <div><h4 class="sf-h">Fans</h4><ul>
+          <li><a href="#tickets">Tickets</a></li><li><a href="membership.html">Membership</a></li><li><a href="store.html">City Store</a></li><li><a href="#app">KL City app</a></li></ul></div>
+        <div><h4 class="sf-h">Help</h4><ul>
+          <li><a href="contact.html">Contact us</a></li><li><a href="stadium.html">Stadium guide</a></li><li><a href="careers.html">Careers</a></li><li><a href="partners.html">Partners</a></li></ul></div>
+      </nav>
+    </div>
+  </div>
+  <div class="sf-bot">
+    <div class="wrap sf-bot-in">
+      <div class="sf-legal"><span>© 2026 Kuala Lumpur City F.C.</span><a href="#" data-soon="Terms of use">Terms of use</a><a href="#" data-soon="Privacy">Privacy</a><a href="#" data-soon="Cookies">Cookies</a><a href="#" data-soon="Accessibility">Accessibility</a></div>
+      <p class="sf-data">Real football data, snapshot 7 Oct 2026 · <button type="button" class="ul" id="srcBtn">Sources</button></p>
+    </div>
+  </div>
+</footer>
+
+<div class="search-ov" id="searchOv" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search">
+      <span data-ic="search"></span>
+      <label class="sr" for="q">Search players, clubs and news</label>
+      <input id="q" type="search" placeholder="Search players, clubs, news" autocomplete="off" aria-controls="qres">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="qres" id="qres" role="listbox"></div>
+  </div>
+</div>
+
+<div class="drawer-scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <button class="icbtn drawer-x" id="drawerX" type="button" aria-label="Close"><span data-ic="close"></span></button>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+
+<script type="module" src="dash.js"></script>
+
+</body></html>

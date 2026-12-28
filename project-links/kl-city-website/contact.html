@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D0D12">
+<title>Contact KL City</title>
+<meta name="description" content="Get in touch with KL City F.C. about tickets, membership, shop orders, media or partnerships.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,400..900;1,600..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="dash.css">
+<link rel="stylesheet" href="page.css">
+<link rel="icon" href="assets/badges/msl-kuala-lumpur-city.png">
+</head>
+<body class="theme-dark" data-page="contact">
+<main id="main">
+  <section class="phead">
+    <span class="wm" aria-hidden="true">HELLO</span>
+    <div class="wrap phead-in" style="min-height:360px">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a><span aria-hidden="true">/</span><span>Contact us</span></nav>
+        <span class="stk ink" style="--r:-4deg">We read everything</span>
+        <h1>Talk to <em>City</em></h1>
+        <p class="lead">Tickets, membership, an order from the store or something else. Send it here and the right team picks it up.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-sec wrap" aria-labelledby="h-form">
+    <div class="two">
+      <div>
+        <h2 class="hype-l sec-h2" id="h-form">Send a <em>message</em></h2>
+        <div id="formWrap">
+        <form class="form surface" id="cForm" novalidate>
+          <div class="field"><span class="lbl" id="topic-l">What is it about?</span>
+            <div class="radio-chips" role="radiogroup" aria-labelledby="topic-l" id="topics"></div></div>
+          <div class="frow">
+            <div class="field"><label for="cn">Name</label><input class="inp" id="cn" autocomplete="name" data-req="Enter your name."><p class="err" id="cn-err"></p></div>
+            <div class="field"><label for="ce">Email</label><input class="inp" id="ce" type="email" autocomplete="email" placeholder="name@example.com" data-req="Enter your email so we can reply."><p class="err" id="ce-err"></p></div>
+          </div>
+          <div class="field" id="refField"><label for="cr">Order or booking reference <span class="opt">(optional)</span></label><input class="inp" id="cr" placeholder="For example KLC-48213"><p class="help">Speeds things up for tickets and store orders.</p></div>
+          <div class="field"><label for="cm">Message</label><textarea class="inp" id="cm" maxlength="800" data-req="Write a short message."></textarea><div style="display:flex;justify-content:space-between;gap:12px"><p class="err" id="cm-err"></p><span class="count-c" id="cmCount">0 / 800</span></div></div>
+          <button class="btn red" type="submit"><span data-ic="send"></span>Send message</button>
+        </form>
+        </div>
+      </div>
+      <aside class="sticky">
+        <h2 class="hype-s" style="margin-bottom:14px">Other ways</h2>
+        <div class="ways">
+          <div class="way"><span class="wi"><span data-ic="pin"></span></span><span><b>Kuala Lumpur Stadium</b><span>Cheras, Kuala Lumpur. See the <a href="stadium.html">stadium guide</a> for matchday help.</span></span></div>
+          <div class="way"><span class="wi"><span data-ic="mail"></span></span><span><b>Email</b><span>Club email addresses are published at launch.</span></span></div>
+          <div class="way"><span class="wi"><span data-ic="phone"></span></span><span><b>Phone</b><span>Office hours and the club line are published at launch.</span></span></div>
+          <div class="way"><span class="wi"><span data-ic="users"></span></span><span><b>Press and partners</b><span>Pick Media or Partnerships in the form, or visit <a href="partners.html">Partners</a>.</span></span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="page-sec wrap" aria-labelledby="h-qa">
+    <h2 class="hype-l sec-h2" id="h-qa">Quick <em>answers</em></h2>
+    <div id="faq"></div>
+  </section>
+</main>
+<script type="module">
+import { $, $$, esc, reveal, validate, accordion, toast } from './site.js';
+
+const TOPICS = ['Tickets', 'Membership', 'Store order', 'Media', 'Partnerships', 'Something else'];
+$('#topics').innerHTML = TOPICS.map((t, i) => `<label><input type="radio" name="topic" value="${t}" ${i ? '' : 'checked'}><span>${t}</span></label>`).join('');
+const refShow = () => { const t = $('input[name=topic]:checked').value; $('#refField').hidden = !(t === 'Tickets' || t === 'Store order'); };
+$('#topics').addEventListener('change', refShow); refShow();
+$('#cm').addEventListener('input', () => { $('#cmCount').textContent = `${$('#cm').value.length} / 800`; });
+$$('#cForm [data-req]').forEach((f) => f.addEventListener('input', () => { if (f.getAttribute('aria-invalid') === 'true') { f.setAttribute('aria-invalid', 'false'); $('#' + f.id + '-err').textContent = ''; } }));
+$('#cForm').addEventListener('submit', (e) => {
+  e.preventDefault(); if (!validate(e.target)) return;
+  const t = $('input[name=topic]:checked').value, email = $('#ce').value.trim();
+  $('#formWrap').innerHTML = `<div class="success" tabindex="-1" id="okBox"><span class="stk ink sm" style="--r:-3deg">${esc(t)}</span><h3>Message received</h3><p>Thanks. The ${esc(t.toLowerCase())} team will reply to ${esc(email)}. This is a demo, so nothing was sent.</p><button class="btn white sm" type="button" id="again">Send another</button></div>`;
+  $('#okBox').focus(); $('#again').addEventListener('click', () => location.reload());
+});
+$('#faq').innerHTML = accordion([
+  ['Where do I find my match tickets?', 'Tickets bought on this site appear in your confirmation email and in the <a href="./#app">KL City app</a> under Tickets.'],
+  ['Can I change or refund a ticket?', 'Ticket changes and refunds follow the club’s ticketing terms, which are published at launch. Use the form above with your booking reference.'],
+  ['My store order has not arrived', 'Choose Store order above and add your order reference so the shop team can track it.'],
+  ['How do I become a member?', 'Membership is free. <a href="membership.html">Join the City Boys</a> in under a minute.'],
+  ['I want to interview a player or the coach', 'Choose Media in the form and include your outlet and deadline.'],
+]);
+reveal('.two > *, #faq');
+</script>
+</body>
+</html>

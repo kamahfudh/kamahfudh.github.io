@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D0D12">
+<title>KL City First Team</title>
+<meta name="description" content="Every player in the KL City F.C. first-team squad for 2026/27.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,400..900;1,600..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="dash.css">
+<link rel="stylesheet" href="page.css">
+<link rel="icon" href="assets/badges/msl-kuala-lumpur-city.png">
+</head>
+<body class="theme-dark" data-page="squad">
+<main id="main">
+  <section class="phead">
+    <span class="wm" aria-hidden="true">SQUAD</span>
+    <div class="wrap phead-in">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a><span aria-hidden="true">/</span><span>First team</span></nav>
+        <span class="stk ink" style="--r:-4deg">2026/27</span>
+        <h1>The first <em>team</em></h1>
+        <p class="lead" id="sqLead">Every player in Dollah Salleh's squad, from the keepers to the forwards.</p>
+      </div>
+      <div class="phead-vis cutout"><img class="diecut" src="assets/img/player-strike.webp" alt="" width="720" height="919"></div>
+    </div>
+  </section>
+
+  <section class="page-sec wrap" aria-label="Squad at a glance">
+    <div class="kfacts" id="sqFacts"></div>
+  </section>
+
+  <div class="filterbar" id="filterbar">
+    <div class="wrap fb-in">
+      <div class="chips" id="posChips" role="tablist" aria-label="Position"></div>
+      <div class="fb-r">
+        <label class="sr" for="pq">Search players</label><input class="inp" id="pq" type="search" placeholder="Search by name or number">
+        <label class="sr" for="psort">Sort players</label><select class="inp" id="psort"><option value="num">By shirt number</option><option value="name">By surname</option></select>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" id="groups"></div>
+  <p class="wrap empty-s" id="noP" hidden>No players match that search. Try a surname or a shirt number.</p>
+
+  <section class="page-sec wrap" aria-labelledby="h-staff">
+    <h2 class="hype-l sec-h2" id="h-staff">In the <em>dugout</em></h2>
+    <div class="staff">
+      <div class="staff-card"><span class="stk red sm" style="--r:-3deg">Head coach</span><b>Dollah Salleh</b><span>Leads the first team in Liga Super and the Malaysia Cup.</span></div>
+      <div class="staff-card"><span class="stk sm" style="--r:3deg">Captain</span><b>Paulo Josué</b><span id="capLine">The club's top scorer in the league this season.</span></div>
+    </div>
+    <p class="muted-note">Squad from Wikipedia, as of 12 Sep 2026.</p>
+  </section>
+</main>
+<script type="module">
+import { $, $$, esc, icon, openDrawer, reveal } from './site.js';
+import { squad, posName, natName, klcGames, clubs, mslScorers } from './js/data.js';
+
+const ORDER = ['GK', 'DF', 'MF', 'FW'], PLURAL = { GK: 'Goalkeepers', DF: 'Defenders', MF: 'Midfielders', FW: 'Forwards' };
+const josue = squad.find((p) => /Josu/.test(p.name)), jg = mslScorers.find((s) => s.club === 'klc')?.g ?? 3;
+const goals = (p) => (p === josue ? jg : p.g);
+const nats = new Set(squad.map((p) => p.nat));
+$('#sqLead').textContent = `${squad.length} players in Dollah Salleh's squad, from the keepers to the forwards.`;
+$('#capLine').textContent = `Wears #${josue.n}. KL City's top scorer in the league with ${jg} goals.`;
+$('#sqFacts').innerHTML = `<div><span>Players</span><b>${squad.length}</b></div><div><span>Nationalities</span><b>${nats.size}</b></div>
+  <div><span>Malaysian players</span><b>${squad.filter((p) => p.nat === 'MAS').length}</b></div><div><span>League goals</span><b>${squad.reduce((a, p) => a + goals(p), 0)}</b></div>`;
+
+let pos = 'all', sort = 'num';
+$('#posChips').innerHTML = [['all', 'All'], ...ORDER.map((k) => [k, PLURAL[k]])].map(([k, l]) => `<button class="chip" role="tab" data-pos="${k}" aria-selected="${k === pos}">${l}</button>`).join('');
+const card = (p) => `<button class="pcard ${p.pos}" data-player="${p.n}" aria-label="${esc(p.name)}, number ${p.n}, ${posName[p.pos]}">
+  <span class="stk ${p.pos === 'GK' ? '' : 'ink'} sm pos-t" style="--r:-3deg">${posName[p.pos]}</span>
+  <span class="pcrest"><img src="assets/badges/msl-kuala-lumpur-city.png" alt=""></span>
+  ${p === josue ? '<span class="stk sm capt" style="--r:5deg">Captain</span>' : ''}
+  <span class="pn" aria-hidden="true">${p.n}</span>
+  <span class="pname"><small>${esc(p.name.split(' ').slice(0, -1).join(' '))}</small><b class="${p.short.length >= 9 ? 'long' : ''}">${esc(p.short)}</b></span>
+  <span class="pmeta"><span>#${p.n}</span><span>${natName[p.nat] || p.nat}</span>${goals(p) ? `<span>${goals(p)} goal${goals(p) > 1 ? 's' : ''}</span>` : ''}</span></button>`;
+function render() {
+  const q = $('#pq').value.trim().toLowerCase();
+  const list = squad.filter((p) => (pos === 'all' || p.pos === pos) && (!q || p.name.toLowerCase().includes(q) || String(p.n) === q))
+    .sort((a, b) => (sort === 'num' ? a.n - b.n : a.short.localeCompare(b.short)));
+  $('#groups').innerHTML = ORDER.map((k) => { const g = list.filter((p) => p.pos === k); return g.length ? `<section class="sq-group" aria-labelledby="g-${k}"><h2 class="sq-h" id="g-${k}">${PLURAL[k]} <span>${g.length}</span></h2><div class="sq-grid">${g.map(card).join('')}</div></section>` : ''; }).join('');
+  $('#noP').hidden = !!list.length;
+}
+$('#posChips').addEventListener('click', (e) => { const b = e.target.closest('[data-pos]'); if (!b) return; pos = b.dataset.pos; $$('#posChips .chip').forEach((c) => c.setAttribute('aria-selected', c === b)); render(); });
+$('#pq').addEventListener('input', render);
+$('#psort').addEventListener('change', (e) => { sort = e.target.value; render(); });
+render();
+
+const played = klcGames.filter((g) => g.status === 'FT');
+const persp = (g) => { const home = g.home === 'klc'; return { home, opp: home ? g.away : g.home, f: home ? g.hs : g.as, a: home ? g.as : g.hs }; };
+const crestImg = (id, s) => clubs[id]?.badge ? `<img src="${clubs[id].badge}" width="${s}" height="${s}" alt="">` : '';
+$('#groups').addEventListener('click', (e) => {
+  const c = e.target.closest('[data-player]'); if (!c) return;
+  const p = squad.find((x) => x.n === +c.dataset.player);
+  const games = played.filter((g) => g.events?.some((ev) => ev.who === p.name));
+  openDrawer(`<header class="dh"><span class="bign" aria-hidden="true">${p.n}</span><span class="stk sm" style="--r:-3deg">${posName[p.pos]}</span>
+    <h2 id="drawerTitle">${esc(p.name)}</h2><p class="dh-sub" style="text-align:left">#${p.n}. ${natName[p.nat] || p.nat}${p === josue ? '. Club captain' : ''}</p></header>
+    <div class="db"><div class="pstat"><div><b>${p.n}</b><span>Shirt</span></div><div><b>${goals(p)}</b><span>League goals</span></div><div><b>${p.pos}</b><span>Position</span></div></div>
+    <h4>Moments this season</h4>${games.length ? `<div class="moments">${games.map((g) => { const ev = g.events.filter((x) => x.who === p.name), q = persp(g); return `<a class="h2h-row" href="./#matches">${crestImg(q.opp, 28)}<b>${q.f}–${q.a}</b><span>${q.home ? 'v' : 'at'} ${esc(clubs[q.opp].name)}: ${ev.map((x) => (x.type === 'red' ? 'red card ' : 'goal ') + (x.label || x.min + '′')).join(', ')}</span>${icon('chevR', 18)}</a>`; }).join('')}</div>`
+      : '<p class="gap-note">No goals or cards recorded for this player yet this season.</p>'}
+    <p style="margin-top:22px"><a class="btn red sm" href="store.html#home">${icon('shirt', 18)}Get the #${p.n} shirt</a></p>
+    <p class="foot">Squad as of 12 Sep 2026.</p></div>`);
+});
+const fb = $('#filterbar');
+new IntersectionObserver(([en]) => fb.classList.toggle('stuck', en.intersectionRatio < 1), { threshold: [1], rootMargin: '-77px 0px 0px 0px' }).observe(fb);
+reveal('.kfacts, .staff-card');
+</script>
+</body>
+</html>

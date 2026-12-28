@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D0D12">
+<title>Careers at KL City</title>
+<meta name="description" content="Work at KL City F.C. in Cheras: matchday, digital, academy and commercial roles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,400..900;1,600..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="dash.css">
+<link rel="stylesheet" href="page.css">
+<link rel="icon" href="assets/badges/msl-kuala-lumpur-city.png">
+</head>
+<body class="theme-dark" data-page="careers">
+<main id="main">
+  <section class="phead">
+    <span class="wm" aria-hidden="true">CAREERS</span>
+    <div class="wrap phead-in">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a><span aria-hidden="true">/</span><span>Careers</span></nav>
+        <span class="stk" style="--r:-4deg">We're hiring</span>
+        <h1>Work for <em>City</em></h1>
+        <p class="lead">Matchday, digital, academy and commercial roles at a club rebuilding in Cheras.</p>
+        <div class="poster-cta"><a class="btn white" href="#roles"><span data-ic="search"></span>See open roles</a></div>
+      </div>
+      <div class="phead-vis"><img class="phead-photo" src="assets/img/training.webp" alt="Players training on a pitch with the city skyline behind"></div>
+    </div>
+  </section>
+
+  <section class="page-sec wrap" aria-labelledby="h-why">
+    <h2 class="hype-l sec-h2" id="h-why">Why <em>City</em></h2>
+    <div class="values">
+      <div class="value"><span class="vi"><span data-ic="users" data-size="24"></span></span><h3>Small team, big reach</h3><p>Your work is seen by every supporter, from the stands to the app.</p></div>
+      <div class="value"><span class="vi"><span data-ic="flame" data-size="24"></span></span><h3>Matchday energy</h3><p>Sunday nights in Cheras are what the whole week builds towards.</p></div>
+      <div class="value"><span class="vi"><span data-ic="bolt" data-size="24"></span></span><h3>Build new things</h3><p>Tap-Tap, predictions and the fan forum are still young. Help shape them.</p></div>
+    </div>
+  </section>
+
+  <section class="page-sec wrap" id="roles" aria-labelledby="h-roles">
+    <div class="sec-row"><h2 class="hype-l" id="h-roles">Open <em>roles</em></h2><div class="chips" id="deptChips" role="tablist" aria-label="Department"></div></div>
+    <div class="jobs-bar"><label class="sr" for="jq">Search roles</label><input class="inp" id="jq" type="search" placeholder="Search roles"><span class="dim" id="jobCount" aria-live="polite"></span></div>
+    <div class="jobs" id="jobs"></div>
+    <p class="empty-s" id="noJobs" hidden>No roles match that search. Try another word or pick All.</p>
+    <p class="muted-note">Sample openings for this preview. Real vacancies are published by the club.</p>
+  </section>
+</main>
+<script type="module">
+import { $, $$, esc, icon, reveal, openDrawer, closeDrawer, validate, confetti } from './site.js';
+
+const JOBS = [
+  { id: 'j1', t: 'Digital content producer', d: 'Media', type: 'Full time', loc: 'Cheras', sum: 'Shoot, cut and publish matchday content for KL City TV, social and the app.', do: ['Film and edit highlights and behind-the-scenes clips', 'Plan the weekly content calendar with the media team', 'Work closely with players and staff on matchdays'] },
+  { id: 'j2', t: 'Matchday operations coordinator', d: 'Operations', type: 'Full time', loc: 'Cheras', sum: 'Make home games run smoothly, from gates to stewards to full time.', do: ['Plan stadium operations for every home fixture', 'Coordinate stewards, security and suppliers', 'Own the matchday run sheet'] },
+  { id: 'j3', t: 'Academy coach (U-15)', d: 'Academy', type: 'Full time', loc: 'Kuala Lumpur', sum: 'Develop young players in the club’s style of play.', do: ['Lead training sessions and match days for the U-15s', 'Track player development with the academy staff', 'Work with families and schools'] },
+  { id: 'j4', t: 'Performance data analyst', d: 'Football', type: 'Full time', loc: 'Cheras', sum: 'Turn match and training data into decisions for the coaching staff.', do: ['Build match reports for the head coach', 'Track physical and tactical data across the squad', 'Support scouting with opposition analysis'] },
+  { id: 'j5', t: 'Store assistant (matchday)', d: 'Commercial', type: 'Part time', loc: 'Cheras', sum: 'Help fans find their kit at the stadium store on matchdays.', do: ['Serve fans at the stadium store', 'Keep stock and displays in order', 'Process sales and click-and-collect orders'] },
+  { id: 'j6', t: 'Community officer', d: 'Community', type: 'Contract', loc: 'Kuala Lumpur', sum: 'Run the club’s school visits, clinics and community events.', do: ['Plan and deliver community football sessions', 'Organise player visits to schools', 'Report on the reach of community programmes'] },
+];
+let dept = 'All';
+const DEPTS = ['All', ...new Set(JOBS.map((j) => j.d))];
+$('#deptChips').innerHTML = DEPTS.map((d) => `<button class="chip" role="tab" data-dept="${d}" aria-selected="${d === dept}">${d}</button>`).join('');
+$('#jobs').innerHTML = JOBS.map((j) => `<div class="job" data-dept="${j.d}" data-text="${esc((j.t + ' ' + j.d + ' ' + j.sum).toLowerCase())}">
+  <button class="job-h" type="button" aria-expanded="false" aria-controls="${j.id}-b"><span><b>${esc(j.t)}</b><small>${j.d}, ${j.loc}</small></span><span class="pill">${j.type}</span><span class="pill red">${j.d}</span>${icon('plus', 22)}</button>
+  <div class="job-b" id="${j.id}-b" hidden><div><p>${esc(j.sum)}</p><ul>${j.do.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div><button class="btn red sm" type="button" data-apply="${j.id}">${icon('send', 18)}Apply</button></div></div>`).join('');
+function filter() {
+  const q = $('#jq').value.trim().toLowerCase(); let n = 0;
+  $$('.job').forEach((el) => { const show = (dept === 'All' || el.dataset.dept === dept) && (!q || el.dataset.text.includes(q)); el.classList.toggle('out', !show); n += show; });
+  $('#jobCount').textContent = `${n} role${n === 1 ? '' : 's'}`; $('#noJobs').hidden = !!n;
+}
+$('#deptChips').addEventListener('click', (e) => { const b = e.target.closest('[data-dept]'); if (!b) return; dept = b.dataset.dept; $$('#deptChips .chip').forEach((c) => c.setAttribute('aria-selected', c === b)); filter(); });
+$('#jq').addEventListener('input', filter); filter();
+$('#jobs').addEventListener('click', (e) => {
+  const h = e.target.closest('.job-h');
+  if (h) { const o = h.getAttribute('aria-expanded') !== 'true'; h.setAttribute('aria-expanded', o); document.getElementById(h.getAttribute('aria-controls')).hidden = !o; return; }
+  const a = e.target.closest('[data-apply]'); if (a) apply(JOBS.find((j) => j.id === a.dataset.apply));
+});
+function apply(j) {
+  openDrawer(`<header class="dh"><span class="stk sm" style="--r:-3deg">${j.d}</span><h2 id="drawerTitle">${esc(j.t)}</h2><p class="dh-sub" style="text-align:left">${j.type}, ${j.loc}</p></header>
+  <div class="db" id="applyBox"><form class="form" id="apForm" novalidate>
+    <div class="field"><label for="an">Full name</label><input class="inp" id="an" autocomplete="name" data-req="Enter your name."><p class="err" id="an-err"></p></div>
+    <div class="field"><label for="ae">Email</label><input class="inp" id="ae" type="email" autocomplete="email" placeholder="name@example.com" data-req="Enter your email."><p class="err" id="ae-err"></p></div>
+    <div class="field"><label for="acv">CV</label><input class="inp" id="acv" type="file" accept=".pdf,.doc,.docx" data-req="Attach your CV as a PDF or Word file." style="padding-top:12px"><p class="help">PDF or Word. It stays on your device in this preview.</p><p class="err" id="acv-err"></p></div>
+    <div class="field"><label for="aw">Why City? <span class="opt">(optional)</span></label><textarea class="inp" id="aw" maxlength="600"></textarea></div>
+    <button class="btn red" type="submit">${icon('send', 20)}Send application</button></form></div>`);
+  $('#apForm').addEventListener('submit', (e) => {
+    e.preventDefault(); if (!validate(e.target)) return;
+    const r = e.target.querySelector('[type=submit]').getBoundingClientRect(); confetti(r.left + r.width / 2, r.top);
+    $('#applyBox').innerHTML = `<div class="success" tabindex="-1" id="okBox"><h3>Application in</h3><p>Thanks, ${esc($('#an').value.trim().split(' ')[0])}. This is a demo, so nothing was sent and no file left your device.</p><button class="btn white sm" type="button" id="doneBtn">Done</button></div>`;
+    $('#okBox').focus(); $('#doneBtn').addEventListener('click', closeDrawer);
+  });
+}
+reveal('.value, .job');
+</script>
+</body>
+</html>

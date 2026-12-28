@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D0D12">
+<title>Stadium Guide</title>
+<meta name="description" content="Your matchday guide to Kuala Lumpur Stadium in Cheras, home of KL City F.C.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,400..900;1,600..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="dash.css">
+<link rel="stylesheet" href="page.css">
+<link rel="icon" href="assets/badges/msl-kuala-lumpur-city.png">
+</head>
+<body class="theme-dark" data-page="stadium">
+<main id="main">
+  <section class="phead">
+    <span class="wm" aria-hidden="true">CHERAS</span>
+    <div class="wrap phead-in">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a><span aria-hidden="true">/</span><span>Stadium guide</span></nav>
+        <span class="stk ink" style="--r:-4deg"><span data-ic="pin" data-size="15"></span>Home ground</span>
+        <h1>Kuala Lumpur <em>Stadium</em></h1>
+        <p class="lead">Everything for a matchday in Cheras: where to sit, when to arrive and what to bring.</p>
+        <div class="poster-cta"><a class="btn white" href="./#tickets"><span data-ic="ticket"></span>Buy tickets</a><a class="btn ghost" href="#stands">Find your stand</a></div>
+      </div>
+      <div class="phead-vis"><img class="phead-photo" src="assets/img/stadium-night.webp" alt="Floodlit stadium at night"><div class="phead-stat"><b>18,000</b><span>seats in Cheras</span></div></div>
+    </div>
+  </section>
+
+  <section class="page-sec wrap" aria-label="Key facts">
+    <div class="kfacts">
+      <div><span>Capacity</span><b>18,000</b></div>
+      <div><span>Location</span><b>Cheras, KL</b></div>
+      <div><span>Stands</span><b>4</b></div>
+      <div><span>Next home game</span><b>Sun 11 Oct</b></div>
+    </div>
+  </section>
+
+  <section class="page-sec wrap" id="stands" aria-labelledby="h-stands">
+    <h2 class="hype-l sec-h2" id="h-stands">Pick your <em>stand</em></h2>
+    <div class="two">
+      <div class="st-map"><div class="stadium" id="stadium" role="radiogroup" aria-label="Stands at Kuala Lumpur Stadium"></div></div>
+      <div class="st-info" id="stInfo" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="page-sec wrap" aria-labelledby="h-day">
+    <h2 class="hype-l sec-h2" id="h-day">Your <em>matchday</em></h2>
+    <div class="tline" id="tline"></div>
+    <p class="muted-note">Gate times are printed on your ticket. Kick-off shown is Sunday's Malaysia Cup tie.</p>
+  </section>
+
+  <section class="page-sec wrap" aria-labelledby="h-go">
+    <div class="sec-row"><h2 class="hype-l" id="h-go">Getting <em>there</em></h2><div class="chips" id="goChips" role="tablist" aria-label="Travel mode"></div></div>
+    <div class="surface" id="goBox" role="tabpanel" aria-live="polite"></div>
+  </section>
+
+  <section class="page-sec wrap" aria-labelledby="h-bring">
+    <h2 class="hype-l sec-h2" id="h-bring">What to <em>bring</em></h2>
+    <div class="rules">
+      <div class="yes"><h3><span data-ic="checkCircle" data-size="24"></span>Bring</h3><ul><li>Your ticket, on your phone or printed</li><li>Photo ID that matches the booking</li><li>Club colours, scarves and flags</li><li>A light rain jacket for evening showers</li><li>A charged phone for Tap-Tap in the stands</li></ul></div>
+      <div class="no"><h3><span data-ic="close" data-size="24"></span>Leave at home</h3><ul><li>Flares, smoke bombs and fireworks</li><li>Glass bottles and cans</li><li>Outside alcohol</li><li>Laser pointers and drones</li><li>Large banners without club approval</li></ul></div>
+    </div>
+    <p class="muted-note">These are standard ground rules. The full ground regulations are published at launch.</p>
+  </section>
+
+  <section class="page-sec wrap" aria-labelledby="h-faq">
+    <h2 class="hype-l sec-h2" id="h-faq">Good to <em>know</em></h2>
+    <div id="faq"></div>
+  </section>
+</main>
+<script type="module">
+import { $, $$, esc, icon, reveal, accordion } from './site.js';
+import { stands } from './js/data.js';
+
+const GEO = { N: { d: 'M70 20H430L400 70H100Z', tx: 250, ty: 44 }, S: { d: 'M100 280H400L430 330H70Z', tx: 250, ty: 312 }, W: { d: 'M20 60L80 90V260L20 290Z', tx: 48, ty: 172, rot: -90 }, E: { d: 'M480 60L420 90V260L480 290Z', tx: 452, ty: 172, rot: 90 } };
+const MORE = {
+  N: ['The home end, behind the goal', 'Loudest part of the ground for chanting', 'Best for standing with the City Boys'],
+  W: ['Covered grandstand along the touchline', 'Best view of the whole pitch', 'Dugouts and tunnel on this side'],
+  E: ['Family zone along the touchline', 'Calmer atmosphere for younger fans', 'Good sightlines across the pitch'],
+  S: ['Allocated to away supporters', 'Separate entry for visiting fans', 'Sold out for Sunday'],
+};
+$('#stadium').innerHTML = `<svg viewBox="0 0 500 350">
+  <rect class="pitch-r" x="110" y="90" width="280" height="170" rx="6"/><g class="pitch-l"><line x1="250" y1="90" x2="250" y2="260"/><circle cx="250" cy="175" r="26"/><rect x="110" y="135" width="36" height="80"/><rect x="354" y="135" width="36" height="80"/></g>
+  ${stands.map((s) => { const g = GEO[s.id], t = g.rot ? `transform="rotate(${g.rot} ${g.tx} ${g.ty})"` : '';
+    return `<g class="stand ${s.soldOut ? 'sold' : ''}" data-stand="${s.id}" role="radio" aria-checked="false" tabindex="0" aria-label="${s.name}"><path d="${g.d}"/><text x="${g.tx}" y="${g.ty}" text-anchor="middle" ${t}>${s.name.split(' ')[0]}</text><text class="sub" x="${g.tx}" y="${g.ty + 16}" text-anchor="middle" ${t}>${s.soldOut ? 'Away' : 'RM' + s.price}</text></g>`; }).join('')}</svg>`;
+function pick(id) {
+  const s = stands.find((x) => x.id === id);
+  $$('.stand').forEach((g) => g.setAttribute('aria-checked', g.dataset.stand === id));
+  $('#stInfo').innerHTML = `<span class="stk ${s.soldOut ? 'ink' : 'red'} sm" style="--r:-3deg">${s.soldOut ? 'Sold out' : 'RM' + s.price + ' on Sunday'}</span>
+    <h3 style="margin-top:16px">${esc(s.name)}</h3><p class="tag">${esc(s.tag)}</p>
+    <ul>${MORE[id].map((m) => `<li>${icon('checkCircle', 20)}${esc(m)}</li>`).join('')}</ul>
+    ${s.soldOut ? '' : `<p style="margin-top:24px"><a class="btn red sm" href="./#tickets">${icon('ticket', 18)}Book the ${esc(s.name.split(' ')[0])}</a></p><p class="muted-note">Prices and availability are samples.</p>`}`;
+}
+$('#stadium').addEventListener('click', (e) => { const g = e.target.closest('[data-stand]'); if (g) pick(g.dataset.stand); });
+$('#stadium').addEventListener('keydown', (e) => { const g = e.target.closest('[data-stand]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(g.dataset.stand); } });
+pick('N');
+
+$('#tline').innerHTML = [
+  ['bus', 'Travel', 'Leave early. Roads around Cheras get busy on matchday evenings.'],
+  ['ticket', 'Gates open', 'Have your ticket ready. Your gate time is on the ticket.'],
+  ['users', 'Line-ups', 'Team news drops 1 hour before kick-off in the app.'],
+  ['whistle', 'Kick-off', 'Sunday 11 October, 8.15pm. Tap-Tap goes live.'],
+  ['home', 'Full time', 'Exit by your stand’s nearest gate and follow steward directions.'],
+].map(([ic, t, d]) => `<div class="tstep ${t === 'Kick-off' ? 'ko' : ''}"><span class="dotc">${icon(ic === 'bus' ? 'pin' : ic, 24)}</span><b>${t}</b><span>${d}</span></div>`).join('');
+
+const GO = {
+  Train: ['Rail is the easiest way to avoid matchday traffic.', 'The nearest stations and walking routes are confirmed by the club at launch.', 'Allow extra time for crowds after the final whistle.'],
+  Car: ['Parking around the stadium fills up quickly on matchdays.', 'Official parking areas are confirmed by the club at launch.', 'Car-share with friends and arrive early.'],
+  'Ride-hailing': ['Set your drop-off to Kuala Lumpur Stadium, Cheras.', 'Pick-up after the match is busiest in the first 30 minutes.', 'Walk a few minutes away from the gates for a faster pick-up.'],
+};
+let mode = 'Train';
+$('#goChips').innerHTML = Object.keys(GO).map((m) => `<button class="chip" role="tab" data-go="${m}" aria-selected="${m === mode}">${m}</button>`).join('');
+const paintGo = () => { $('#goBox').innerHTML = `<h3 class="hype-s">${mode}</h3><ul class="earn" style="margin-top:12px">${GO[mode].map((l) => `<li><span class="ei">${icon('pin', 18)}</span><span>${l}</span></li>`).join('')}</ul>`; };
+$('#goChips').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (!b) return; mode = b.dataset.go; $$('#goChips .chip').forEach((c) => c.setAttribute('aria-selected', c === b)); paintGo(); });
+paintGo();
+
+$('#faq').innerHTML = accordion([
+  ['Is the stadium accessible?', 'Wheelchair spaces and companion seats are available. <a href="contact.html">Contact us</a> before the match so stewards can help on arrival.'],
+  ['Can I buy tickets at the stadium?', 'Buying online is quickest. Any matchday ticket windows are announced before each game.'],
+  ['Where do away fans sit?', 'Visiting supporters are in the South Stand, which has its own entry.'],
+  ['Is there a family area?', 'Yes, the East Stand is the family zone.'],
+]);
+reveal('.kfacts, .st-map, .st-info, .tstep, #goBox, .rules > div, #faq');
+</script>
+</body>
+</html>

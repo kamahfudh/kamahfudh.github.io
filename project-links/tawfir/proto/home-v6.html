@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tawfir Phase 1 Home</title>
+<!-- Tawfir v2 copy of waqaf-annur/home-v6.html (Nov 2026). Separate file: editing it does not change the old prototype. Links to other pages show a toast. -->
+<!--
+THESIS: The day's worship as a gentle quest line: prayers, Quran, dhikr and giving earn Khair
+  (light), levels and badges. Goals are personal or shared by the kariah, never a ranking of
+  individual piety, and nothing is luck-based.
+OWN-WORLD: Night navy #090D26 with brand blue glows, gold #FFC94D for rewards, brand red diamonds
+  (from the logo) as the reward particle. Glass cards with hairline light edges. Bricolage
+  Grotesque for numbers and titles, Urbanist for text, Amiri for Arabic.
+STORY: See your level and streak, take on the next prayer quest, clear today's quests and claim
+  Khair, walk the Quran journey, collect badges, push the kariah challenge, lay bricks of the
+  waqaf masjid.
+FIRST VIEWPORT: Level ring avatar + Khair and streak pills; the prayer quest card with orbit
+  rings, the next prayer, its reward and the five-prayer chain.
+FORM: Gamified extension of the chosen Premium Classic home (user request).
+-->
+<script src="phicons.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* KFGQPC Uthmanic Script HAFS: the Madinah mushaf font, used for all Quran and Arabic text */
+@font-face{font-family:'Uthmanic Hafs';src:url('../fonts/UthmanicHafs.otf') format('opentype');font-display:swap}
+
+@property --bg{syntax:"<color>";inherits:true;initial-value:#07060D}
+@property --glowA{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --glowB{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --card1{syntax:"<color>";inherits:true;initial-value:#2B3F9E}
+@property --card2{syntax:"<color>";inherits:true;initial-value:#1A2368}
+@property --card3{syntax:"<color>";inherits:true;initial-value:#0E1340}
+@property --acc{syntax:"<color>";inherits:true;initial-value:#FFE08A}
+@property --accInk{syntax:"<color>";inherits:true;initial-value:#3B54A5}
+@property --acc2{syntax:"<color>";inherits:true;initial-value:#FF9F2E}
+:root{
+  --bg:#07060D;--bg-2:#100E1A;--glass:rgba(255,255,255,.055);--edge:rgba(255,255,255,.1);
+  --tx:#F3F5FF;--tx-2:rgba(243,245,255,.7);--tx-3:rgba(243,245,255,.48);
+  --blue:#3B54A5;--blue-hi:#6E8BFF;--red:#E41C40;--gold:#FFC94D;--gold-2:#FF9F2E;--green:#2FD39A;
+  --ink:#454C6E;--ease-out:cubic-bezier(.16,1,.3,1);--ease-spring:cubic-bezier(.3,1.18,.5,1);
+  --disp:Urbanist,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#000;font-family:Urbanist,system-ui,sans-serif;color:var(--tx);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:12px}
+svg{display:block}
+.device{position:relative;width:min(100%,430px);height:100dvh;margin:0 auto;overflow:hidden;background:var(--bg);transition:--bg 1.4s,--glowA 1.4s,--glowB 1.4s,--card1 1.4s,--card2 1.4s,--card3 1.4s,--acc 1.4s,--acc2 1.4s,--accInk 1.4s}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding-bottom:130px;
+  background:radial-gradient(90% 45% at 80% 0%,var(--glowA),transparent 70%),radial-gradient(70% 35% at 0% 26%,var(--glowB),transparent 70%),var(--bg)}
+.screen::-webkit-scrollbar{display:none}
+/* drifting motes of light behind everything */
+.motes{position:absolute;inset:0;height:560px;pointer-events:none;overflow:hidden}
+.motes i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:0;animation:mote 9s linear infinite}
+@keyframes mote{0%{opacity:0;transform:translateY(0)}15%{opacity:.6}100%{opacity:0;transform:translateY(-220px)}}
+
+/* top: level + wallet */
+.top{position:relative;display:flex;align-items:center;gap:12px;padding:calc(18px + env(safe-area-inset-top)) 18px 0}
+.lv{position:relative;width:58px;height:58px;flex:none}
+.lv svg{position:absolute;inset:0;width:58px;height:58px;transform:rotate(-90deg)}
+.lv circle{fill:none;stroke-width:4}
+.lv .bg{stroke:rgba(255,255,255,.1)}
+.lv .fg{stroke:url(#lvg);stroke-linecap:round;stroke-dasharray:166;stroke-dashoffset:166;animation:ring 1.6s .3s var(--ease-out) forwards}
+@keyframes ring{to{stroke-dashoffset:calc(166 - 166 * .78)}}
+.lv .face{position:absolute;inset:7px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:#4A2A12;background:linear-gradient(150deg,#FFE0BD,#E2A06C)}
+.lv .badge{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);font-family:var(--disp);font-size:11px;font-weight:800;color:#2A1A00;background:linear-gradient(180deg,#FFE08A,var(--gold));padding:2px 7px;border-radius:999px;box-shadow:0 0 0 2px var(--bg);white-space:nowrap}
+.who{flex:1;line-height:1.2;min-width:0}
+.who b{display:block;font-size:17px;font-weight:800}
+.who small{font-size:12.5px;font-weight:700;color:var(--acc)}
+.xp{display:block;margin-top:5px;font-size:11.5px;color:var(--tx-3);font-weight:600}
+.bell{position:relative;flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--glass);box-shadow:inset 0 0 0 1px var(--edge);transition:transform .2s var(--ease-out)}
+.bell:active{transform:scale(.92)}
+.bell svg{width:21px;height:21px;fill:none;stroke:var(--tx);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bell i{position:absolute;top:11px;right:12px;width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--bg)}
+.bell.ring svg{animation:ringb .9s ease-in-out}
+@keyframes ringb{15%,45%{transform:rotate(14deg)}30%,60%{transform:rotate(-12deg)}75%{transform:rotate(4deg)}}
+.device[data-mode=light] .bell{box-shadow:0 1px 2px rgba(16,21,47,.05),0 12px 26px -18px rgba(16,21,47,.3)}
+.device[data-mode=light] .bell i{box-shadow:0 0 0 2px #fff}
+.pills{display:grid;gap:6px;justify-items:end}
+.pl{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px 0 7px;border-radius:999px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--edge);font-family:var(--disp);font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+.pl svg{width:18px;height:18px}
+.pl.flame svg{animation:flick 1.4s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes flick{25%{transform:scale(1.06,.94) rotate(-3deg)}50%{transform:scale(.96,1.06)}75%{transform:scale(1.04,.97) rotate(3deg)}}
+.pl.bump,.lv.bump{animation:bump .6s var(--ease-spring)}
+@keyframes bump{40%{transform:scale(1.18)}}
+
+/* hero: prayer quest */
+.quest{position:relative;margin:24px 16px 0;padding:22px 20px 20px;border-radius:32px;overflow:hidden;isolation:isolate;
+  background:linear-gradient(165deg,var(--card1) 0%,var(--card2) 50%,var(--card3) 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 30px 60px -28px var(--glowA);animation:pop .9s .1s var(--ease-out) both}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}}
+.orbit{position:absolute;right:-70px;top:-70px;width:260px;height:260px;z-index:-1}
+.orbit i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.12)}
+.orbit i:nth-child(2){inset:30px;border-color:rgba(255,255,255,.09)}
+.orbit i:nth-child(3){inset:60px;border-color:rgba(255,201,77,.2)}
+.orbit .sat{position:absolute;inset:0;animation:spin 14s linear infinite}
+.orbit .sat::before{content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px 2px var(--acc)}
+.orbit .sat.b{inset:30px;animation-duration:9s;animation-direction:reverse}
+.orbit .sat.b::before{background:#fff;width:6px;height:6px;margin-left:-3px;box-shadow:0 0 10px 2px rgba(255,255,255,.5)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.emblem{position:absolute;right:28px;top:34px;width:96px;height:96px;z-index:-1;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.q-k{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--acc)}
+.q-k i{width:6px;height:6px;border-radius:50%;background:var(--acc);animation:live 1.4s ease-in-out infinite}
+@keyframes live{50%{opacity:.3}}
+.quest h1{font-family:var(--disp);font-size:52px;font-weight:800;letter-spacing:-.035em;line-height:1;margin-top:10px}
+.quest .when{margin-top:8px;font-size:16px;font-weight:600;color:var(--tx-2)}
+.quest .when b{color:#fff;font-variant-numeric:tabular-nums}
+.reward{display:inline-flex;align-items:center;gap:6px;margin-top:14px;height:32px;padding:0 12px 0 8px;border-radius:999px;background:rgba(255,201,77,.14);box-shadow:inset 0 0 0 1px rgba(255,201,77,.35);font-family:var(--disp);font-size:14px;font-weight:800;color:var(--gold)}
+.reward svg{width:18px;height:18px}
+.arcbox{margin:14px -20px 0;height:128px}
+.arcbox svg{width:100%;height:100%;overflow:visible}
+.arcbox .stn .dot{fill:#1A2160;stroke:rgba(255,255,255,.55);stroke-width:2;transition:fill .4s,stroke .4s,transform .4s var(--ease-spring);transform-box:fill-box;transform-origin:center}
+.arcbox .stn.lit .dot{fill:var(--acc2);stroke:var(--acc);transform:scale(1.2)}
+.arcbox .stn .ring{fill:none;stroke:transparent;stroke-width:1.5}
+.arcbox .stn.nx .dot{fill:#fff;stroke:#fff}
+.arcbox .stn.nx .ring{stroke:#fff;transform-box:fill-box;transform-origin:center;animation:stPing 1.8s var(--ease-out) infinite}
+@keyframes stPing{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(1.6)}}
+.arcbox .halo{animation:live 3s ease-in-out infinite}
+.chain{display:grid;grid-template-columns:repeat(5,1fr);margin-top:6px;padding:8px 4px;border-radius:20px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+/* per-prayer sky elements inside the quest card */
+.qscene{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.qscene g{animation:sceneIn 1.2s var(--ease-out) both}
+@keyframes sceneIn{from{opacity:0}}
+.qscene .cl{animation:cloud 30s linear infinite}
+.qscene .cl.b{animation-duration:44s;animation-direction:reverse}
+@keyframes cloud{from{transform:translateX(-60px)}to{transform:translateX(60px)}}
+.qscene .rays{transform-origin:330px 40px;animation:rays 40s linear infinite}
+@keyframes rays{to{transform:rotate(360deg)}}
+.qscene .mist{animation:mist 9s ease-in-out infinite alternate}
+@keyframes mist{to{transform:translateX(24px)}}
+.qscene .tw{animation:tw 3s ease-in-out infinite}.qscene .tw:nth-child(2n){animation-delay:-1.4s}.qscene .tw:nth-child(3n){animation-delay:-2.2s}
+@keyframes tw{50%{opacity:.15}}
+.qscene .shoot{animation:shoot 6s 2s ease-in infinite;opacity:0}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0)}3%{opacity:1}10%{opacity:0;transform:translate(-120px,60px)}100%{opacity:0;transform:translate(-120px,60px)}}
+.qscene .bird{animation:bird 14s linear infinite}
+@keyframes bird{from{transform:translate(-40px,0)}to{transform:translate(380px,-30px)}}
+.themes{margin:28px 16px 0;padding:14px;border-radius:20px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--edge)}
+.themes p{font-size:12.5px;color:var(--tx-3);font-weight:700;margin:0 4px 10px}
+.themes .seg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.themes button{height:52px;border-radius:14px;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(160deg,var(--a),var(--b));box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);transition:transform .2s var(--ease-out),box-shadow .2s}
+.themes button:active{transform:scale(.94)}
+.themes button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff,0 8px 16px -8px var(--b)}
+
+
+/* prayer emblem: one glyph per prayer, weather-icon convention */
+.emblem2{position:absolute;right:16px;top:54px;width:84px;height:84px;z-index:-1;pointer-events:none;animation:float 5s ease-in-out infinite}
+.emblem2 svg{width:84px;height:84px;overflow:visible}
+.emblem2 .in{animation:embIn .9s var(--ease-out) both}
+@keyframes embIn{from{opacity:0;transform:translateY(10px) scale(.9)}}
+.emblem2 .rise{animation:rise2 1.4s .1s var(--ease-out) both}
+@keyframes rise2{from{transform:translateY(14px)}}
+.emblem2 .set{animation:set2 1.4s .1s var(--ease-out) both}
+@keyframes set2{from{transform:translateY(-12px)}}
+.emblem2 .spin2{transform-box:view-box;transform-origin:42px 28px;animation:spin 40s linear infinite}
+.emblem2 .trail{stroke-dashoffset:40;animation:trail 1.6s .2s var(--ease-out) both}
+@keyframes trail{from{opacity:0}}
+.emblem2 .spin{transform-box:view-box;transform-origin:42px 40px;animation:spin 30s linear infinite}
+.emblem2 .tw{animation:tw 2.6s ease-in-out infinite}.emblem2 .tw:nth-of-type(2){animation-delay:-1s}.emblem2 .tw:nth-of-type(3){animation-delay:-1.8s}
+.emblem2 .arrow{animation:nudgeY 2.2s ease-in-out infinite}
+@keyframes nudgeY{50%{transform:translateY(var(--dy,-3px))}}
+/* compact quest card */
+.markw{display:inline-flex;align-items:center;gap:8px}
+.pts50{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 11px 0 8px;border-radius:12px;background:rgba(255,201,77,.16);box-shadow:inset 0 0 0 1px rgba(255,201,77,.4);font-family:var(--disp);font-size:14px;font-weight:800;color:var(--gold)}
+.pts50 svg{width:16px;height:16px}
+.emblem2{top:30px!important}
+
+.quest{padding:18px 18px 16px;border-radius:28px}
+.quest .orbit{display:none}
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.qtop .reward{margin-top:0;height:28px;font-size:12.5px;padding:0 10px 0 7px}
+.qtop .reward svg{width:15px;height:15px}
+.quest h1{font-size:40px;margin-top:10px}
+.quest .when{margin-top:4px;font-size:14.5px}
+.arcbox{margin:6px -18px 0;height:92px}
+.chain{margin-top:2px;padding:8px 2px;border-radius:16px}
+.node{gap:4px;font-size:11.5px}
+.node .o{width:24px;height:24px}
+.node svg{width:13px;height:13px}
+.node.now .o::after{width:24px;height:24px}
+.node.now .o{box-shadow:0 0 0 3px rgba(255,255,255,.18)}
+.chain-note{margin-top:12px;font-size:12.5px}
+.quest .go{height:36px;padding:0 14px;border-radius:12px;font-size:13px}
+/* the five-prayer chain */
+.chainx{}
+.chainx::before{content:"";position:absolute;left:10%;right:10%;top:21px;height:3px;border-radius:3px;background:rgba(255,255,255,.12)}
+.chain .fill{position:absolute;left:10%;top:21px;height:3px;border-radius:3px;width:var(--w,0%);background:linear-gradient(90deg,var(--gold-2),var(--gold));box-shadow:0 0 10px rgba(255,201,77,.6);transform-origin:left;animation:fillx 1.4s .6s var(--ease-out) both}
+@keyframes fillx{from{transform:scaleX(0)}}
+.node{position:relative;display:grid;justify-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--tx-3)}
+.node .o{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#1A2160;box-shadow:inset 0 0 0 2px rgba(255,255,255,.14);transition:all .4s var(--ease-spring)}
+.node svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.node.done{color:var(--tx-2)}
+.node.done .o{background:linear-gradient(160deg,var(--acc),var(--acc2));color:#2A1A10;box-shadow:0 0 0 3px rgba(255,255,255,.12),0 8px 18px -6px var(--acc2)}
+.node.now{color:#fff}
+.node.now .o{background:#fff;color:var(--blue);box-shadow:0 0 0 4px rgba(255,255,255,.18)}
+.node.now .o::after{content:"";position:absolute;width:36px;height:36px;border-radius:50%;border:2px solid #fff;animation:ping 1.8s var(--ease-out) infinite}
+@keyframes ping{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(1.5)}}
+.node.now.done .o{background:linear-gradient(160deg,var(--acc),var(--acc2));color:#2A1A10}
+.node.now.done .o::after{display:none}
+.node .o{position:relative}
+.node:disabled{cursor:default}
+.node{animation:rise .6s var(--ease-out) both;animation-delay:calc(.5s + var(--i) * 70ms)}
+.chain-note{margin-top:16px;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--tx-2)}
+.chain-note b{color:#fff}
+.go{height:40px;padding:0 16px;border-radius:14px;background:#fff;color:var(--bg);font-weight:800;font-size:14px;transition:transform .2s var(--ease-out)}
+.go:active{transform:scale(.95)}
+
+/* sections */
+.sec{margin:38px 16px 0}
+.sh{display:flex;align-items:baseline;justify-content:space-between;margin:0 4px 14px}
+.sh h2{font-family:var(--disp);font-size:21px;font-weight:800;letter-spacing:-.02em}
+.sh .meta,.sh button{font-size:13.5px;font-weight:700;color:var(--tx-3)}
+.glass{background:var(--glass);border-radius:24px;box-shadow:inset 0 0 0 1px var(--edge)}
+
+.sc4{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:22px 12px 0}
+.sc4 button{display:grid;justify-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--tx-2);text-align:center;line-height:1.2}
+.sc4 span{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:var(--glass);box-shadow:inset 0 0 0 1px var(--edge);transition:transform .25s var(--ease-spring)}
+.sc4 button:active span{transform:scale(.9)}
+.sc4 svg{width:23px;height:23px;fill:none;stroke:var(--tx);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.device[data-mode=light] .sc4 span{box-shadow:0 1px 2px rgba(16,21,47,.05),0 12px 26px -18px rgba(16,21,47,.3)}
+/* daily quests */
+.ql{display:grid;gap:10px}
+.qi{position:relative;display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;padding:14px;overflow:hidden}
+.qi .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--c,rgba(110,139,255,.18))}
+.qi .ic svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.qi h3{font-size:15px;font-weight:800}
+.qi .bar{height:5px;border-radius:5px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden}
+.qi .bar i{display:block;height:100%;width:var(--p);border-radius:inherit;background:linear-gradient(90deg,var(--blue-hi),#A9B9FF);transform-origin:left;transform:scaleX(0);transition:transform 1.1s var(--ease-out)}
+.seen .qi .bar i{transform:none}
+.qi small{display:block;font-size:12px;color:var(--tx-3);font-weight:600;margin-top:5px}
+.qi .rw{display:grid;justify-items:end;gap:6px}
+.qi .pts{display:inline-flex;align-items:center;gap:4px;font-family:var(--disp);font-size:13px;font-weight:800;color:var(--gold)}
+.qi .pts svg{width:14px;height:14px}
+.claim{height:34px;padding:0 14px;border-radius:12px;font-weight:800;font-size:13px;background:linear-gradient(180deg,#FFE08A,var(--gold));color:#2A1A00;box-shadow:0 6px 14px -6px rgba(255,201,77,.8);animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,80%,100%{transform:none}85%{transform:rotate(-4deg) scale(1.05)}90%{transform:rotate(4deg) scale(1.05)}}
+.qi.claimed{opacity:.55}
+.qi.claimed .claim{display:none}
+.qi .doneTag{display:none;font-size:12px;font-weight:800;color:var(--green)}
+.qi.claimed .doneTag{display:inline}
+.qi .shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.12) 50%,transparent 60%);transform:translateX(-100%)}
+.qi.ready .shine{animation:shine 3s 1s ease-in-out infinite}
+@keyframes shine{0%{transform:translateX(-100%)}40%,100%{transform:translateX(100%)}}
+
+/* streak week */
+.streak{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:18px}
+.big{font-family:var(--disp);font-size:56px;font-weight:800;line-height:.9;letter-spacing:-.04em;background:linear-gradient(180deg,#FFE08A,var(--gold-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.big small{display:block;font-family:Urbanist;font-size:13px;letter-spacing:0;color:var(--tx-2);-webkit-text-fill-color:var(--tx-2);margin-top:6px;font-weight:700}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dy{display:grid;justify-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--tx-3)}
+.dy span{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.06)}
+.dy svg{width:18px;height:18px}
+.dy.lit span{background:linear-gradient(160deg,rgba(255,159,46,.35),rgba(228,28,64,.3))}
+.dy.today span{box-shadow:0 0 0 2px var(--acc)}
+.dy.lit span{animation:pop .5s var(--ease-spring) both;animation-delay:calc(var(--i) * 70ms)}
+.mile{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);font-size:13px;color:var(--tx-2);font-weight:600}
+.mile b{color:#fff}
+.mile svg{width:28px;height:28px;flex:none}
+
+/* quran journey */
+.journey{position:relative;padding:18px 18px 16px;overflow:hidden}
+.journey .ar{font-family:"Uthmanic Hafs","Amiri Quran",Amiri,serif;font-size:26px;line-height:1.2;color:var(--tx-2)}
+.journey h3{font-size:15px;font-weight:800}
+.journey p{font-size:13px;color:var(--tx-3);font-weight:600}
+.jhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.map{position:relative;height:140px;margin-top:10px}
+.map svg{width:100%;height:100%;overflow:visible}
+.map .road{fill:none;stroke:rgba(255,255,255,.1);stroke-width:10;stroke-linecap:round}
+.map .done{fill:none;stroke:url(#jg);stroke-width:4;stroke-linecap:round;stroke-dasharray:var(--L);stroke-dashoffset:var(--L);transition:stroke-dashoffset 1.6s var(--ease-out)}
+.seen .map .done{stroke-dashoffset:var(--off)}
+.map .jn circle{fill:#1A2160;stroke:rgba(255,255,255,.25);stroke-width:2}
+.map .jn.ok circle{fill:var(--gold);stroke:none}
+.map .jn text{font-family:var(--disp);font-size:10px;font-weight:800;fill:var(--tx-3);text-anchor:middle}
+.map .jn.ok text{fill:#3A2400}
+.map .lane{fill:none;stroke:rgba(255,255,255,.18);stroke-width:1.5;stroke-dasharray:3 6}
+.map .jn.cur circle{fill:#1A2160;stroke:var(--gold);stroke-width:2.5}
+.map .jn.cur text{fill:#fff}
+#me .bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+#me .here{fill:var(--gold);stroke:#fff;stroke-width:2}
+#me .here{animation:herePulse 2s var(--ease-out) infinite;transform-box:fill-box;transform-origin:center}
+@keyframes herePulse{0%{filter:drop-shadow(0 0 0 rgba(255,201,77,.8))}70%{filter:drop-shadow(0 0 7px rgba(255,201,77,0))}}
+.jfoot{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.jfoot .go{background:var(--blue-hi);color:#fff}
+
+/* badges */
+.rail{display:flex;gap:12px;overflow-x:auto;margin:0 -16px;padding:4px 16px 8px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.rail::-webkit-scrollbar{display:none}
+.bd{flex:0 0 132px;scroll-snap-align:start;display:grid;justify-items:center;gap:10px;padding:18px 10px 14px;text-align:center}
+.gem{position:relative;width:76px;height:76px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4))}
+.gem svg{width:76px;height:76px}
+.gem .gl{animation:gleam 3.6s ease-in-out infinite;animation-delay:var(--gd,0s)}
+@keyframes gleam{0%{transform:translateX(-40px) skewX(-20deg)}50%,100%{transform:translateX(110px) skewX(-20deg)}}
+.bd b{font-size:13.5px;font-weight:800;line-height:1.2}
+.bd small{font-size:11.5px;color:var(--tx-3);font-weight:600}
+.bd.lock .gem{filter:grayscale(1) brightness(.55)}
+.bd.lock .gem .gl{display:none}
+.bd .mini{width:100%;height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+.bd .mini i{display:block;height:100%;width:var(--p);background:var(--blue-hi);border-radius:inherit}
+
+/* kariah challenge */
+.team{padding:18px;position:relative;overflow:hidden;background:linear-gradient(150deg,rgba(47,211,154,.16),rgba(110,139,255,.08)),var(--glass)}
+.team h3{font-family:var(--disp);font-size:19px;font-weight:800;letter-spacing:-.01em}
+.team p{font-size:13px;color:var(--tx-2);font-weight:600;margin-top:4px}
+.team .row{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+.faces{display:flex}
+.faces span{width:30px;height:30px;border-radius:50%;margin-left:-8px;box-shadow:0 0 0 2px #12204A;display:grid;place-items:center;font-size:11px;font-weight:800;color:#1A1A1A}
+.faces span:first-child{margin-left:0}
+.team .count{font-family:var(--disp);font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.team .count small{font-family:Urbanist;font-size:13px;color:var(--tx-3);font-weight:600}
+.tbar{position:relative;height:12px;border-radius:12px;background:rgba(255,255,255,.08);margin-top:12px;overflow:hidden}
+.tbar i{position:absolute;inset:0 auto 0 0;width:68%;border-radius:inherit;background:linear-gradient(90deg,#1FB585,var(--green));transform-origin:left;transform:scaleX(0);transition:transform 1.6s var(--ease-out)}
+.tbar i::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.18) 0 8px,transparent 8px 16px);animation:stripes 1s linear infinite}
+@keyframes stripes{to{background-position:18px 0}}
+.seen .tbar i{transform:none}
+.team .mine{margin-top:10px;font-size:12.5px;color:var(--tx-2);font-weight:600}
+.team .mine b{color:var(--green)}
+
+/* waqaf bricks */
+.bricks{padding:18px}
+.bricks h3{font-family:var(--disp);font-size:19px;font-weight:800;letter-spacing:-.01em}
+.bricks p{font-size:13px;color:var(--tx-2);font-weight:600;margin-top:4px}
+.wall{position:relative;margin:16px auto 6px;width:100%;aspect-ratio:22/13}
+.wall svg{width:100%;height:100%}
+.wall rect{fill:rgba(255,255,255,.07);rx:1.5}
+.wall rect.on{fill:url(#brk);opacity:0;animation:lay .45s var(--ease-spring) forwards;animation-delay:calc(var(--d) * 12ms);transform-box:fill-box;transform-origin:center}
+@keyframes lay{from{opacity:0;transform:translateY(-6px) scale(.6)}to{opacity:1;transform:none}}
+.wall rect.mine{fill:var(--gold)}
+.wall:not(.go-on) rect.on{animation:none;opacity:0}
+.bnums{display:flex;justify-content:space-between;align-items:baseline}
+.bnums b{font-family:var(--disp);font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.bnums span{font-size:13px;color:var(--tx-3);font-weight:600}
+.lay{margin-top:14px;width:100%;height:52px;border-radius:18px;background:var(--red);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 12px 22px -12px rgba(228,28,64,.9);transition:transform .2s var(--ease-out)}
+.lay:active{transform:scale(.97)}
+.lay svg{width:18px;height:18px;fill:#fff}
+
+/* Build the masjid: same look as the Waqaf & Donation "lasting gift" card (home content kept) */
+.bjar{position:relative;padding:22px 20px 20px;border-radius:30px;overflow:hidden;isolation:isolate;color:#fff;
+  background:radial-gradient(120% 70% at 50% 100%,rgba(255,201,77,.22),transparent 60%),linear-gradient(170deg,var(--card1),var(--card2) 55%,var(--card3));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 34px 60px -32px var(--glowA)}
+.device:not([data-mode=light]) .bjar{background:radial-gradient(90% 55% at 15% 0%,color-mix(in srgb,var(--card1) 26%,transparent),transparent 70%),radial-gradient(120% 60% at 50% 100%,rgba(255,201,77,.12),transparent 60%),linear-gradient(170deg,color-mix(in srgb,var(--card2) 24%,#14121C),color-mix(in srgb,var(--card3) 14%,#0D0B14) 75%);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 0 0 1px rgba(255,255,255,.07),0 30px 60px -34px rgba(0,0,0,.8)}
+.bjar h3{font-size:20px;color:#fff}
+.bjar>p{font-size:14px;color:rgba(255,255,255,.8);font-weight:500;margin-top:6px}
+.bjar .wall{margin:18px -6px 0;aspect-ratio:22/13}
+.bjar .wall svg{overflow:visible}
+.bjar .wall rect{fill:rgba(255,255,255,.12)}
+.bjar .wall rect.on{fill:rgba(255,255,255,.62);animation-delay:calc(.35s + var(--d) * 9ms)}
+.bjar .wall rect.mine{fill:#FFC94D;filter:drop-shadow(0 0 4px rgba(255,201,77,.9))}
+.bjar .wall .halo{fill:url(#bhalo);opacity:.9}
+.device:not([data-mode=light]) .bjar .wall rect{fill:rgba(255,255,255,.06)}
+.device:not([data-mode=light]) .bjar .wall rect.on{fill:rgba(228,224,255,.3)}
+.device:not([data-mode=light]) .bjar .wall rect.mine{fill:#FFC94D}
+.bjar .legend{display:flex;gap:16px;margin-top:10px;font-size:12px;font-weight:700;color:rgba(255,255,255,.78);flex-wrap:wrap}
+.bjar .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.bjar .legend .lk{background:rgba(255,255,255,.62)}.bjar .legend .ln{background:rgba(255,255,255,.14)}
+.device:not([data-mode=light]) .bjar .legend .lk{background:rgba(228,224,255,.3)}.device:not([data-mode=light]) .bjar .legend .ln{background:rgba(255,255,255,.08)}
+.bproj{margin-top:16px;padding:14px;border-radius:20px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.bjar .bnums{flex-wrap:wrap;gap:4px 10px}
+.bjar .bnums b{font-size:22px;color:#fff}
+.bjar .bnums span{font-size:12.5px;color:rgba(255,255,255,.78)}
+.bproj .pb{height:5px;border-radius:5px;background:rgba(255,255,255,.2);margin-top:9px;overflow:hidden}
+.bproj .pb i{display:block;height:100%;width:71%;border-radius:inherit;background:linear-gradient(90deg,#FFC94D,#FFE08A);transform-origin:left;animation:bgrow 1.4s .5s var(--ease-out) both}
+@keyframes bgrow{from{transform:scaleX(0)}to{transform:none}}
+.bjar .lay{margin-top:14px;height:48px;border-radius:14px;background:#fff;color:#10152F;box-shadow:0 12px 24px -14px rgba(0,0,0,.6)}
+.bjar .lay i{color:#D33C8E}
+@media (prefers-reduced-motion:reduce){.bproj .pb i{animation:none}}
+.end{margin:44px 20px 0;text-align:center;font-size:12px;color:var(--tx-3)}
+
+/* reward particles + floater */
+.fx{position:absolute;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+.fx .p{position:absolute;width:10px;height:10px;transform:rotate(45deg);border-radius:2px}
+.fx .plus{position:absolute;font-family:var(--disp);font-weight:800;font-size:20px;color:var(--gold);text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.lvup{position:absolute;z-index:90;left:50%;top:40%;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;text-align:center;padding:22px 26px;border-radius:26px;background:linear-gradient(160deg,var(--card1),var(--card3));box-shadow:inset 0 0 0 1px rgba(255,201,77,.4),0 30px 60px -20px rgba(0,0,0,.8);transition:all .5s var(--ease-spring)}
+.lvup.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.lvup b{display:block;font-family:var(--disp);font-size:30px;font-weight:800;color:var(--gold)}
+.lvup span{font-size:14px;color:var(--tx-2);font-weight:600}
+
+/* reveal */
+.later{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out)}
+.later.seen{opacity:1;transform:none}
+.top{animation:rise .7s var(--ease-out) both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+
+
+/* ---------- light mode: page and cards go light, the prayer-coloured quest card stays the hero ---------- */
+.mt{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--glass);box-shadow:inset 0 0 0 1px var(--edge);transition:transform .3s var(--ease-spring)}
+.mt:active{transform:scale(.9) rotate(-20deg)}
+.mt svg{width:20px;height:20px;fill:none;stroke:var(--tx);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mt .sun{display:none}
+.device[data-mode=light] .mt .sun{display:block}.device[data-mode=light] .mt .moon{display:none}
+.quest,.lvup{--tx:#F3F5FF;--tx-2:rgba(243,245,255,.75);--tx-3:rgba(243,245,255,.5);color:var(--tx)}
+.device[data-mode=light]{--glass:#fff;--edge:rgba(16,21,47,.06);--tx:#10152F;--tx-2:rgba(16,21,47,.72);--tx-3:rgba(16,21,47,.5);color:var(--tx)}
+.device[data-mode=light] .screen{color:var(--tx)}
+.device[data-mode=light] .glass,.device[data-mode=light] .pl,.device[data-mode=light] .mt,.device[data-mode=light] .themes{box-shadow:0 1px 2px rgba(16,21,47,.05),0 12px 26px -18px rgba(16,21,47,.3)}
+.device[data-mode=light] .motes{display:none}
+.device[data-mode=light] .who small,.device[data-mode=light] .sh .meta{color:var(--accInk)}
+.device[data-mode=light] .who small{color:var(--accInk)}
+.device[data-mode=light] .qi .pts{color:#B7791F}
+.device[data-mode=light] .qi .bar,.device[data-mode=light] .tbar,.device[data-mode=light] .bd .mini{background:rgba(16,21,47,.08)}
+.device[data-mode=light] .qi .bar i{background:linear-gradient(90deg,var(--accInk),var(--acc2))}
+.device[data-mode=light] .qi .ic svg{stroke:var(--ink,var(--accInk))}
+.device[data-mode=light] .qi .doneTag{color:#16896F}
+.device[data-mode=light] .qi .shine{background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.7) 50%,transparent 60%)}
+.device[data-mode=light] .sec .go,.device[data-mode=light] .qi .go{background:var(--tx);color:#fff}
+.device[data-mode=light] .jfoot .go{background:var(--accInk);color:#fff}
+.device[data-mode=light] .dy span{background:rgba(16,21,47,.05)}
+.device[data-mode=light] .dy.today span{box-shadow:0 0 0 2px var(--accInk)}
+.device[data-mode=light] .mile{background:rgba(16,21,47,.04)}
+.device[data-mode=light] .map .road{stroke:rgba(16,21,47,.08)}
+.device[data-mode=light] .map .lane{stroke:rgba(16,21,47,.18)}
+.device[data-mode=light] .map .jn.cur circle{fill:#fff;stroke:var(--gold)}
+.device[data-mode=light] .map .jn.cur text{fill:var(--tx)}
+.device[data-mode=light] #me .bob path,.device[data-mode=light] #me .bob circle:first-of-type{filter:drop-shadow(0 2px 3px rgba(16,21,47,.25))}
+.device[data-mode=light] .map .jn circle{fill:#EEF1F8;stroke:rgba(16,21,47,.16)}
+.device[data-mode=light] .map .jn.ok circle{fill:var(--gold)}
+.device[data-mode=light] .wall rect{fill:rgba(16,21,47,.07)}
+.device[data-mode=light] .wall rect.on{fill:url(#brkL)}
+.device[data-mode=light] .wall rect.mine{fill:var(--gold)}
+.device[data-mode=light] .faces span{box-shadow:0 0 0 2px #fff}
+.device[data-mode=light] .faces span:last-child{background:var(--tx)!important}
+.device[data-mode=light] .team{background:linear-gradient(150deg,rgba(47,211,154,.14),rgba(110,139,255,.06)),#fff}
+.device[data-mode=light] .team .mine b{color:#138A63}
+.device[data-mode=light] .tbar i{background:linear-gradient(90deg,#16A97A,#2FD39A)}
+.device[data-mode=light] .bd.lock .gem{filter:grayscale(1) brightness(1.15) opacity(.55)}
+.device[data-mode=light] .toast{background:var(--tx);color:#fff}
+.device[data-mode=light] .tabs{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.3),0 14px 34px rgba(16,21,47,.18)}
+.device[data-mode=light] .big small{color:var(--tx-2);-webkit-text-fill-color:var(--tx-2)}
+.quest .go{color:#10152F}
+.journey .hl{color:var(--tx)}
+.device[data-mode=light] .mile b{color:var(--tx)}
+.device[data-mode=light] .lv .bg{stroke:rgba(16,21,47,.1)}
+
+/* tab bar: floating glass pill, a glass lens slides to the active tab */
+.tabs{position:absolute;z-index:35;left:16px;right:16px;bottom:26px;height:64px;border-radius:999px;padding:0 6px;isolation:isolate;
+  display:grid;grid-template-columns:repeat(5,1fr);align-items:center;
+  background:linear-gradient(180deg,rgba(255,255,255,.52),rgba(240,244,255,.34));
+  border:1px solid rgba(255,255,255,.7);
+  -webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.3),0 14px 38px rgba(13,18,47,.18),0 2px 8px rgba(13,18,47,.06)}
+.tabs::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(120% 90% at 18% -10%,rgba(255,255,255,.6),transparent 55%)}
+.tabs .lens{position:absolute;top:0;bottom:0;left:6px;width:calc((100% - 12px) / 5);z-index:0;pointer-events:none;
+  transform:translateX(calc(var(--i,0) * 100%));transition:transform .55s cubic-bezier(.3,1.25,.55,1)}
+.tabs .lens::before{content:"";position:absolute;inset:6px 3px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(59,84,165,.08),rgba(59,84,165,.15));
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(13,18,47,.03),0 3px 10px rgba(13,18,47,.08)}
+.tabs .lens.stretch::before{animation:lensStretch .55s cubic-bezier(.3,1.2,.5,1)}
+@keyframes lensStretch{35%{transform:scaleX(1.22) scaleY(.94)}}
+.tab{position:relative;z-index:1;height:100%;display:grid;place-items:center;color:var(--ink-2);opacity:.8;-webkit-tap-highlight-color:transparent;
+  transition:opacity .2s,color .2s,transform .18s var(--ease-spring)}
+.tab:active{transform:scale(.88)}
+.tab:focus-visible{outline-offset:-6px;border-radius:999px}
+.tab svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-current=page]{color:var(--blue);opacity:1}
+.tab[aria-current=page] svg .fillon{fill:currentColor}
+/* nav tabs: outline when idle, solid filled glyph when active (inner details cut out); Quran keeps its .fillon, Home logo untouched */
+.tab svg .tf-f{display:none}
+.tab[aria-current=page] svg .tf-o{display:none}
+.tab[aria-current=page] svg .tf-f{display:inline}
+
+
+@media (prefers-reduced-motion:reduce){.tabs .lens{transition:none}.tabs .lens.stretch::before{animation:none}}
+@media (prefers-reduced-transparency:reduce){.tabs{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}}
+
+
+.tab svg.wm{width:29px;height:29px;stroke:none;--tfA:#FF3B57;--tfM:#D33C8E;--tfB:#A08FFF;transition:transform .35s var(--ease-out,cubic-bezier(.2,.8,.2,1))}
+[data-mode=light] .tab svg.wm{--tfA:#E52638;--tfM:#A01F48;--tfB:#1C1565}
+.tab[aria-current=page] svg.wm{transform:scale(1.06)}
+
+
+.nav-out .screen{opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
+
+/* dark mode navbar: smoked glass instead of frosted white */
+.device:not([data-mode=light]) .tabs{background:linear-gradient(180deg,rgba(40,46,84,.62),rgba(16,20,46,.55));border-color:rgba(255,255,255,.12);
+  -webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.04),0 18px 40px rgba(0,0,0,.55)}
+.device:not([data-mode=light]) .tabs::after{background:radial-gradient(120% 90% at 18% -10%,rgba(255,255,255,.10),transparent 55%)}
+.device:not([data-mode=light]) .tabs .lens::before{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.08));border-color:rgba(255,255,255,.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 14px rgba(0,0,0,.3)}
+.device:not([data-mode=light]) .tab{color:rgba(243,245,255,.72)}
+.device:not([data-mode=light]) .tab[aria-current=page]{color:#fff}
+
+.tabs{bottom:calc(16px + env(safe-area-inset-bottom));box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.3),0 18px 40px rgba(0,0,0,.5)}
+.toast{position:absolute;z-index:95;left:50%;bottom:104px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#fff;color:var(--bg);font-size:14px;font-weight:800;padding:12px 16px;border-radius:14px;white-space:nowrap;box-shadow:0 12px 28px -10px rgba(0,0,0,.6);transition:opacity .25s,transform .35s var(--ease-out)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.motes{display:none}}
+.frame body{display:grid;place-items:center;min-height:100dvh;padding:28px 16px}
+.frame .device{width:390px;height:844px;border-radius:54px;box-shadow:0 0 0 11px #0d0d1c,0 0 0 12.5px #3a3a52}
+.frame .top{padding-top:60px}
+.still .device{position:fixed;left:0;top:0;width:var(--w,390px);height:var(--h,844px);margin:0}
+.still *,.still *::before,.still *::after{animation-delay:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
+.still .motes{display:none}
+
+/* motion: bars fill like light, stripes drift (matches the shell) */
+.bar i{position:relative;overflow:hidden}
+.bar i::after{content:"";position:absolute;inset:0 -24px 0 0;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.22) 0 6px,transparent 6px 12px);animation:stripes 1.2s linear infinite}
+@keyframes stripes{to{transform:translateX(-16.97px)}}
+@media (prefers-reduced-motion:reduce){.bar i::after{animation:none!important}}
+
+/* ===================== GLASS MATERIAL =====================
+   One material across the app: frosted body, a specular top edge, soft depth.
+   Dark: smoked glass over the prayer gradient. Light: milky glass on the pale sky. */
+.device{--g-fill:linear-gradient(160deg,rgba(255,255,255,.095),rgba(255,255,255,.035) 60%);--g-edge:rgba(255,255,255,.11);--g-spec:rgba(255,255,255,.16);--g-depth:0 18px 40px -26px rgba(0,0,0,.7);--g-blur:blur(18px) saturate(1.5)}
+.device[data-mode=light]{--g-fill:linear-gradient(160deg,rgba(255,255,255,.88),rgba(255,255,255,.7));--g-edge:rgba(255,255,255,.9);--g-spec:rgba(255,255,255,1);--g-depth:0 1px 2px rgba(16,21,47,.05),0 16px 32px -20px rgba(16,21,47,.32)}
+.glass,.opt,.swrow,.grid2>.rcd,.ladder>.tr,.cab>.bd,.rws .rc2,button.nxt,button.rw,.empty3,.tix>.tx2,.prods>.prod{background:var(--g-fill)!important;-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:inset 0 1px 0 var(--g-spec),inset 0 0 0 1px var(--g-edge),var(--g-depth)}
+.opt[aria-checked=true]{box-shadow:inset 0 1px 0 var(--g-spec),inset 0 0 0 2px var(--acc),var(--g-depth)}
+.device[data-mode=light] .opt[aria-checked=true]{box-shadow:inset 0 0 0 2px var(--accInk),var(--g-depth)}
+.ladder>.tr.cur{box-shadow:inset 0 1px 0 var(--g-spec),inset 0 0 0 2px var(--acc),0 18px 40px -22px var(--glowA)}
+.device[data-mode=light] .ladder>.tr.cur{box-shadow:inset 0 0 0 2px var(--accInk),var(--g-depth)}
+button.nxt,button.rw{box-shadow:inset 0 1px 0 var(--g-spec),inset 0 0 0 1.5px rgba(255,201,77,.4),var(--g-depth)}
+/* controls */
+.chip,.seg,.ibtn,.fhead .x,.day,.slot,.search,.sr2,.find,.inp,.step2 button{-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+.chip:not([aria-pressed=true]),.ibtn,.fhead .x,.day:not([aria-pressed=true]){background:var(--g-fill);box-shadow:inset 0 1px 0 var(--g-spec),inset 0 0 0 1px var(--g-edge)}
+.chip,.ibtn,.fhead .x,.day,.slot,.opt,.cab>.bd,.grid2>.rcd,.step2 button{transition:transform .18s cubic-bezier(.16,1,.3,1),background .25s,box-shadow .25s,color .25s}
+.chip:active,.ibtn:active,.fhead .x:active,.day:active,.slot:active,.opt:active,.step2 button:active{transform:scale(.94)}
+/* sticky header frosts once content scrolls under it */
+.fhead{transition:background .3s,box-shadow .3s,-webkit-backdrop-filter .3s,backdrop-filter .3s}
+.fhead.frost{background:color-mix(in srgb,var(--bg) 62%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 1px 0 var(--g-edge)}
+.phd{position:sticky;top:0;z-index:20;padding-bottom:12px;transition:background .3s,box-shadow .3s}
+.phd.frost{background:color-mix(in srgb,var(--bg) 62%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 1px 0 var(--g-edge)}
+/* sheets are thick glass over a blurred page */
+.bs{background:linear-gradient(180deg,color-mix(in srgb,var(--sheet) 82%,transparent),color-mix(in srgb,var(--sheet) 94%,transparent));-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);box-shadow:inset 0 1px 0 var(--g-spec),0 -24px 60px -24px rgba(0,0,0,.65)}
+.scrim{-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:opacity .3s,backdrop-filter .35s,-webkit-backdrop-filter .35s}
+.sheet-open .scrim{-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.bottom{background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 70%,transparent) 30%);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}
+.toast{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 1px 0 #fff,0 12px 28px -10px rgba(0,0,0,.5)}
+.device[data-mode=light] .toast{background:rgba(16,21,47,.86)}
+/* hero cards get a moving specular sheen when they arrive */
+.hero,.th,.bh,.bh3,.wc,.gb,.vt{position:relative}
+.hero::after,.th::after,.bh::after,.bh3::after,.wc::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.16) 48%,transparent 62%);transform:translateX(-120%);animation:sheen2 1.6s .5s cubic-bezier(.16,1,.3,1) both}
+@keyframes sheen2{to{transform:translateX(120%)}}
+
+/* ===================== MOTION SYSTEM =====================
+   fast feedback, short state changes, one authored entrance per screen */
+.screen{animation:pageIn .5s cubic-bezier(.16,1,.3,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px);filter:blur(4px)}}
+/* lists and grids cascade in (capped) */
+.list>.row,.list>button,.list>a,.grid2>*,.cab>*,.shots>*,.feed>*,.evl>*,.lst>*,.vn>*,.res>*,.ladder>*,.mine>*,.rws>*,.svc>*,.grid>*,.opts>*,.days>*,.slots>*{animation:itemIn .5s cubic-bezier(.16,1,.3,1) both}
+:is(.list,.grid2,.cab,.feed,.evl,.lst,.vn,.res,.ladder,.mine,.rws,.svc,.grid,.opts,.days,.slots)>*:nth-child(2){animation-delay:40ms}
+:is(.list,.grid2,.cab,.feed,.evl,.lst,.vn,.res,.ladder,.mine,.rws,.svc,.grid,.opts,.days,.slots)>*:nth-child(3){animation-delay:80ms}
+:is(.list,.grid2,.cab,.feed,.evl,.lst,.vn,.res,.ladder,.mine,.rws,.svc,.grid,.opts,.days,.slots)>*:nth-child(4){animation-delay:120ms}
+:is(.list,.grid2,.cab,.feed,.evl,.lst,.vn,.res,.ladder,.mine,.rws,.svc,.grid,.opts,.days,.slots)>*:nth-child(5){animation-delay:160ms}
+:is(.list,.grid2,.cab,.feed,.evl,.lst,.vn,.res,.ladder,.mine,.rws,.svc,.grid,.opts,.days,.slots)>*:nth-child(6){animation-delay:200ms}
+:is(.list,.grid2,.cab,.feed,.evl,.lst,.vn,.res,.ladder,.mine,.rws,.svc,.grid,.opts,.days,.slots)>*:nth-child(n+7){animation-delay:240ms}
+@keyframes itemIn{from{opacity:0;transform:translateY(12px) scale(.985)}}
+/* sheet contents rise after the sheet lands */
+.bs.on>*:not(.grab){animation:sheetItem .45s .08s cubic-bezier(.16,1,.3,1) both}
+.bs.on>*:nth-child(3){animation-delay:.13s}.bs.on>*:nth-child(4){animation-delay:.18s}.bs.on>*:nth-child(n+5){animation-delay:.22s}
+@keyframes sheetItem{from{opacity:0;transform:translateY(14px)}}
+/* success: the tick pops, then a ring of light expands */
+.okmark{position:relative}
+.okmark::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2px rgba(47,211,154,.7);animation:okRing .9s .35s cubic-bezier(.16,1,.3,1) both}
+@keyframes okRing{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.7)}}
+/* the CTA lifts on press, and shimmers once when it becomes available */
+.cta{position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);animation:sheen2 1.4s .9s cubic-bezier(.16,1,.3,1) both;pointer-events:none}
+.cta[disabled]::before{display:none}
+.still .screen,.still .bs.on>*{animation:none!important}
+@media (prefers-reduced-motion:reduce){.screen,.hero::after,.th::after,.bh::after,.bh3::after,.wc::after,.cta::before,.okmark::after,.bs.on>*{animation:none!important}.list>*,.grid2>*,.cab>*,.feed>*,.evl>*{animation:none!important}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bs{background:var(--sheet)}.fhead.frost,.phd.frost{background:var(--bg)}}
+
+/* Duo icon system (Tawfir v2, user pick "A"): ink line icon + overlapping red-to-violet badge,
+   cut out from the background with a thin ring (reference: insurer duotone icons). */
+.vt{--ink:#E4E0FF;--ring:#07060D;background:none !important;box-shadow:none !important;color:var(--ink)}
+.device[data-mode=light] .vt{--ink:#231C5C;--ring:#F6F5FA}
+.vt .ph,.vt .ph-fill{color:var(--ink);line-height:1}
+.vt .bead{fill:var(--ink);stroke:none}
+.sc4 .vt .ph{font-size:34px}.sc4 .vt .bead{width:31px;height:31px}
+.qi .ic.vt .ph{font-size:29px}.qi .ic.vt .bead{width:27px;height:27px}
+.vt .acc{position:absolute;right:calc(50% - 22px);bottom:calc(50% - 21px);line-height:0;pointer-events:none;
+  filter:drop-shadow(1.6px 0 0 var(--ring)) drop-shadow(-1.6px 0 0 var(--ring)) drop-shadow(0 1.6px 0 var(--ring)) drop-shadow(0 -1.6px 0 var(--ring))}
+.qi .ic.vt .acc{right:calc(50% - 19px);bottom:calc(50% - 18px)}
+.vt .acc i{display:block;font-size:19px;line-height:1;background:linear-gradient(135deg,#FF3B57,#D33C8E 55%,#A08FFF);-webkit-background-clip:text;background-clip:text;color:transparent !important}
+.qi .ic.vt .acc i{font-size:16px}
+.vt .acc{display:block;font-weight:inherit}
+.device[data-mode=light] .qi .vt{--ring:#fff}
+.mile .mi.vt .ph,.dy .vt .ph-fill{background:linear-gradient(135deg,#FF3B57,#A08FFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dy .vt .ph-fill{font-size:17px}
+.dy.today .vt{box-shadow:0 0 0 2px var(--acc) !important;border-radius:50%}
+.dy .fl{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.06)}
+.device[data-mode=light] .dy .fl{background:rgba(16,21,47,.05)}
+.dy .fl svg{width:17px;height:17px}
+.dy.lit .fl{background:linear-gradient(160deg,rgba(255,159,46,.28),rgba(228,28,64,.22))}
+.device[data-mode=light] .dy.lit .fl{background:linear-gradient(160deg,rgba(255,159,46,.22),rgba(228,28,64,.16))}
+.dy.lit .fl svg{fill:url(#flG)}
+.dy.wait .fl{box-shadow:0 0 0 2px var(--acc)}
+.dy.wait .fl svg{fill:none;stroke:var(--tx-3);stroke-width:1.8;stroke-linejoin:round}
+.dy.miss .fl .dash{width:10px;height:2px;border-radius:2px;background:var(--tx-3)}
+.dy.lit,.dy.today{color:var(--tx-2)}
+.streak .big small{white-space:nowrap}
+
+.bell.vt{background:rgba(255,255,255,.07) !important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1) !important}
+.device[data-mode=light] .bell.vt{background:#fff !important;box-shadow:inset 0 0 0 1px rgba(14,13,26,.08),0 6px 16px -10px rgba(14,13,26,.3) !important}
+.bell .ph{font-size:21px}.bell.ring .ph{animation:ringb .9s ease-in-out}
+.mile .mi{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none}.mile .mi .ph{font-size:17px}
+.lay .ph-fill{font-size:19px}
+.tab .ph{font-size:26px;line-height:1}
+.sc4 button:active .vt,.qi .ic.vt{transition:transform .25s var(--ease-spring)}
+
+/* prayer icons on the sun-path nodes */
+.arcbox .stn foreignObject{overflow:visible;pointer-events:none}
+.arcbox .stn foreignObject i{display:block;width:16px;height:16px;font-size:16px;line-height:16px;text-align:center;color:rgba(255,255,255,.85);transition:color .4s}
+.arcbox .stn.lit foreignObject i{color:#6A300C}
+.arcbox .stn.nx foreignObject i{color:var(--accInk,#B4552E)}
+.arcbox .stn .dot{stroke-width:1.5}
+.arcbox .stn.lit .dot{transform:none}
+
+/* Amiri Quran (Uthmani) has taller marks: give Arabic lines room */
+[lang=ar]{line-height:1.9}
+.tdb b{line-height:1.9;padding-top:2px}
+
+/* hafs weight */[lang=ar],.ar{font-synthesis:none}
+</style>
+</head>
+<body>
+<main class="device" id="app" aria-label="Tawfir home">
+  <div class="screen" id="screen">
+    <div class="motes" id="motes" aria-hidden="true"></div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <linearGradient id="lvg" x1="0" x2="1"><stop offset="0" stop-color="#FF9F2E"/><stop offset="1" stop-color="#FFE08A"/></linearGradient>
+      <linearGradient id="jg" x1="0" x2="1"><stop offset="0" stop-color="#FF9F2E"/><stop offset="1" stop-color="#FFC94D"/></linearGradient>
+      <linearGradient id="brk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FA6FF"/><stop offset="1" stop-color="#5470E6"/></linearGradient><linearGradient id="brkL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E8BFF"/><stop offset="1" stop-color="#3B54A5"/></linearGradient>
+      <symbol id="noor" viewBox="0 0 24 24"><path d="M12 2 20 12 12 22 4 12z" fill="#FFC94D"/><path d="M12 2 20 12H4z" fill="#FFE08A"/><path d="M12 6.5 16 12 12 17.5 8 12z" fill="#fff" opacity=".55"/></symbol>
+      <symbol id="fire" viewBox="0 0 24 24"><path d="M12 2s6 5.5 6 11a6 6 0 0 1-12 0c0-2.6 1.5-4.4 1.5-4.4S8.4 11 10.6 11C10.6 6.4 12 2 12 2z" fill="#FF9F2E"/><path d="M12 11s3 2.4 3 5a3 3 0 0 1-6 0c0-1.8 1.4-3 1.4-3s.6 1 1.6 1c0-1.6 0-3 0-3z" fill="#FFE08A"/></symbol>
+    </defs></svg>
+
+    <header class="top">
+      <button class="lv" aria-label="Open your profile" data-go="me.html">
+        <svg viewBox="0 0 58 58"><circle class="bg" cx="29" cy="29" r="26.5"/><circle class="fg" cx="29" cy="29" r="26.5"/></svg>
+        <span class="face">AH</span>
+      </button>
+      <div class="who"><small style="display:block;font-weight:600;margin-bottom:2px">Assalamu'alaikum</small><b>Ahmad Hakim</b></div>
+      <button class="bell vt" style="--v:#4B45B0" id="bell" aria-label="Notifications, 3 new" onclick="goTo('notifications.html')"><span class="ph ph-bell" aria-hidden="true"></span><i></i></button>
+    </header>
+
+    <section class="quest" aria-label="Today's prayers">
+      <svg class="qscene" id="qscene" viewBox="0 0 358 380" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+      <div class="orbit" aria-hidden="true"><i></i><i></i><i></i><span class="sat"></span><span class="sat b"></span></div>
+      <svg class="emblem" style="display:none" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="40" fill="rgba(255,255,255,.06)"/><path d="M30 70V52h36v18z" fill="#fff" opacity=".9"/><path d="M36 52a12 12 0 0 1 24 0z" fill="#fff" opacity=".9"/><path d="M24 70V44l3-6 3 6v26zM66 70V44l3-6 3 6v26z" fill="#fff" opacity=".9"/><circle cx="62" cy="26" r="8" fill="#FFC94D"/><circle cx="66" cy="23" r="7" fill="#24318A"/></svg>
+      <div class="emblem2" id="emblem" aria-hidden="true"></div>
+      <div class="qtop"><span class="q-k"><i></i>TODAY'S PRAYERS</span></div>
+      <h1 id="qName">Asar</h1>
+      <p class="when"><b id="qTime">4:13 PM</b> · <span id="qLeft">in 2h 33m</span></p>
+      
+      <div class="arcbox"><svg id="garc" viewBox="0 0 358 100" aria-hidden="true"></svg></div>
+      <div class="chain" id="chain"></div>
+      <div class="chain-note"><span id="cnote"><b>1 of 5</b> today</span><span class="markw" id="markWrap"><button class="go" id="markNow">I've prayed</button></span></div>
+    </section>
+
+    <nav class="sc4 in" aria-label="Shortcuts">
+      <button data-go="prayer.html"><span class="vt" style="--v:#3A3FB8"><i class="ph ph-clock" aria-hidden="true"></i><b class="acc" aria-hidden="true"><i class="ph-fill ph-moon-stars"></i></b></span>Prayer times</button>
+      <button data-go="quran.html"><span class="vt" style="--v:#137257"><i class="ph ph-book-open-text" aria-hidden="true"></i><b class="acc" aria-hidden="true"><i class="ph-fill ph-star"></i></b></span>Al-Quran</button>
+      <button data-go="qiblah.html"><span class="vt" style="--v:#1B6F86"><i class="ph ph-compass" aria-hidden="true"></i><b class="acc" aria-hidden="true"><i class="ph-fill ph-map-pin"></i></b></span>Qiblah</button>
+      <button data-go="tasbih.html"><span class="vt" style="--v:#6D2E8A"><svg class="bead" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12.00" cy="4.60" r="2"/><circle cx="16.76" cy="6.33" r="2"/><circle cx="19.29" cy="10.72" r="2"/><circle cx="18.41" cy="15.70" r="2"/><circle cx="14.53" cy="18.95" r="2"/><circle cx="9.47" cy="18.95" r="2"/><circle cx="5.59" cy="15.70" r="2"/><circle cx="4.71" cy="10.72" r="2"/><circle cx="7.24" cy="6.33" r="2"/></svg><b class="acc" aria-hidden="true"><i class="ph-fill ph-sparkle"></i></b></span>Tasbih</button>
+      <button data-go="features.html"><span class="vt" style="--v:#5A4F86"><i class="ph ph-squares-four" aria-hidden="true"></i><b class="acc" aria-hidden="true"><i class="ph-fill ph-plus-circle"></i></b></span>All</button>
+    </nav>
+
+    <section class="sec later" aria-labelledby="h-q">
+      <div class="sh"><h2 id="h-q">Daily quests</h2><span class="meta" id="qcount">2 of 4 done</span></div>
+      <div class="ql" id="ql">
+        <article class="glass qi ready" data-pts="20" style="--qv:#137257"><i class="shine"></i><span class="ic vt" style="--v:#137257"><i class="ph ph-book-open-text" aria-hidden="true"></i><b class="acc" aria-hidden="true"><i class="ph-fill ph-star"></i></b></span><div><h3>Read 1 page of Quran</h3><div class="bar"><i style="--p:100%"></i></div><small>1 / 1 page</small></div><div class="rw"><span class="pts"><svg viewBox="0 0 24 24"><path d="M12 2 20 12 12 22 4 12z" fill="#FFC94D"/><path d="M12 2 20 12H4z" fill="#FFE08A"/><path d="M12 6.5 16 12 12 17.5 8 12z" fill="#fff" opacity=".55"/></svg>+20</span><button class="claim">Claim</button><span class="doneTag">Claimed</span></div></article>
+        <article class="glass qi ready" data-pts="15" style="--qv:#6D2E8A"><i class="shine"></i><span class="ic vt" style="--v:#6D2E8A"><svg class="bead" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12.00" cy="4.60" r="2"/><circle cx="16.76" cy="6.33" r="2"/><circle cx="19.29" cy="10.72" r="2"/><circle cx="18.41" cy="15.70" r="2"/><circle cx="14.53" cy="18.95" r="2"/><circle cx="9.47" cy="18.95" r="2"/><circle cx="5.59" cy="15.70" r="2"/><circle cx="4.71" cy="10.72" r="2"/><circle cx="7.24" cy="6.33" r="2"/></svg><b class="acc" aria-hidden="true"><i class="ph-fill ph-sun"></i></b></span><div><h3>Morning adhkar</h3><div class="bar"><i style="--p:100%"></i></div><small>33 / 33 tasbih</small></div><div class="rw"><span class="pts"><svg viewBox="0 0 24 24"><path d="M12 2 20 12 12 22 4 12z" fill="#FFC94D"/><path d="M12 2 20 12H4z" fill="#FFE08A"/><path d="M12 6.5 16 12 12 17.5 8 12z" fill="#fff" opacity=".55"/></svg>+15</span><button class="claim">Claim</button><span class="doneTag">Claimed</span></div></article>
+        <article class="glass qi" style="--qv:#9A2F52"><span class="ic vt" style="--v:#9A2F52"><i class="ph ph-hand-heart" aria-hidden="true"></i><b class="acc" aria-hidden="true"><i class="ph-fill ph-coins"></i></b></span><div><h3>Give any sadaqah</h3><div class="bar"><i style="--p:0%"></i></div><small>Any amount counts</small></div><div class="rw"><span class="pts"><svg viewBox="0 0 24 24"><path d="M12 2 20 12 12 22 4 12z" fill="#FFC94D"/><path d="M12 2 20 12H4z" fill="#FFE08A"/><path d="M12 6.5 16 12 12 17.5 8 12z" fill="#fff" opacity=".55"/></svg>+30</span><button class="go" style="height:34px;padding:0 12px;font-size:13px" data-go="donate.html">Go</button></div></article>
+        <article class="glass qi" style="--qv:#8A5A12"><span class="ic vt" style="--v:#8A5A12"><i class="ph ph-chat-circle-text" aria-hidden="true"></i><b class="acc" aria-hidden="true"><i class="ph-fill ph-question"></i></b></span><div><h3>Learn one fiqh answer</h3><div class="bar"><i style="--p:0%"></i></div><small>Ask Fiqh AI anything</small></div><div class="rw"><span class="pts"><svg viewBox="0 0 24 24"><path d="M12 2 20 12 12 22 4 12z" fill="#FFC94D"/><path d="M12 2 20 12H4z" fill="#FFE08A"/><path d="M12 6.5 16 12 12 17.5 8 12z" fill="#fff" opacity=".55"/></svg>+10</span><button class="go" style="height:34px;padding:0 12px;font-size:13px" data-go="fiqh.html">Go</button></div></article>
+      </div>
+    </section>
+
+    <section class="sec later" aria-labelledby="h-s">
+      <div class="sh"><h2 id="h-s">Prayer streak</h2><span class="meta">Best: 21 days</span></div>
+      <div class="glass streak">
+        <div class="big">12<small>days in a row</small></div>
+        <div class="week" id="week"></div>
+        <div class="mile"><span class="mi vt" style="--v:#A2481A"><i class="ph ph-fire" aria-hidden="true"></i></span><span><b>2 more days</b> to unlock the <b>Steadfast</b> badge</span></div>
+      </div>
+    </section>
+
+    <section class="sec later" aria-labelledby="h-j">
+      <div class="sh"><h2 id="h-j">Quran journey</h2><span class="meta">Juz 2 of 30</span></div>
+      <div class="glass journey">
+        <div class="jhead"><div><h3>Al-Baqarah · ayah 172</h3><p>14 pages to finish Juz 2</p></div><p class="ar" lang="ar">البَقَرَة</p></div>
+        <div class="map"><svg viewBox="0 0 320 140" id="jmap"></svg></div>
+        <div class="jfoot"><p>Next stop: <b class="hl">Juz 3</b></p><button class="go" data-go="reader.html?s=2">Continue</button></div>
+      </div>
+    </section>
+
+    <section class="sec later" aria-labelledby="h-b">
+      <div class="sh"><h2 id="h-b">Badges</h2><button data-go="analytics.html">Insights</button></div>
+      <div class="rail" id="badges"></div>
+    </section>
+
+    <section class="sec later" aria-labelledby="h-k">
+      <div class="sh"><h2 id="h-k">Kariah challenge</h2><span class="meta">4 days left</span></div>
+      <div class="glass team">
+        <h3>1,000 Quran pages together</h3>
+        <p>Every page anyone at An-Nur reads this week counts.</p>
+        <div class="row"><div class="faces"><span style="background:#FFD9B0">AH</span><span style="background:#C9D6FF">NS</span><span style="background:#BFF0DD">FZ</span><span style="background:#FFC9D3">IR</span><span style="background:#2A3470;color:#fff">+142</span></div><div class="count"><span id="pages">0</span><small> / 1,000</small></div></div>
+        <div class="tbar"><i></i></div>
+        <p class="mine">You've added <b>23 pages</b>. Jazakallah khair.</p>
+      </div>
+    </section>
+
+    <section class="sec later" aria-labelledby="h-w">
+      <div class="sh"><h2 id="h-w">Build the masjid</h2><span class="meta">18 days left</span></div>
+      <article class="bricks bjar">
+        <h3>Masjid An-Nur extension</h3>
+        <p>Every RM 100 lays one brick. Yours shine gold.</p>
+        <div class="wall" id="wall"><svg viewBox="0 0 220 130" id="wsvg"></svg></div>
+        <div class="legend"><span><i style="background:#FFC94D"></i>Your bricks</span><span><i class="lk"></i>Laid by the kariah</span><span><i class="ln"></i>Still needed</span></div>
+        <div class="bproj"><div class="bnums"><b id="raised">RM 0</b><span>of RM 400,000 · 1,284 donors</span></div><div class="pb"><i></i></div>
+          <button class="lay" data-go="donate.html"><i class="ph-fill ph-hand-heart" aria-hidden="true"></i>Lay a brick · RM 100</button></div>
+      </article>
+    </section>
+
+    <section class="themes" aria-label="Preview prayer themes"><p>Preview the five prayer themes (demo)</p><div class="seg" id="seg"></div></section>
+    <p class="end">Prayer times: Kuala Lumpur · demo values</p>
+  </div>
+  <div class="fx" id="fx" aria-hidden="true"></div>
+  <div class="lvup" id="lvup" role="status"><b>Quest complete</b><span id="lvMsg">+50 Khair</span></div>
+  <nav class="tabs" id="tabs" aria-label="Main">
+    <span class="lens" aria-hidden="true"></span>
+    <button class="tab" data-tab="quran" data-href="quran.html" aria-label="Quran"><svg viewBox="0 0 24 24"><g class="tf-o"><path d="M3 6c3-1.5 6-1.5 9 .8V20c-3-2.3-6-2.3-9-.8zM21 6c-3-1.5-6-1.5-9 .8V20c3-2.3 6-2.3 9-.8z"/></g><g class="tf-f"><mask id="tmQ" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g fill="none" stroke="#000" stroke-linecap="round"><path stroke-width="1.5" d="M12 7.6V19.6"/><path stroke-width="1.3" d="M5.6 10.2c1.4-.4 2.8-.3 4.2.4M5.6 13.4c1.4-.4 2.8-.3 4.2.4M18.4 10.2c-1.4-.4-2.8-.3-4.2.4M18.4 13.4c-1.4-.4-2.8-.3-4.2.4"/></g></mask><path fill="currentColor" stroke="currentColor" stroke-linejoin="round" mask="url(#tmQ)" d="M3 6c3-1.5 6-1.5 9 .8V20c-3-2.3-6-2.3-9-.8zM21 6c-3-1.5-6-1.5-9 .8V20c3-2.3 6-2.3 9-.8z"/></g></svg></button>
+    <button class="tab infaq" data-tab="infaq" data-href="infaq.html" aria-label="Waqaf and Donation"><svg viewBox="0 0 24 24"><g class="tf-o"><rect x="3.5" y="10" width="17" height="11" rx="3"/><path d="M9 10h6"/><circle cx="12" cy="5" r="2.6"/><path d="M12 18.2s-2.6-1.5-2.6-3.2a1.3 1.3 0 0 1 2.6-.4 1.3 1.3 0 0 1 2.6.4c0 1.7-2.6 3.2-2.6 3.2z"/></g><g class="tf-f"><mask id="tmI" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><path fill="#000" stroke="#000" stroke-width="1.5" stroke-linejoin="round" transform="translate(12 15.7) scale(.32) translate(-12 -12.2)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></mask><rect fill="currentColor" stroke="currentColor" mask="url(#tmI)" x="3.5" y="10" width="17" height="11" rx="3"/><circle fill="currentColor" stroke="currentColor" cx="12" cy="5" r="2.6"/></g></svg></button>
+    <button class="tab" data-tab="home" data-href="home-v6.html" aria-label="Home"><svg class="wm tf" viewBox="336 709 315 347" aria-hidden="true"><defs><linearGradient id="tfN" gradientUnits="userSpaceOnUse" x1="348" y1="0" x2="650" y2="0"><stop offset="0" style="stop-color:var(--tfA)"/><stop offset=".5" style="stop-color:var(--tfM)"/><stop offset="1" style="stop-color:var(--tfB)"/></linearGradient></defs><path fill="url(#tfN)" d="M562.1,994.2c-36.9-20.2-57-54.8-47.4-97.5c10.5-46.7,56.2-73.1,100.6-80c1.6-0.3,10.2-2.3,10.2,0v132.1v0 v0c-1.1,6-4.5,11.3-9.4,14.8c-15.4,10.3-31.4,19.6-47.9,27.9c-1.3,0.7-4.5,2.6-5.9,2.6C562.2,994.3,562.1,994.3,562.1,994.2 M361.4,823.8c0.9-9,2.2-18.5,11-23.3c36.9-18.4,73-45.9,109.9-63.6c5.6-3.5,12.6-4.1,18.8-1.8l43.2,24.4h0 c0.2,1.1-0.1,1.3-0.8,1.9c-2.4,2.2-10.9,6-14.4,8.2c-55,35-86.4,84.5-69.4,151.5c8.5,32.4,29.6,59.9,58.6,76.6 c6.7,4,13.8,7,20.5,10.7l-37.2,21.4c-6.3,2.6-13.5,2-19.3-1.6c-36.7-17.7-72.6-45-109.4-63.3c-5.6-3.2-9.5-8.8-10.6-15.2 c-0.9-12-1-24-0.1-35.9c0.1-0.9,0-1.7,0.8-2.3l66.9-24.6c-1.2-37.2,14.1-70.5,36.3-99.3l-102.9,37.4L361.4,823.8z M491.7,720.5 c-5.1,0.4-10.1,1.8-14.6,4.2c-17.9,8.6-38.5,22-56.1,32.2c-17.7,10.2-40.6,21.7-56.8,33.1c-9.6,6.6-15.3,17.5-15.4,29.1 c-0.7,11-1,22.4-1,33.8v0.1c0,33.7,2.3,68.4,2,101.1c2,8.5,7.1,15.9,14.4,20.8c37.1,19.5,72.8,44.6,110,63.6 c7.7,3.9,13.7,5.9,19.8,5.9h0.1c5.9,0,11.9-2,19.5-5.9c35.9-19,70.1-42.2,106-61.3c9.6-5.2,16.4-14.5,18.5-25.2 c-1.8-43.1,2-86.8,0.8-129.8c-0.8-29.7-21.6-35.6-44.1-48.9c-25.9-15.4-55.3-33.8-81.8-47.2c-6.3-3.7-13.4-5.6-20.6-5.6 C492.1,720.5,491.9,720.5,491.7,720.5"/></svg></button>
+    <button class="tab" data-tab="prayer" data-href="prayer.html" aria-label="Prayer times"><svg viewBox="0 0 24 24"><g class="tf-o"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g><g class="tf-f"><mask id="tmP" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><path fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 7.5V12l3 2"/></mask><circle fill="currentColor" stroke="currentColor" mask="url(#tmP)" cx="12" cy="12" r="8.5"/></g></svg></button>
+    <button class="tab" data-tab="settings" data-href="settings.html" aria-label="Settings"><svg viewBox="0 0 24 24"><g class="tf-o"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></g><g class="tf-f"><mask id="tmS" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><circle fill="#000" cx="12" cy="12" r="3.1"/></mask><path fill="currentColor" stroke="currentColor" stroke-width="1.1" mask="url(#tmS)" d="M10.23 4.92L10.45 2.22A9.9 9.9 0 0 1 13.55 2.22L13.77 4.92A7.3 7.3 0 0 1 15.76 5.74L15.76 5.74L17.82 3.99A9.9 9.9 0 0 1 20.01 6.18L18.26 8.24A7.3 7.3 0 0 1 19.08 10.23L19.08 10.23L21.78 10.45A9.9 9.9 0 0 1 21.78 13.55L19.08 13.77A7.3 7.3 0 0 1 18.26 15.76L18.26 15.76L20.01 17.82A9.9 9.9 0 0 1 17.82 20.01L15.76 18.26A7.3 7.3 0 0 1 13.77 19.08L13.77 19.08L13.55 21.78A9.9 9.9 0 0 1 10.45 21.78L10.23 19.08A7.3 7.3 0 0 1 8.24 18.26L8.24 18.26L6.18 20.01A9.9 9.9 0 0 1 3.99 17.82L5.74 15.76A7.3 7.3 0 0 1 4.92 13.77L4.92 13.77L2.22 13.55A9.9 9.9 0 0 1 2.22 10.45L4.92 10.23A7.3 7.3 0 0 1 5.74 8.24L5.74 8.24L3.99 6.18A9.9 9.9 0 0 1 6.18 3.99L8.24 5.74A7.3 7.3 0 0 1 10.23 4.92Z"/></g></svg></button>
+  </nav>
+  <div class="toast" id="toast" role="status"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const Q=new URLSearchParams(location.search),R=document.documentElement,STILL=Q.has('still');
+if(Q.has('frame'))R.classList.add('frame');
+if(STILL){R.classList.add('still');Q.get('w')&&R.style.setProperty('--w',Q.get('w')+'px');Q.get('h')&&R.style.setProperty('--h',Q.get('h')+'px')}
+const fmt=n=>n.toLocaleString('en-MY');
+
+/* motes */
+$('#motes').innerHTML=Array.from({length:22},(_,i)=>`<i style="left:${(i*47)%100}%;top:${(i*83)%100}%;animation-delay:${-(i*0.7)%9}s;animation-duration:${7+(i%5)}s"></i>`).join('');
+
+
+/* prayers */
+const P=[{k:'Subuh',t:'05:52'},{k:'Zohor',t:'13:07'},{k:'Asar',t:'16:13'},{k:'Maghrib',t:'19:09'},{k:'Isyak',t:'20:18'}];
+const m=s=>{const[h,mi]=s.split(':').map(Number);return h*60+mi};
+const f12=min=>{let h=Math.floor(min/60)%24;const mm=String(Math.floor(min%60)).padStart(2,'0'),ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+mm+' '+ap};
+let SIM=null;const now=()=>{if(SIM!==null)return SIM;if(Q.get('time'))return m(Q.get('time'));const d=new Date();return d.getHours()*60+d.getMinutes()+d.getSeconds()/60};
+const cur=n=>{let c=-1;P.forEach((p,i)=>{if(m(p.t)<=n)c=i});return c};
+const nxt=n=>{const i=P.findIndex(p=>m(p.t)>n);return i<0?{i:0,p:P[0],left:1440-n+m(P[0].t),tom:true}:{i,p:P[i],left:m(P[i].t)-n}};
+const dur=x=>{const h=Math.floor(x/60),mm=Math.floor(x%60);return h?`in ${h}h ${String(mm).padStart(2,'0')}m`:`in ${Math.max(1,mm)} min`};
+/* the day's journey: the sun walks the arc and lights each prayer it passes */
+const D0=m('05:20'),D1=m('21:05'),SR=m('07:02'),SS=m('19:09'),HY=82,AMP=62;
+const ax=t=>22+(t-D0)/(D1-D0)*314,ay=t=>{const s=Math.sin(Math.PI*(t-SR)/(SS-SR));return HY-(s>0?s*AMP:s*AMP*.4)};
+const arcTo=t1=>{let d='';for(let t=D0;t<=t1;t+=5)d+=(d?'L':'M')+ax(t).toFixed(1)+' '+ay(t).toFixed(1);return d};
+const NICON=['sun-horizon','sun','cloud-sun','moon','moon-stars'];
+let arcDone=false;
+function drawArc(n,x){
+  const t=Math.max(D0,Math.min(n,D1)),night=n<m(P[0].t)||n>=m(P[4].t);
+  $('#garc').innerHTML=`<defs><linearGradient id="gp" x1="0" x2="1"><stop offset="0" style="stop-color:var(--acc2)" stop-opacity=".45"/><stop offset="1" style="stop-color:var(--acc)"/></linearGradient>
+    <radialGradient id="gs"><stop offset="0" style="stop-color:var(--acc)" stop-opacity=".9"/><stop offset="1" style="stop-color:var(--acc)" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--acc)" stop-opacity=".22"/><stop offset="1" style="stop-color:var(--acc)" stop-opacity="0"/></linearGradient></defs>
+    <line x1="8" x2="350" y1="${HY}" y2="${HY}" stroke="rgba(255,255,255,.22)" stroke-dasharray="2 5"/>
+    <linearGradient id="gfm" gradientUnits="userSpaceOnUse" x1="0" x2="10" y1="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="gmask" maskUnits="userSpaceOnUse" x="0" y="0" width="358" height="110"><rect width="358" height="110" fill="url(#gfm)"/></mask><path id="gfill" fill="url(#gf)" mask="url(#gmask)"/>
+    <path d="${arcTo(D1)}" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>
+    <path id="gpast" d="${arcTo(t)}" fill="none" stroke="url(#gp)" stroke-width="3.5" stroke-linecap="round"/>
+    ${P.map((p,i)=>`<g class="stn ${i===x.i&&!x.tom?'nx':''}" data-t="${m(p.t)}" transform="translate(${ax(m(p.t))} ${ay(m(p.t))})"><circle class="ring" r="16"/><circle class="dot" r="11.5"/><foreignObject x="-8" y="-8" width="16" height="16"><i class="ph-fill ph-${NICON[i]}"></i></foreignObject></g>`).join('')}
+    <g id="gsun" transform="translate(${ax(t)} ${ay(t)})">${TH[theme].body}</g>`;
+  const past=$('#gpast'),sun=$('#gsun'),stn=$$('#garc .stn'),fill=$('#gfill');
+  const gm=$('#gfm');const paint=tt=>{stn.forEach(g=>g.classList.toggle('lit',+g.dataset.t<=tt));fill.setAttribute('d',arcTo(tt)+` L${ax(tt).toFixed(1)} ${HY} L${ax(D0)} ${HY}Z`);gm.setAttribute('x1',ax(tt)-70);gm.setAttribute('x2',ax(tt))};
+  if(STILL||arcDone||matchMedia('(prefers-reduced-motion:reduce)').matches){paint(t);return}
+  arcDone=true;const L=past.getTotalLength();past.style.strokeDasharray=L;past.style.strokeDashoffset=L;sun.style.opacity=0;
+  const t0=performance.now();(function f(now){const k=Math.min(1,Math.max(0,(now-t0-500)/1800)),e=1-Math.pow(1-k,4),tt=D0+(t-D0)*e;
+    past.style.strokeDashoffset=L*(1-e);sun.style.opacity=Math.min(1,k*5);sun.setAttribute('transform',`translate(${ax(tt)} ${ay(tt)})`);paint(tt);if(k<1)requestAnimationFrame(f)})(t0);
+}
+
+/* five prayer themes: colours and sky elements change with the prayer window */
+const TH={
+  Subuh:{lbg:'#FBF2F5',lgA:'rgba(255,150,170,.35)',ink:'#B83E66',bg:'#120F2E',gA:'rgba(255,150,170,.30)',gB:'rgba(120,110,230,.22)',c:['#2E2F7E','#6A4C9C','#D9849A'],acc:'#FFD2B8',acc2:'#FF8FA3',tab:['#6A4C9C','#D9849A'],
+    body:'<circle r="26" fill="url(#gs)" class="halo"/><circle r="10" fill="#FFD9C2" stroke="#fff" stroke-width="2"/>',
+    scene:'<g><defs><filter id="soft" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="7"/></filter></defs><ellipse class="mist" cx="110" cy="214" rx="170" ry="9" fill="#fff" opacity=".16" filter="url(#soft)"/><ellipse class="mist" cx="270" cy="234" rx="150" ry="8" fill="#FFE1EA" opacity=".14" filter="url(#soft)"/><g fill="#fff" opacity=".7"><circle class="tw" cx="60" cy="40" r="1.2"/><circle class="tw" cx="180" cy="24" r="1"/></g></g>'},
+  Zohor:{lbg:'#EEF4FF',lgA:'rgba(90,160,255,.35)',ink:'#1F5FD6',bg:'#08183F',gA:'rgba(90,170,255,.36)',gB:'rgba(255,214,92,.12)',c:['#3A86F0','#1F4FC2','#0F2A78'],acc:'#FFE27A',acc2:'#FFC233',tab:['#3A86F0','#0F2A78'],
+    body:'<circle r="30" fill="url(#gs)" class="halo"/><circle r="11" fill="#FFF8DC" stroke="#fff" stroke-width="2"/>',
+    scene:''},
+  Asar:{lbg:'#FFF5E8',lgA:'rgba(255,170,80,.38)',ink:'#A85A16',bg:'#1A1024',gA:'rgba(255,170,80,.32)',gB:'rgba(255,110,60,.14)',c:['#E39A3F','#B4552E','#4A1E3A'],acc:'#FFE3A3',acc2:'#FFB547',tab:['#E39A3F','#4A1E3A'],
+    body:'<circle r="30" fill="url(#gs)" class="halo"/><circle r="11" fill="#FFE2A0" stroke="#fff" stroke-width="2"/>',
+    scene:''},
+  Maghrib:{lbg:'#FFF0F1',lgA:'rgba(255,110,130,.34)',ink:'#BF3656',bg:'#1A0D26',gA:'rgba(255,100,120,.34)',gB:'rgba(160,80,220,.22)',c:['#F0756A','#B23A73','#3A1960'],acc:'#FFC9A8',acc2:'#FF7F6E',tab:['#F0756A','#3A1960'],
+    body:'<circle r="34" fill="url(#gs)" class="halo"/><circle r="13" fill="#FFB08A" stroke="#FFE0CC" stroke-width="2"/>',
+    scene:'<g><path d="M0 360 Q100 330 200 350 T358 336 V380 H0z" fill="#2A1046" opacity=".45"/></g>'},
+  Isyak:{lbg:'#EEF0FA',lgA:'rgba(110,139,255,.32)',ink:'#3F50B8',bg:'#060A1F',gA:'rgba(110,139,255,.26)',gB:'rgba(169,185,255,.10)',c:['#1E2A6E','#121A4A','#080C26'],acc:'#D6DEFF',acc2:'#8FA3FF',tab:['#1E2A6E','#080C26'],
+    body:'<circle r="22" fill="#fff" opacity=".1" class="halo"/><circle r="10" fill="#F4F1E6"/><circle cx="4" cy="-3" r="8.5" fill="#152056"/>',
+    scene:'<g fill="#fff">'+[[40,30],[96,60],[150,22],[200,80],[250,36],[310,120],[60,150],[130,190],[230,170],[330,60]].map(([x,y],i)=>`<circle class="tw" cx="${x}" cy="${y}" r="${i%3?1:1.6}"/>`).join('')+'<path class="shoot" d="M300 30l-30 15" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g>'}};
+
+const EG='<defs><linearGradient id="eg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--acc)"/><stop offset="1" style="stop-color:var(--acc2)"/></linearGradient><linearGradient id="egs" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="80"><stop offset="0" style="stop-color:var(--acc)"/><stop offset="1" style="stop-color:var(--acc2)"/></linearGradient><radialGradient id="eglow"><stop offset="0" style="stop-color:var(--acc)" stop-opacity=".45"/><stop offset="1" style="stop-color:var(--acc)" stop-opacity="0"/></radialGradient></defs>';
+const rays=(cx,cy,r1,r2,from,to,n)=>Array.from({length:n},(_,i)=>{const a=(from+(to-from)*i/(n-1))*Math.PI/180;return `<line x1="${(cx+Math.cos(a)*r1).toFixed(1)}" y1="${(cy+Math.sin(a)*r1).toFixed(1)}" x2="${(cx+Math.cos(a)*r2).toFixed(1)}" y2="${(cy+Math.sin(a)*r2).toFixed(1)}"/>`}).join('');
+const EMB={
+  Subuh:`<circle cx="42" cy="52" r="38" fill="url(#eglow)"/><g class="rise"><path d="M20 54a22 22 0 0 1 44 0z" fill="url(#eg)"/><g stroke="url(#egs)" stroke-width="3.2" stroke-linecap="round">${rays(42,54,28,36,-160,-20,5)}</g></g>
+    <path class="arrow" style="--dy:-4px" d="M36 14l6-6 6 6M42 8v12" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+    <g stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".7"><path d="M10 56h64"/><path d="M22 64h40" opacity=".7"/><path d="M32 71h20" opacity=".5"/></g>`,
+  Zohor:`<circle cx="42" cy="28" r="34" fill="url(#eglow)"/><g class="spin2" stroke="url(#egs)" stroke-width="3.4" stroke-linecap="round">${rays(42,28,20,28,0,315,8)}</g><circle cx="42" cy="28" r="14" fill="url(#eg)"/><circle cx="37.5" cy="23.5" r="4" fill="#fff" opacity=".45"/><path d="M42 50v9" stroke="#fff" stroke-width="2.4" stroke-dasharray="2 4" stroke-linecap="round" opacity=".7"/><g stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".7"><path d="M8 66h68"/><path d="M24 73h36" opacity=".6"/></g>`,
+  Asar:`<circle cx="60" cy="40" r="30" fill="url(#eglow)"/><path class="trail" d="M14 54 A40 40 0 0 1 48 18" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="1 6" stroke-linecap="round" opacity=".75"/><g class="set" stroke="url(#egs)" stroke-width="3.2" stroke-linecap="round">${rays(60,40,17,24,0,315,8)}</g><circle class="set" cx="60" cy="40" r="12" fill="url(#eg)"/><circle cx="56" cy="36" r="3.4" fill="#fff" opacity=".45"/><g stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".7"><path d="M8 66h68"/><path d="M24 73h36" opacity=".6"/></g>`,
+  Maghrib:`<circle cx="42" cy="56" r="38" fill="url(#eglow)"/><g class="set"><path d="M18 56a24 24 0 0 1 48 0z" fill="url(#eg)"/><g stroke="url(#egs)" stroke-width="3.2" stroke-linecap="round">${rays(42,56,30,37,-150,-30,4)}</g></g>
+    <path class="arrow" style="--dy:4px" d="M36 10l6 6 6-6M42 16V4" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+    <g stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".7"><path d="M8 58h68"/><path d="M24 66h36" opacity=".6"/></g>`,
+  Isyak:`<circle cx="40" cy="42" r="38" fill="url(#eglow)"/><path d="M58 52A24 24 0 1 1 34 18a19 19 0 0 0 24 34z" fill="url(#eg)"/>
+    <path class="tw" d="M64 14l1.8 4.2L70 20l-4.2 1.8L64 26l-1.8-4.2L58 20l4.2-1.8z" fill="#fff"/><path class="tw" d="M72 40l1.2 2.8L76 44l-2.8 1.2L72 48l-1.2-2.8L68 44l2.8-1.2z" fill="#fff" opacity=".8"/><circle class="tw" cx="52" cy="8" r="1.8" fill="#fff"/>`};
+const ORDER=['Subuh','Zohor','Asar','Maghrib','Isyak'];
+/* Tawfir app theme: ink #07060D with the logo's night ramp (magenta #D33C8E, violet #A08FFF) */
+const APP_BG={dark:{bg:'#07060D',gA:'rgba(211,60,142,.22)',gB:'rgba(160,143,255,.14)'},light:{bg:'#F6F5FA',gA:'rgba(211,60,142,.12)',gB:'rgba(160,143,255,.12)'}};
+let theme='Zohor',pinned=null;
+function themeFor(n){const c=cur(n);if(c<0||c===4)return 'Isyak';if(c===0)return n<m('07:30')?'Subuh':'Zohor';return ORDER[c]}
+function applyTheme(name){
+  theme=name;const T=TH[name],a=$('#app'),L=a.dataset.mode==='light';
+  /* page background follows the Tawfir app theme (splash/auth world), not the prayer; the quest card still follows the prayer */
+  const A=L?APP_BG.light:APP_BG.dark;a.style.setProperty('--bg',A.bg);a.style.setProperty('--glowA',A.gA);a.style.setProperty('--glowB',A.gB);a.style.setProperty('--accInk',T.ink);
+  a.style.setProperty('--card1',T.c[0]);a.style.setProperty('--card2',T.c[1]);a.style.setProperty('--card3',T.c[2]);
+  a.style.setProperty('--acc',T.acc);a.style.setProperty('--acc2',T.acc2);
+  $('#qscene').innerHTML=T.scene;
+  $('#emblem').innerHTML=`<svg viewBox="0 0 84 80"><g class="in">${EG}${EMB[name]}</g></svg>`;
+  $$('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===name));
+}
+const done=new Set();let first=true;
+const tick='<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+function quest(){
+  const n=now(),c=cur(n),x=nxt(n);
+  const want=pinned||themeFor(n);if(want!==theme||!$('#qscene').innerHTML)applyTheme(want);
+  if(first){P.forEach((p,i)=>{if(i<c)done.add(i)});first=false}
+  const target=c>=0&&!done.has(c)?{p:P[c],nowDue:true}:{p:x.p};
+  $('#qName').textContent=target.p.k;
+  $('#qTime').textContent=target.nowDue?'Now':f12(m(x.p.t))+(x.tom?' tomorrow':'');
+  $('#qLeft').textContent=target.nowDue?`${dur(x.left).replace('in ','')} left before ${x.p.k}`:dur(x.left);
+  const ch=$('#chain');ch.querySelectorAll('.node').forEach(e=>e.remove());
+  P.forEach((p,i)=>{const b=document.createElement('button');const fut=m(p.t)>n;
+    b.className=`node ${done.has(i)?'done':''} ${i===c?'now':''}`;b.style.setProperty('--i',i);b.dataset.i=i;if(fut)b.disabled=true;
+    b.setAttribute('aria-label',`${p.k}${done.has(i)?', prayed':fut?', not yet':', mark prayed'}`);
+    b.innerHTML=`<span class="o">${done.has(i)?tick:fut?'<svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/></svg>':'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 9v3l2 1.5"/></svg>'}</span>${p.k}<small style="font-size:11px;opacity:.75">${f12(m(p.t)).replace(/ [AP]M/,'')}</small>`;ch.appendChild(b)});
+  drawArc(n,x);
+  $('#cnote').innerHTML=`<b>${done.size} of 5</b> today`;
+  $('#markWrap').style.display=c>=0&&!done.has(c)?'':'none';$('#markNow').dataset.i=c;
+}
+function mark(i,from){if(done.has(i))return;done.add(i);quest();toast(`${P[i].k} prayed. Alhamdulillah`)}
+$('#chain').addEventListener('click',e=>{const b=e.target.closest('.node');if(!b||b.disabled)return;mark(+b.dataset.i,b)});
+$('#markNow').addEventListener('click',e=>mark(+e.currentTarget.dataset.i,e.currentTarget));
+
+/* light / dark: follows the phone unless the user picks; remembered on this device */
+(function(){
+  const a=$('#app');const resolve=()=>{let p=null;try{p=localStorage.getItem('wan-mode')}catch(e){}
+    if(p==='light'||p==='dark')return p;const q=Q.get('mode');if(q==='light'||q==='dark')return q;return matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'};
+  a.dataset.mode=resolve();
+  window.addEventListener('pageshow',()=>{const m=resolve();if(a.dataset.mode!==m){a.dataset.mode=m;applyTheme(theme)}});
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change',()=>{a.dataset.mode=resolve();applyTheme(theme)});
+  const mb=$('#modeBtn');if(mb)mb.addEventListener('click',()=>{a.dataset.mode=a.dataset.mode==='light'?'dark':'light';try{localStorage.setItem('wan-mode',a.dataset.mode)}catch(e){}applyTheme(theme);toast(a.dataset.mode==='light'?'Light mode':'Dark mode')});
+})();
+$('#seg').innerHTML=ORDER.map(k=>`<button data-t="${k}" style="--a:${TH[k].tab[0]};--b:${TH[k].tab[1]}">${k}</button>`).join('');
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pinned=b.dataset.t;const i=ORDER.indexOf(pinned);SIM=m(P[i].t)+20;done.clear();P.forEach((p,k)=>{if(k<i)done.add(k)});applyTheme(pinned);arcDone=false;quest();$('#screen').scrollTo({top:0,behavior:'smooth'});toast(`${pinned} theme`)});
+if(Q.get('theme')&&TH[Q.get('theme')]){pinned=Q.get('theme');SIM=m(P[ORDER.indexOf(pinned)].t)+20}
+quest();
+
+setTimeout(()=>{const b=$('#bell');if(b&&!STILL)b.classList.add('ring')},2200);
+
+/* rewards: diamonds burst, +N floats to the Khair pill, counter rolls */
+let noor=2340;
+function burst(el,pts){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){addNoor(pts);return}
+  const fx=$('#fx'),a=$('#app').getBoundingClientRect(),r=el.getBoundingClientRect(),cx=r.left-a.left+r.width/2,cy=r.top-a.top+r.height/2;
+  const cols=['#E41C40','#FFC94D','#FFE08A','#6E8BFF','#fff'];
+  for(let k=0;k<22;k++){const p=document.createElement('i');p.className='p';p.style.left=cx+'px';p.style.top=cy+'px';p.style.background=cols[k%5];fx.appendChild(p);
+    const ang=Math.random()*Math.PI*2,d=60+Math.random()*90;
+    p.animate([{transform:'translate(-50%,-50%) rotate(45deg) scale(1)',opacity:1},{transform:`translate(${Math.cos(ang)*d}px,${Math.sin(ang)*d+40}px) rotate(${200+Math.random()*300}deg) scale(.3)`,opacity:0}],{duration:900+Math.random()*400,easing:'cubic-bezier(.16,1,.3,1)'}).onfinish=()=>p.remove()}
+  const pill=$('.lv').getBoundingClientRect(),tx=pill.left-a.left+pill.width/2,ty=pill.top-a.top+pill.height/2;
+  const f=document.createElement('span');f.className='plus';f.textContent='+'+pts;f.style.left=cx+'px';f.style.top=cy+'px';fx.appendChild(f);
+  f.animate([{transform:'translate(-50%,-50%) scale(.6)',opacity:0},{transform:'translate(-50%,-120%) scale(1.2)',opacity:1,offset:.3},{transform:`translate(${tx-cx}px,${ty-cy}px) scale(.5)`,opacity:.2}],{duration:1100,easing:'cubic-bezier(.6,0,.3,1)'}).onfinish=()=>{f.remove();addNoor(pts)};
+}
+function addNoor(pts){const from=noor;noor+=pts;const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/600);$('#xpNow').textContent=fmt(Math.round(from+(noor-from)*k));if(k<1)requestAnimationFrame(f)})(t0);
+  const p=$('.lv');p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump')}
+
+/* daily quests */
+$('#ql').addEventListener('click',e=>{const c=e.target.closest('.claim');if(!c)return;const q=c.closest('.qi');burst(c,+q.dataset.pts);q.classList.add('claimed');q.classList.remove('ready');
+  const n=$$('.qi.claimed').length;$('#qcount').textContent=`${n} of 4 claimed`;
+  if(n===2){const l=$('#lvup');$('#lvMsg').textContent='Morning quests complete · +35 Khair';setTimeout(()=>{l.classList.add('on');setTimeout(()=>l.classList.remove('on'),1600)},900)}});
+$('#qcount').textContent='2 ready to claim';
+
+/* streak week */
+const DN=['S','M','T','W','T','F','S'],td=new Date().getDay();
+/* states: lit = all five prayed, miss = streak broke that day, wait = today, not finished yet (2 of 5 so far) */
+const FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3-1.2 4.7-2.7 6.4C7.7 10.7 6 12.6 6 15.4A6 6 0 0 0 18 15.4c0-2.4-1.1-4.2-2.4-5.6-.2 1.6-.9 2.7-2 3.3.4-3.6-.6-7.6-1.6-10.6z"/></svg>';
+const WK=['lit','lit','lit','lit','lit','lit','wait'];
+$('#week').innerHTML='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="flG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB54A"/><stop offset=".55" stop-color="#FF3B57"/><stop offset="1" stop-color="#D33C8E"/></linearGradient></defs></svg>'+
+  WK.map((st,k)=>{const d=(td-6+k+7)%7;const lab=st==='lit'?'prayed all five':st==='miss'?'missed':'today, in progress';return `<span class="dy ${st}${k===6?' today':''}" style="--i:${k}" aria-label="${DN[d]}: ${lab}"><span class="fl">${st==='miss'?'<i class="dash"></i>':FL}</span>${DN[d]}</span>`}).join('');
+
+/* quran journey map: Juz 1 done, 53% through Juz 2. The pin sits on the road at that exact point */
+(function(){
+  const pts=[[18,104],[72,66],[132,92],[192,44],[252,72],[306,30]];
+  let curve=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i];const mx=(x0+x1)/2;curve+=` C${mx} ${y0} ${mx} ${y1} ${x1} ${y1}`}
+  const CUR=1,PROG=.53; // index of the Juz being read, and how far through it
+  const s=$('#jmap');
+  s.innerHTML=`<path class="road" d="${curve}"/><path class="lane" d="${curve}"/><path class="done" id="jd" d="${curve}"/>`+
+    pts.map((p,i)=>`<g class="jn ${i<CUR?'ok':i===CUR?'cur':''}"><circle cx="${p[0]}" cy="${p[1]}" r="11"/>${i<CUR?`<path d="M${p[0]-4} ${p[1]} l3 3 5.5-6" fill="none" stroke="#3A2400" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`:`<text x="${p[0]}" y="${p[1]+3.5}">${i+1}</text>`}</g>`).join('')+
+    `<g id="me"><circle class="here" r="5"/><g class="bob"><path d="M0 -7 L-5 -15 H5Z" fill="#fff"/><circle cy="-29" r="15" fill="#fff"/><circle cy="-29" r="12" fill="url(#lvg)"/><text y="-25" text-anchor="middle" font-family="Urbanist" font-weight="800" font-size="10" fill="#3A2400">AH</text></g></g>`;
+  const path=$('#jd'),L=path.getTotalLength();
+  // length along the road at each node (the road passes through every node)
+  const at=[];pts.forEach(([x,y])=>{let best=0,bd=1e9;for(let l=0;l<=L;l+=.5){const q=path.getPointAtLength(l),d=(q.x-x)**2+(q.y-y)**2;if(d<bd){bd=d;best=l}}at.push(best)});
+  const here=at[CUR]+(at[CUR+1]-at[CUR])*PROG,pt=path.getPointAtLength(here);
+  path.style.setProperty('--L',L);path.style.setProperty('--off',L-here);
+  $('#me').setAttribute('transform',`translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+})();
+
+/* badges */
+const BADGES=[
+  {n:'Fajr Warrior',d:'7 Subuh on time',c:['#FFE08A','#FF9F2E'],ic:'<path d="M28 44h20M31 39a7 7 0 0 1 14 0" stroke="#3A2400" stroke-width="3" fill="none" stroke-linecap="round"/>'},
+  {n:'First Khatam Step',d:'Finished Juz 1',c:['#A9B9FF','#5470E6'],ic:'<path d="M26 32c4-2 8-2 12 1v14c-4-3-8-3-12-1zM50 32c-4-2-8-2-12 1v14c4-3 8-3 12-1z" fill="#fff"/>'},
+  {n:'Generous Heart',d:'5 gifts of sadaqah',c:['#FF8FA6','#E41C40'],ic:'<path d="M38 50 29.5 41.6C27.6 39.7 27 38.2 27 36.4 27 33.4 29.4 31 32.4 31c2.2 0 4.2 1.2 5.6 3 1.4-1.8 3.4-3 5.6-3 3 0 5.4 2.4 5.4 5.4 0 1.8-.6 3.3-2.5 5.2z" fill="#fff"/>'},
+  {n:'Steadfast',d:'14-day prayer streak',lock:true,p:86,c:['#7FF0C8','#1FB585'],ic:'<path d="M38 26s7 6 7 13a7 7 0 0 1-14 0c0-3 2-5 2-5s1 2 3 2c0-5 2-10 2-10z" fill="#fff"/>'},
+  {n:'Kariah Hero',d:'Join 3 activities',lock:true,p:33,c:['#E4C9FF','#8B5CF6'],ic:'<circle cx="38" cy="34" r="5" fill="#fff"/><path d="M28 48a10 10 0 0 1 20 0z" fill="#fff"/>'}];
+$('#badges').innerHTML=BADGES.map((b,i)=>{const id='bg'+i;const shape='M38 4 70 22v32L38 72 6 54V22z';
+  const svg=`<svg viewBox="0 0 76 76"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${b.c[0]}"/><stop offset="1" stop-color="${b.c[1]}"/></linearGradient></defs><clipPath id="c${id}"><path d="${shape}"/></clipPath><path d="${shape}" fill="url(#${id})"/><path d="M38 10 64 25v26L38 66 12 51V25z" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/>${b.ic}<g clip-path="url(#c${id})"><rect class="gl" style="--gd:${i*.5}s" x="0" y="0" width="16" height="76" fill="rgba(255,255,255,.45)"/></g></svg>`;
+  const m=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 76'><path d='${shape}'/></svg>`)}")`;
+  return `<button class="glass bd ${b.lock?'lock':''}" data-toast="${b.lock?`${b.n}: ${b.p}% there`:`${b.n} · earned`}"><span class="gem" style="--m:${m}">${svg}</span><b>${b.n}</b><small>${b.d}</small>${b.lock?`<span class="mini"><i style="--p:${b.p}%"></i></span>`:''}</button>`}).join('');
+
+/* waqaf brick masjid: bricks inside a masjid silhouette, filled bottom-up to 71% */
+(function(){
+  const C=22,Rw=13,inside=(c,r)=>{ // r=0 is the ground row
+    if((c===2||c===19)&&r<=10)return true; // minarets
+    if((c===1||c===3||c===18||c===20)&&r<=7)return r<=7&&(c===1||c===20?r<=6:true);
+    if(c>=5&&c<=16&&r<=5)return true; // hall
+    const dx=c-10.5,dy=r-5.2;if(dy>=0&&dx*dx+dy*dy*1.4<=30)return true; // dome
+    if((c===10||c===11)&&r>=11&&r<=12)return true; // finial
+    return false};
+  const cells=[];for(let r=0;r<Rw;r++)for(let c=0;c<C;c++)if(inside(c,r))cells.push([c,r]);
+  const on=Math.round(cells.length*.71),mine=new Set([5,17,30]);
+  $('#wsvg').innerHTML='<defs><radialGradient id="bhalo"><stop offset="0" stop-color="#FFE08A" stop-opacity=".35"/><stop offset="1" stop-color="#FFE08A" stop-opacity="0"/></radialGradient></defs><ellipse class="halo" cx="110" cy="70" rx="120" ry="70"/>'+cells.map(([c,r],k)=>`<rect class="${k<on?'on':''} ${k<on&&mine.has(k)?'mine':''}" style="--d:${k}" x="${c*10+1}" y="${(Rw-1-r)*10+1}" width="8.6" height="8.6" rx="1.6"/>`).join('');
+})();
+
+/* toast */
+let tt;function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-toast]');if(b)toast(b.dataset.toast);const g=e.target.closest('[data-go]');if(g)goTo(g.dataset.go)});
+
+/* glass nav: the lens slides from the tab you came from to this screen's tab; tapping a tab
+   slides it on and the app moves to that screen. ?mode / ?theme / ?time carry across screens */
+(function(){
+  const tabs=$$('.tab'),lens=$('.tabs .lens'),here=document.body.dataset.tab||'home';
+  const idx=t=>tabs.findIndex(x=>x.dataset.tab===t),cur=idx(here);
+  if(cur<0)lens.style.opacity=0; // a screen outside the tabs (e.g. notifications)
+  let from=null;try{from=sessionStorage.getItem('wan-tab-from')}catch(e){}
+  const fi=cur<0?0:(from!==null&&+from!==cur?+from:cur);
+  lens.style.transition='none';lens.style.setProperty('--i',fi);
+  tabs.forEach((t,i)=>{if(i===cur)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{lens.style.transition='';if(cur>=0&&fi!==cur){lens.style.setProperty('--i',cur);lens.classList.add('stretch')}}));
+  try{sessionStorage.removeItem('wan-tab-from')}catch(e){}
+  const q=new URLSearchParams(location.search),keep=new URLSearchParams();['theme','time'].forEach(k=>q.get(k)&&keep.set(k,q.get(k)));
+  const qs=keep.toString()?'?'+keep:'';
+  const withQ=h=>qs?h+(h.includes('?')?'&':'?')+keep:h;
+  tabs.forEach((t,i)=>t.addEventListener('click',()=>{if(i===cur)return;lens.style.opacity='';
+    tabs.forEach(x=>x.removeAttribute('aria-current'));t.setAttribute('aria-current','page');
+    lens.style.setProperty('--i',i);lens.classList.remove('stretch');void lens.offsetWidth;lens.classList.add('stretch');
+    try{sessionStorage.setItem('wan-tab-from',i)}catch(e){}
+    document.documentElement.classList.add('nav-out');setTimeout(()=>{location.href=withQ(t.dataset.href)},320)}));
+  window.goTo=(href)=>{document.documentElement.classList.add('nav-out');setTimeout(()=>{location.href=withQ(href)},260)};
+})();
+
+/* reveal + counters */
+const sc=$('#screen');
+function count(el,to,pre=''){const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1500),e=1-Math.pow(1-k,4);el.textContent=pre+fmt(Math.round(to*e));if(k<1)requestAnimationFrame(f)})(t0)}
+function reveal(s){s.classList.add('seen');if(s.querySelector('#pages'))STILL?$('#pages').textContent='682':count($('#pages'),682);
+  if(s.querySelector('#wall')){$('#wall').classList.add('go-on');STILL?$('#raised').textContent='RM 284,500':count($('#raised'),284500,'RM ')}}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;reveal(e.target);io.unobserve(e.target)}),{root:sc,threshold:.18});
+$$('.later').forEach(s=>STILL?reveal(s):io.observe(s));
+let lm=Math.floor(now());if(!STILL)setInterval(()=>{const n=Math.floor(now());if(n!==lm){lm=n;quest()}},1000);
+/* light mode: each icon takes a deep shade of its own tile tint instead of one theme blue */
+function inkFor(el){const m=(el.style.getPropertyValue('--c')||'').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);if(!m)return;
+  let[r,g,b]=m.slice(1).map(n=>n/255);const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let h=0,s=0;
+  if(d){s=d/(1-Math.abs(2*l-1));h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h=Math.round(h*60);if(h<0)h+=360}
+  el.style.setProperty('--ink',`hsl(${h} ${Math.min(80,Math.round(s*100))}% ${h>35&&h<70?32:40}%)`)}
+function inkAll(root=document){root.querySelectorAll('.ic[style*="--c"]').forEach(inkFor)}
+inkAll();new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches?.('.ic'))inkFor(n);inkAll(n)}}))).observe(document.body,{childList:true,subtree:true});
+</script>
+<script src="duo.js"></script>
+<script src="nightglass.js"></script>
+<script src="phase1.js"></script>
+</body>
+</html>

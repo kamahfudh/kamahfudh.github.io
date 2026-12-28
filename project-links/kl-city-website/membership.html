@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D0D12">
+<title>City Boys Membership</title>
+<meta name="description" content="Free KL City F.C. membership. Earn Rookie, Senior and Legend status by taking part.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,400..900;1,600..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="dash.css">
+<link rel="stylesheet" href="page.css">
+<link rel="icon" href="assets/badges/msl-kuala-lumpur-city.png">
+</head>
+<body class="theme-dark" data-page="membership">
+<main id="main">
+  <section class="phead">
+    <span class="wm" aria-hidden="true">CITY BOYS</span>
+    <div class="wrap phead-in">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a><span aria-hidden="true">/</span><span>Membership</span></nav>
+        <span class="stk" style="--r:-4deg">Free to join</span>
+        <h1>Join the <em>City Boys</em></h1>
+        <p class="lead">Membership is free. Your status is earned by predicting, commenting and showing up, never bought.</p>
+        <div class="poster-cta"><a class="btn white" href="#join"><span data-ic="users"></span>Join free</a><a class="btn ghost" href="#tiers">See the tiers</a></div>
+      </div>
+      <div class="phead-vis"><img class="phead-photo" src="assets/img/tifo-fans.webp" alt="KL City supporters holding up red and white cards"><div class="phead-stat"><b>3 tiers</b><span>Rookie, Senior, Legend</span></div></div>
+    </div>
+  </section>
+
+  <section class="page-sec wrap" id="tiers" aria-labelledby="h-tiers">
+    <h2 class="hype-l sec-h2" id="h-tiers">Three ways <em>to belong</em></h2>
+    <div class="tierx" id="tierx"></div>
+  </section>
+
+  <section class="page-sec wrap" aria-labelledby="h-sim">
+    <h2 class="hype-l sec-h2" id="h-sim">How fast <em>can you climb?</em></h2>
+    <div class="sim">
+      <div class="sim-ctl" id="simCtl"></div>
+      <div class="sim-out" aria-live="polite"><div class="big" id="simPts">0<small> pts a week</small></div><p id="simTxt"></p><div class="sim-steps" id="simSteps"></div></div>
+    </div>
+    <p class="muted-note">Point values follow the club's earning rules. Prediction wins are counted at the low end, +10 each.</p>
+  </section>
+
+  <section class="page-sec wrap" id="join" aria-labelledby="h-join">
+    <div class="two">
+      <div>
+        <h2 class="hype-l sec-h2" id="h-join">Sign <em>up</em></h2>
+        <div id="joinWrap">
+        <form class="form surface" id="joinForm" novalidate>
+          <div class="frow">
+            <div class="field"><label for="jn">Full name</label><input class="inp" id="jn" autocomplete="name" data-req="Enter your name."><p class="err" id="jn-err"></p></div>
+            <div class="field"><label for="je">Email</label><input class="inp" id="je" type="email" autocomplete="email" placeholder="name@example.com" data-req="Enter your email."><p class="err" id="je-err"></p></div>
+          </div>
+          <div class="field"><label for="jp">Favourite player <span class="opt">(optional)</span></label><select class="inp" id="jp"><option value="">Choose a player</option></select></div>
+          <div class="field"><span class="lbl">Where do you watch?</span>
+            <div class="radio-chips" role="radiogroup" aria-label="Where do you watch">
+              <label><input type="radio" name="watch" value="stadium" checked><span>In Cheras</span></label><label><input type="radio" name="watch" value="home"><span>At home</span></label><label><input type="radio" name="watch" value="mamak"><span>At the mamak</span></label>
+            </div></div>
+          <label class="check"><input type="checkbox" id="jt" data-req="Accept the membership terms to continue."><span>I agree to the membership terms and to receive club emails. I can unsubscribe at any time.</span></label><p class="err" id="jt-err"></p>
+          <button class="btn red" type="submit"><span data-ic="users"></span>Join the City Boys</button>
+        </form>
+        </div>
+      </div>
+      <div class="sticky">
+        <h2 class="hype-s" style="margin-bottom:14px">Questions</h2>
+        <div id="faq"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="module">
+import { $, $$, esc, icon, reveal, validate, accordion, confetti, toast } from './site.js';
+import { tiers, earnRules, squad } from './js/data.js';
+
+const ICON = { Rookie: 'star', Senior: 'flame', Legend: 'crown' };
+$('#tierx').innerHTML = tiers.map((t, i) => `<article class="tcard t-${t.id.toLowerCase()}">
+  <span class="stk ${i === 1 ? '' : i === 2 ? 'red' : 'ink'} sm" style="--r:-3deg">${i === 0 ? 'Start here' : i === 1 ? 'Most fans' : 'Top tier'}</span>
+  <h3>${t.id}</h3><p class="pts">${t.max == null ? `${t.min.toLocaleString()}+ points` : `${t.min.toLocaleString()} to ${t.max.toLocaleString()} points`}</p>
+  <ul>${(i ? [`Everything in ${tiers[i - 1].id}`, ...t.perks] : t.perks).map((p) => `<li>${icon(ICON[t.id], 20)}${esc(p)}</li>`).join('')}</ul>
+  <span class="tn" aria-hidden="true">${i + 1}</span></article>`).join('');
+
+/* Points calculator: uses the club's earning rules */
+const R = [
+  { k: 'cm', label: 'News comments a week', pts: 5, max: 20, v: 4 },
+  { k: 'fp', label: 'Fan forum posts a week', pts: 10, max: 15, v: 2 },
+  { k: 'rd', label: 'Days a week you read the news', pts: 15, max: 7, v: 5 },
+  { k: 'pw', label: 'Correct predictions a week', pts: 10, max: 5, v: 1 },
+];
+$('#simCtl').innerHTML = R.map((r) => `<div class="range"><div class="range-h"><label for="r-${r.k}">${r.label}</label><output id="o-${r.k}" for="r-${r.k}">${r.v}</output></div>
+  <input type="range" id="r-${r.k}" min="0" max="${r.max}" value="${r.v}" style="--f:${r.v / r.max * 100}%"><span class="help">+${r.pts} pts each</span></div>`).join('');
+function calc() {
+  let w = 0;
+  R.forEach((r) => { const el = $('#r-' + r.k); r.v = +el.value; el.style.setProperty('--f', r.v / r.max * 100 + '%'); $('#o-' + r.k).textContent = r.v; w += r.v * r.pts; });
+  $('#simPts').innerHTML = `${w}<small> pts a week</small>`;
+  $('#simTxt').textContent = w ? 'Starting from zero as a Rookie, here is when you would move up.' : 'Move a slider to see how quickly you would move up.';
+  $('#simSteps').innerHTML = tiers.slice(1).map((t) => `<div><span>${t.id} at ${t.min.toLocaleString()} pts</span><b>${w ? `${Math.ceil(t.min / w)} weeks` : 'Not yet'}</b></div>`).join('');
+}
+$('#simCtl').addEventListener('input', calc); calc();
+
+$('#jp').insertAdjacentHTML('beforeend', squad.map((p) => `<option value="${p.n}">#${p.n} ${esc(p.name)}</option>`).join(''));
+$('#joinForm').addEventListener('submit', (e) => {
+  e.preventDefault(); if (!validate(e.target)) return;
+  const name = $('#jn').value.trim().split(' ')[0];
+  const r = e.target.querySelector('button[type=submit]').getBoundingClientRect(); confetti(r.left + r.width / 2, r.top);
+  $('#joinWrap').innerHTML = `<div class="success" tabindex="-1" id="okBox"><span class="stk ink sm" style="--r:-3deg">Rookie</span><h3>Welcome, ${esc(name)}</h3><p>You're a City Boy. Your points start counting from your first prediction. This is a demo, so no account was created.</p><a class="btn white sm" href="./#matches">Make a prediction</a></div>`;
+  $('#okBox').focus();
+});
+$$('#joinForm [data-req]').forEach((f) => f.addEventListener('input', () => { if (f.getAttribute('aria-invalid') === 'true') { f.setAttribute('aria-invalid', 'false'); $('#' + f.id + '-err').textContent = ''; } }));
+
+$('#faq').innerHTML = accordion([
+  ['Does membership cost anything?', 'No. Joining is free and every tier is earned by taking part.'],
+  ['How do I earn points?', earnRules.map((r) => `${esc(r.t)} (${esc(r.v.replace('–', '-'))})`).join('. ') + '.'],
+  ['Do I need the app?', 'Points are earned in the <a href="./#app">KL City app</a>, where predictions, comments and the fan forum live.'],
+  ['Can I lose my tier?', 'Tier rules for inactive members will be confirmed at launch.'],
+]);
+reveal('.tcard, .sim, #join .two > *');
+</script>
+</body>
+</html>

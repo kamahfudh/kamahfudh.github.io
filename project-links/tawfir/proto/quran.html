@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tawfir Phase 1 · Al-Quran</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* KFGQPC Uthmanic Script HAFS: the Madinah mushaf font, used for all Quran and Arabic text */
+@font-face{font-family:'Uthmanic Hafs';src:url('../fonts/UthmanicHafs.otf') format('opentype');font-display:swap}
+
+/* tab bar: floating glass pill, a glass lens slides to the active tab */
+.tabs{position:absolute;z-index:35;left:16px;right:16px;bottom:26px;height:64px;border-radius:999px;padding:0 6px;isolation:isolate;
+  display:grid;grid-template-columns:repeat(5,1fr);align-items:center;
+  background:linear-gradient(180deg,rgba(255,255,255,.52),rgba(240,244,255,.34));
+  border:1px solid rgba(255,255,255,.7);
+  -webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.3),0 14px 38px rgba(13,18,47,.18),0 2px 8px rgba(13,18,47,.06)}
+.tabs::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(120% 90% at 18% -10%,rgba(255,255,255,.6),transparent 55%)}
+.tabs .lens{position:absolute;top:0;bottom:0;left:6px;width:calc((100% - 12px) / 5);z-index:0;pointer-events:none;
+  transform:translateX(calc(var(--i,0) * 100%));transition:transform .55s cubic-bezier(.3,1.25,.55,1)}
+.tabs .lens::before{content:"";position:absolute;inset:6px 3px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(59,84,165,.08),rgba(59,84,165,.15));
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(13,18,47,.03),0 3px 10px rgba(13,18,47,.08)}
+.tabs .lens.stretch::before{animation:lensStretch .55s cubic-bezier(.3,1.2,.5,1)}
+@keyframes lensStretch{35%{transform:scaleX(1.22) scaleY(.94)}}
+.tab{position:relative;z-index:1;height:100%;display:grid;place-items:center;color:var(--ink-2);opacity:.8;-webkit-tap-highlight-color:transparent;
+  transition:opacity .2s,color .2s,transform .18s var(--ease-spring)}
+.tab:active{transform:scale(.88)}
+.tab:focus-visible{outline-offset:-6px;border-radius:999px}
+.tab svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-current=page]{color:var(--blue);opacity:1}
+.tab[aria-current=page] svg .fillon{fill:currentColor}
+/* nav tabs: outline when idle, solid filled glyph when active (inner details cut out); Quran keeps its .fillon, Home logo untouched */
+.tab svg .tf-f{display:none}
+.tab[aria-current=page] svg .tf-o{display:none}
+.tab[aria-current=page] svg .tf-f{display:inline}
+
+
+@media (prefers-reduced-motion:reduce){.tabs .lens{transition:none}.tabs .lens.stretch::before{animation:none}}
+@media (prefers-reduced-transparency:reduce){.tabs{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}}
+
+
+.tab svg.wm{width:29px;height:29px;stroke:none;--tfA:#FF3B57;--tfM:#D33C8E;--tfB:#A08FFF;transition:transform .35s var(--ease-out,cubic-bezier(.2,.8,.2,1))}
+[data-mode=light] .tab svg.wm{--tfA:#E52638;--tfM:#A01F48;--tfB:#1C1565}
+.tab[aria-current=page] svg.wm{transform:scale(1.06)}
+
+
+.nav-out .screen{opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
+
+/* Waqaf An-Nur shared screen shell: the v6 world (prayer-themed colours, glass cards, gold
+   rewards) for every screen outside Home. Colours are set per prayer by shell.js. */
+@property --bg{syntax:"<color>";inherits:true;initial-value:#07060D}
+@property --glowA{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --glowB{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --card1{syntax:"<color>";inherits:true;initial-value:#3A86F0}
+@property --card2{syntax:"<color>";inherits:true;initial-value:#1F4FC2}
+@property --card3{syntax:"<color>";inherits:true;initial-value:#0F2A78}
+@property --acc{syntax:"<color>";inherits:true;initial-value:#FFE27A}
+@property --acc2{syntax:"<color>";inherits:true;initial-value:#FFC233}
+@property --accInk{syntax:"<color>";inherits:true;initial-value:#1F5FD6}
+:root{
+  --glass:rgba(255,255,255,.055);--edge:rgba(255,255,255,.1);
+  --tx:#F3F5FF;--tx-2:rgba(243,245,255,.72);--tx-3:rgba(243,245,255,.5);
+  --blue:#3B54A5;--blue-hi:#6E8BFF;--red:#E41C40;--gold:#FFC94D;--gold-2:#FF9F2E;--green:#2FD39A;--ok:#16896F;
+  --ink-2:rgba(243,245,255,.72);
+  --ease-out:cubic-bezier(.16,1,.3,1);--ease-spring:cubic-bezier(.3,1.18,.5,1);
+  --disp:Urbanist,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#000;font-family:Urbanist,system-ui,sans-serif;color:var(--tx);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:12px}
+
+.device{position:relative;width:min(100%,430px);height:100dvh;margin:0 auto;overflow:hidden;background:var(--bg);color:var(--tx);
+  transition:--bg 1.2s,--glowA 1.2s,--glowB 1.2s,--card1 1.2s,--card2 1.2s,--card3 1.2s,--acc 1.2s,--acc2 1.2s,--accInk 1.2s}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding-bottom:130px;
+  background:radial-gradient(90% 40% at 85% 0%,var(--glowA),transparent 70%),radial-gradient(70% 30% at 0% 30%,var(--glowB),transparent 70%),var(--bg)}
+.screen::-webkit-scrollbar{display:none}
+
+/* page header */
+.ph{display:flex;align-items:center;gap:12px;padding:calc(18px + env(safe-area-inset-top)) 20px 0}
+.ph h1{flex:1;font-family:var(--disp);font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.ph small{display:block;font-family:Urbanist;font-size:13px;font-weight:600;color:var(--tx-3);letter-spacing:0;margin-bottom:2px}
+.ibtn{position:relative;flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--glass);box-shadow:inset 0 0 0 1px var(--edge);transition:transform .2s var(--ease-out)}
+.ibtn:active{transform:scale(.92)}
+.ibtn svg{width:21px;height:21px;fill:none;stroke:var(--tx);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ibtn i{position:absolute;top:11px;right:12px;width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--bg)}
+
+/* sections + cards */
+.sec{margin:32px 16px 0}
+.sh{display:flex;align-items:baseline;justify-content:space-between;margin:0 4px 14px}
+.sh h2{font-family:var(--disp);font-size:20px;font-weight:800;letter-spacing:-.02em}
+.sh .meta,.sh a,.sh button{font-size:13.5px;font-weight:700;color:var(--tx-3)}
+.sh a,.sh button{color:var(--acc)}
+.glass{background:var(--glass);border-radius:24px;box-shadow:inset 0 0 0 1px var(--edge)}
+.hero{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;padding:20px;color:#fff;
+  background:linear-gradient(165deg,var(--card1),var(--card2) 50%,var(--card3));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 30px 60px -30px var(--glowA)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.1;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E") 0 0/56px;
+  -webkit-mask:linear-gradient(150deg,#000,transparent 60%);mask:linear-gradient(150deg,#000,transparent 60%)}
+.hero{--tx:#fff;--tx-2:rgba(255,255,255,.78);--tx-3:rgba(255,255,255,.55)}
+.k{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--acc)}
+.k i{width:6px;height:6px;border-radius:50%;background:currentColor}
+
+/* chips / segmented */
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:38px;padding:0 15px;border-radius:999px;font-size:14px;font-weight:700;color:var(--tx-2);background:var(--glass);box-shadow:inset 0 0 0 1px var(--edge);transition:all .25s}
+.chip[aria-pressed=true]{background:var(--tx);color:var(--bg);box-shadow:none}
+.seg{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;height:46px;padding:4px;border-radius:15px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--edge)}
+.seg .ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / var(--n,3));border-radius:11px;background:var(--tx);transform:translateX(calc(var(--i,0) * 100%));transition:transform .45s cubic-bezier(.3,1.2,.5,1)}
+.seg button{position:relative;z-index:1;font-size:14px;font-weight:800;color:var(--tx-2);transition:color .3s}
+.seg button[aria-selected=true]{color:var(--bg)}
+
+/* rows */
+.list{display:grid;gap:0;padding:4px 0}
+.row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:13px 16px;text-align:left;width:100%;transition:background .2s}
+.row+.row{box-shadow:0 -1px 0 var(--edge)}
+.row:active{background:rgba(255,255,255,.04)}
+.row h3{font-size:15.5px;font-weight:800;line-height:1.25}
+.row p{font-size:13px;color:var(--tx-3);font-weight:600;margin-top:2px}
+.row .chev{width:18px;height:18px;fill:none;stroke:var(--tx-3);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--c,rgba(110,139,255,.18))}
+.ic svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* buttons */
+.cta{height:52px;padding:0 20px;border-radius:17px;background:var(--red);color:#fff;font-weight:800;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 12px 22px -12px rgba(228,28,64,.85);transition:transform .2s var(--ease-out)}
+.cta:active{transform:scale(.97)}
+.go{height:40px;padding:0 16px;border-radius:13px;background:#fff;color:#10152F;font-weight:800;font-size:14px;transition:transform .2s var(--ease-out)}
+.go:active{transform:scale(.95)}
+.pts{display:inline-flex;align-items:center;gap:4px;font-family:var(--disp);font-size:13px;font-weight:800;color:var(--gold)}
+.pts svg{width:14px;height:14px}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:var(--p);border-radius:inherit;background:linear-gradient(90deg,var(--acc2),var(--acc));transform-origin:left;animation:grow 1.3s .3s var(--ease-out) both}
+@keyframes grow{from{transform:scaleX(0)}}
+
+/* entrance */
+.in{animation:rise .7s var(--ease-out) both;animation-delay:calc(var(--d,0) * 70ms)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+
+.toast{position:absolute;z-index:95;left:50%;bottom:104px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#fff;color:#10152F;font-size:14px;font-weight:800;padding:12px 16px;border-radius:14px;white-space:nowrap;box-shadow:0 12px 28px -10px rgba(0,0,0,.6);transition:opacity .25s,transform .35s var(--ease-out)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.end{margin:40px 20px 0;text-align:center;font-size:12px;color:var(--tx-3)}
+
+/* ---------- light mode ---------- */
+.device[data-mode=light]{--glass:#fff;--edge:rgba(16,21,47,.07);--tx:#10152F;--tx-2:rgba(16,21,47,.72);--tx-3:rgba(16,21,47,.5)}
+.device[data-mode=light] .glass,.device[data-mode=light] .ibtn,.device[data-mode=light] .chip,.device[data-mode=light] .seg{box-shadow:0 1px 2px rgba(16,21,47,.05),0 12px 26px -18px rgba(16,21,47,.3)}
+.device[data-mode=light] .ibtn i{box-shadow:0 0 0 2px #fff}
+.device[data-mode=light] .sh a,.device[data-mode=light] .sh button,.device[data-mode=light] .k:not(.hero .k){color:var(--accInk)}
+.device[data-mode=light] .pts{color:#B7791F}
+.device[data-mode=light] .bar{background:rgba(16,21,47,.08)}
+.device[data-mode=light] .row:active{background:rgba(16,21,47,.03)}
+.device[data-mode=light] .ic svg{stroke:var(--ink,var(--accInk))}
+.device[data-mode=light] .go{background:#10152F;color:#fff}
+.device[data-mode=light] .hero .go{background:#fff;color:#10152F}
+.device[data-mode=light] .toast{background:#10152F;color:#fff}
+
+/* navbar dark glass */
+.device:not([data-mode=light]) .tabs{background:linear-gradient(180deg,rgba(40,46,84,.62),rgba(16,20,46,.55));border-color:rgba(255,255,255,.12);
+  -webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.04),0 18px 40px rgba(0,0,0,.55)}
+.device:not([data-mode=light]) .tabs::after{background:radial-gradient(120% 90% at 18% -10%,rgba(255,255,255,.10),transparent 55%)}
+.device:not([data-mode=light]) .tabs .lens::before{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.08));border-color:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 14px rgba(0,0,0,.3)}
+.device:not([data-mode=light]) .tab{color:rgba(243,245,255,.72)}
+.device:not([data-mode=light]) .tab[aria-current=page]{color:#fff}
+.tabs{bottom:calc(16px + env(safe-area-inset-bottom))}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+.still .device{position:fixed;left:0;top:0;width:var(--w,390px);height:var(--h,844px);margin:0}
+.still *,.still *::before,.still *::after{animation-delay:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
+.device[data-mode=light] .tab{color:rgba(16,21,47,.6)}
+.device[data-mode=light] .tab[aria-current=page]{color:var(--blue)}
+
+/* ---------- step flows (donate, hibah) ---------- */
+.flow .screen{padding-bottom:200px}
+.fhead{position:sticky;top:0;z-index:20;padding:calc(14px + env(safe-area-inset-top)) 16px 12px;background:linear-gradient(var(--bg) 70%,transparent)}
+.fhead .r{display:flex;align-items:center;gap:12px}
+.fhead h1{flex:1;font-family:var(--disp);font-size:19px;font-weight:800;letter-spacing:-.01em;text-align:center}
+.fhead .x{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--glass);box-shadow:inset 0 0 0 1px var(--edge)}
+.fhead .x svg{width:20px;height:20px;fill:none;stroke:var(--tx);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.steps{display:grid;grid-auto-flow:column;gap:5px;margin-top:14px}
+.steps i{height:4px;border-radius:4px;background:var(--edge);overflow:hidden;position:relative}
+.steps i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--acc2),var(--acc));transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease-out)}
+.steps i.on::after{transform:none}
+.stepl{display:flex;justify-content:space-between;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--tx-3)}
+.stepl b{color:var(--tx-2)}
+.st-title{margin:6px 20px 0;font-family:var(--disp);font-size:26px;font-weight:800;letter-spacing:-.025em;line-height:1.1}
+.st-sub{margin:8px 20px 0;font-size:14.5px;color:var(--tx-2);font-weight:500;line-height:1.45}
+.step{animation:stepIn .45s var(--ease-out)}
+.step[hidden]{display:none}
+@keyframes stepIn{from{opacity:0;transform:translateX(var(--sx,24px))}}
+.opts{display:grid;gap:10px;margin:18px 16px 0}
+.opt{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 16px;text-align:left;border-radius:20px;background:var(--glass);box-shadow:inset 0 0 0 1.5px var(--edge);transition:box-shadow .25s,background .25s,transform .2s var(--ease-out)}
+.opt:active{transform:scale(.985)}
+.opt h3{font-size:15.5px;font-weight:800;line-height:1.25}
+.opt p{font-size:13px;color:var(--tx-3);font-weight:600;margin-top:2px;line-height:1.35}
+.opt .rd{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--tx-3);display:grid;place-items:center;transition:all .25s}
+.opt[aria-checked=true]{box-shadow:inset 0 0 0 2px var(--acc);background:linear-gradient(90deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}
+.opt[aria-checked=true] .rd{box-shadow:inset 0 0 0 7px var(--acc)}
+.device[data-mode=light] .opt{box-shadow:inset 0 0 0 1.5px var(--edge),0 10px 22px -18px rgba(16,21,47,.35)}
+.device[data-mode=light] .opt[aria-checked=true]{box-shadow:inset 0 0 0 2px var(--accInk);background:#fff}
+.device[data-mode=light] .opt[aria-checked=true] .rd{box-shadow:inset 0 0 0 7px var(--accInk)}
+.vbadge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:var(--green);margin-left:6px;vertical-align:1px}
+.device[data-mode=light] .vbadge{color:#16896F}
+.fld{display:grid;gap:7px;margin:16px 16px 0}
+.fld label{font-size:13.5px;font-weight:700;color:var(--tx-2)}
+.inp{display:flex;align-items:center;gap:8px;height:54px;padding:0 16px;border-radius:16px;background:var(--glass);box-shadow:inset 0 0 0 1.5px var(--edge);transition:box-shadow .2s}
+.inp:focus-within{box-shadow:inset 0 0 0 2px var(--acc)}
+.device[data-mode=light] .inp:focus-within{box-shadow:inset 0 0 0 2px var(--accInk)}
+.inp input,.inp select{flex:1;min-width:0;height:100%;border:0;background:none;outline:none;font-size:16px;font-weight:600;color:var(--tx);appearance:none}
+.inp select option{color:#10152F}
+.inp input::placeholder{color:var(--tx-3);font-weight:500}
+.inp .pre{font-weight:800;color:var(--tx-2)}
+.fld.bad .inp{box-shadow:inset 0 0 0 2px #FF5A72}
+.fld .err{display:none;font-size:12.5px;font-weight:700;color:#FF6B81}
+.fld.bad .err{display:block}
+.swrow{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:12px 16px 0;padding:14px 16px;border-radius:18px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--edge)}
+.swrow h3{font-size:15px;font-weight:800}.swrow p{font-size:12.5px;color:var(--tx-3);font-weight:600;margin-top:2px}
+.sw{position:relative;width:50px;height:30px;border-radius:999px;background:rgba(255,255,255,.16);transition:background .25s;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .3s var(--ease-spring)}
+.sw[aria-checked=true]{background:var(--green)}.sw[aria-checked=true]::after{transform:translateX(20px)}
+.device[data-mode=light] .sw{background:rgba(16,21,47,.14)}
+.bottom{position:absolute;z-index:40;left:0;right:0;bottom:0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+.bottom .cta{width:100%;height:56px;font-size:16px}
+.bottom .cta[disabled]{opacity:.45;box-shadow:none;cursor:not-allowed}
+.bottom .sum{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 10px;font-size:13.5px;font-weight:700;color:var(--tx-3)}
+.bottom .sum b{font-family:var(--disp);font-size:20px;color:var(--tx)}
+.cta .spin{display:none;width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:sp .8s linear infinite}
+.cta.busy{pointer-events:none}.cta.busy .spin{display:block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.review{margin:18px 16px 0;padding:6px 0}
+.review .rv{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;font-size:14px}
+.review .rv+.rv{box-shadow:0 -1px 0 var(--edge)}
+.review .rv span{color:var(--tx-3);font-weight:600}
+.review .rv b{font-weight:800;text-align:right}
+.review .rv button{color:var(--acc);font-weight:800;font-size:13px;margin-left:8px}
+.device[data-mode=light] .review .rv button{color:var(--accInk)}
+.okmark{width:96px;height:96px;margin:20px auto 0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#2FD39A,#16896F);box-shadow:0 18px 34px -14px rgba(22,137,111,.8);animation:okpop .6s cubic-bezier(.3,1.4,.5,1) both}
+.okmark svg{width:46px;height:46px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.okmark path{stroke-dasharray:40;stroke-dashoffset:40;animation:okdraw .5s .35s var(--ease-out) forwards}
+@keyframes okpop{from{transform:scale(.4);opacity:0}}
+@keyframes okdraw{to{stroke-dashoffset:0}}
+.center{text-align:center}
+.note{margin:14px 20px 0;padding:12px 14px;border-radius:14px;background:rgba(255,201,77,.1);box-shadow:inset 0 0 0 1px rgba(255,201,77,.28);font-size:13px;font-weight:600;color:var(--tx-2);line-height:1.45;display:flex;gap:10px}
+.note svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+[hidden]{display:none!important}
+
+/* ---------- feature pages: sub header, sheets, helpers ---------- */
+.device{--sheet:#14121D;--field:rgba(255,255,255,.06)}
+.device[data-mode=light]{--sheet:#fff;--field:#F4F6FB}
+.sub .fhead h1{font-size:18px}
+.fhead .x.ghost{visibility:hidden}
+.lede{margin:4px 20px 0;font-size:14.5px;color:var(--tx-2);font-weight:500;line-height:1.45}
+.scrim{position:absolute;inset:0;z-index:60;background:rgba(4,3,10,.6);opacity:0;pointer-events:none;transition:opacity .3s}
+.bs{position:absolute;z-index:61;left:0;right:0;bottom:0;max-height:88%;overflow-y:auto;scrollbar-width:none;padding:10px 18px calc(24px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:var(--sheet);color:var(--tx);
+  transform:translateY(105%);transition:transform .5s var(--ease-out);box-shadow:0 -20px 50px -20px rgba(0,0,0,.6)}
+.bs::-webkit-scrollbar{display:none}
+.sheet-open .scrim{opacity:1;pointer-events:auto}
+.bs.on{transform:none}
+.bs .grab{width:40px;height:5px;border-radius:3px;background:var(--edge);margin:0 auto 14px}
+.bs h2{font-family:var(--disp);font-size:22px;font-weight:800;letter-spacing:-.02em}
+.bs .lede{margin:6px 0 0}
+.bs .fld,.bs .opts,.bs .swrow{margin-left:0;margin-right:0}
+.bs .cta{width:100%;margin-top:16px}
+.inp{background:var(--field)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{height:44px;border-radius:13px;font-size:14px;font-weight:800;background:var(--field);box-shadow:inset 0 0 0 1px var(--edge);transition:all .2s}
+.slot[aria-pressed=true]{background:var(--tx);color:var(--bg)}
+.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.days{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;width:58px;height:70px;border-radius:17px;display:grid;place-content:center;text-align:center;gap:2px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--edge);transition:all .2s}
+.day small{font-size:11.5px;font-weight:800;color:var(--tx-3);letter-spacing:.04em}
+.day b{font-family:var(--disp);font-size:20px;font-weight:800}
+.day[aria-pressed=true]{background:var(--tx);color:var(--bg);box-shadow:none}
+.day[aria-pressed=true] small{color:var(--bg);opacity:.7}
+.status{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px}
+.status.ok{background:rgba(47,211,154,.16);color:var(--green)}
+.status.wait{background:rgba(255,201,77,.16);color:var(--gold)}
+.status.info{background:rgba(110,139,255,.18);color:var(--blue-hi)}
+.status.bad{background:rgba(228,28,64,.16);color:#FF6B81}
+.device[data-mode=light] .status.ok{color:#16896F}.device[data-mode=light] .status.wait{color:#A8641B}.device[data-mode=light] .status.info{color:var(--blue)}.device[data-mode=light] .status.bad{color:#C4213A}
+.empty2{padding:30px 20px;text-align:center;color:var(--tx-3);font-weight:600;font-size:14px}
+.pad{padding:16px}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:10px 0}
+.kv+.kv{box-shadow:0 -1px 0 var(--edge)}
+.kv span{color:var(--tx-3);font-weight:600}.kv b{font-weight:800;text-align:right}
+.done-panel{display:grid;justify-items:center;text-align:center;padding:10px 0 4px}
+.done-panel h3{font-family:var(--disp);font-size:22px;font-weight:800;margin-top:14px}
+.done-panel p{font-size:14px;color:var(--tx-2);font-weight:500;margin-top:6px;line-height:1.45;max-width:300px}
+.done-panel .okmark{margin-top:6px;width:80px;height:80px}
+.done-panel .okmark svg{width:38px;height:38px}
+.upl{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--field);box-shadow:inset 0 0 0 1.5px var(--edge);border:1.5px dashed var(--edge);cursor:pointer}
+.upl input{display:none}
+.upl svg{width:22px;height:22px;fill:none;stroke:var(--tx-2);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.upl b{font-size:14px;font-weight:800;display:block}.upl small{font-size:12px;color:var(--tx-3);font-weight:600}
+.upl.has{border-style:solid;border-color:var(--green)}
+.step2{display:flex;align-items:center;gap:14px}
+.step2 button{width:40px;height:40px;border-radius:12px;background:var(--field);font-size:20px;font-weight:800;box-shadow:inset 0 0 0 1px var(--edge)}
+.step2 b{font-family:var(--disp);font-size:22px;font-weight:800;min-width:2ch;text-align:center}
+.sect{font-size:12.5px;font-weight:800;color:var(--tx-3);letter-spacing:.08em;margin:18px 0 8px}
+textarea.ta{width:100%;min-height:90px;padding:14px 16px;border-radius:16px;border:0;outline:none;background:var(--field);color:var(--tx);font:600 15px Urbanist,sans-serif;resize:none;box-shadow:inset 0 0 0 1.5px var(--edge)}
+.tl2{display:grid;gap:0;margin-top:8px}
+.tl2 .ti{position:relative;display:grid;grid-template-columns:24px 1fr;gap:12px;padding-bottom:14px}
+.tl2 .ti::before{content:"";position:absolute;left:11px;top:24px;bottom:0;width:2px;background:var(--edge)}
+.tl2 .ti:last-child::before{display:none}
+.tl2 .dt{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--tx-3)}
+.tl2 .ti.ok .dt{background:var(--green);box-shadow:none}
+.tl2 .ti.now .dt{box-shadow:inset 0 0 0 7px var(--acc)}
+.tl2 h4{font-size:14px;font-weight:800}.tl2 p{font-size:12.5px;color:var(--tx-3);font-weight:600;margin-top:1px}
+/* light mode segmented controls: soft track + raised white thumb (iOS style), not a white card with a navy pill */
+.device[data-mode=light] .seg{background:#ECEFF6;box-shadow:inset 0 0 0 1px rgba(16,21,47,.04)}
+.device[data-mode=light] .seg .ind{background:#fff;box-shadow:0 1px 2px rgba(16,21,47,.10),0 3px 8px -2px rgba(16,21,47,.14)}
+.device[data-mode=light] .seg button{color:rgba(16,21,47,.55);font-weight:700}
+.device[data-mode=light] .seg button[aria-selected=true]{color:#10152F;font-weight:800}
+
+/* ---------- payment gateway sheet ---------- */
+.pay-k{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--tx-3);margin-bottom:6px}
+.pay-l{margin-top:12px;padding:4px 16px;border-radius:18px;background:var(--field)}
+.pay-l .kv.tot b{font-family:var(--disp);font-size:20px}
+.pay-m{display:grid;gap:8px}
+.pay-m .opt{padding:10px 14px;border-radius:16px}.pay-m .ic{width:38px;height:38px;border-radius:12px}.pay-m .ic svg{width:19px;height:19px}
+.pay-m .opt h3{font-size:14.5px}.pay-m .opt p{font-size:12.5px}
+.pay-b{position:relative;margin-top:8px}.pdd-btn{width:100%;display:flex;align-items:center;gap:12px;height:56px;padding:0 14px 0 10px;border-radius:16px;background:var(--field);box-shadow:inset 0 0 0 1px var(--edge);color:var(--tx);text-align:left}.pdd-btn>span:not(.blg){flex:1;font-size:14.5px;font-weight:800}.pdd-btn>svg{width:18px;height:18px;fill:none;stroke:var(--tx-3);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ease-out)}.pdd-btn[aria-expanded=true]>svg{transform:rotate(180deg)}.pdd-menu{position:absolute;z-index:6;left:0;right:0;top:calc(100% + 6px);max-height:320px;overflow-y:auto;padding:6px;border-radius:18px;background:var(--sheet);box-shadow:inset 0 0 0 1px var(--edge),0 24px 48px -16px rgba(0,0,0,.55)}.pdd-menu.pdd-up{top:auto;bottom:calc(100% + 6px)}.pdd-opt{width:100%;display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;color:var(--tx);text-align:left}.pdd-opt>span:not(.blg){flex:1;font-size:14px;font-weight:700}.pdd-opt>svg{width:18px;height:18px;fill:none;stroke:var(--tx);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:0}.pdd-opt[aria-selected=true]{background:var(--field)}.pdd-opt[aria-selected=true]>svg{opacity:1}@media (hover:hover){.pdd-opt:hover{background:var(--field)}}.blg{position:relative;flex:none;width:64px;height:36px;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:var(--c)}.blg b{font-size:10px;font-weight:900;letter-spacing:-.02em;color:#fff}.blg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:5px 7px}.blg.has{background:#fff;box-shadow:inset 0 0 0 1px rgba(16,21,47,.08)}.blg.has b{display:none}.pay-bl{margin-top:14px;font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--tx-3)}
+.pay-e{margin-top:10px;font-size:13px;font-weight:700;color:#FF6B81}.device[data-mode=light] .pay-e{color:#C4213A}
+.pay .cta[disabled]{opacity:.45;box-shadow:none}
+.pay-s{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px;font-size:12px;font-weight:600;color:var(--tx-3)}
+.pay-s svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;flex:none}
+.pp{display:grid;justify-items:center;text-align:center;padding:24px 0 10px}
+.pp-ring{width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--acc) 0 30%,var(--edge) 30%);animation:sp 1s linear infinite;-webkit-mask:radial-gradient(circle,transparent 56%,#000 57%);mask:radial-gradient(circle,transparent 56%,#000 57%)}
+.pp h3{font-family:var(--disp);font-size:21px;font-weight:800;margin-top:18px}.pp p{font-size:14px;color:var(--tx-2);font-weight:500;margin-top:4px}
+.pp ol{list-style:none;display:grid;gap:10px;margin-top:20px;text-align:left}
+.pp li{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--tx-3);transition:color .3s}
+.pp li::before{content:"";width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--edge);transition:all .3s}
+.pp li.ok{color:var(--tx)}.pp li.ok::before{background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12.5 4 4L18 8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;box-shadow:none}
+.rcpt2{border-radius:22px;background:var(--field);overflow:hidden;margin-top:6px}
+.rc-top{display:grid;justify-items:center;text-align:center;padding:20px 16px 16px}
+.rc-top small{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--green);margin-top:10px}.device[data-mode=light] .rc-top small{color:#16896F}
+.rc-top b{font-family:var(--disp);font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.rc-top p{font-size:14px;color:var(--tx-2);font-weight:600;margin-top:2px}
+.rc-cut{height:16px;margin:0 -8px;background:radial-gradient(circle at 0 50%,var(--sheet) 8px,transparent 8.5px),radial-gradient(circle at 100% 50%,var(--sheet) 8px,transparent 8.5px);position:relative}
+.rc-cut::after{content:"";position:absolute;left:22px;right:22px;top:50%;border-top:2px dashed var(--edge)}
+.rc-bd{padding:6px 16px 10px}
+.okmark.sm{width:56px;height:56px;margin:0}.okmark.sm svg{width:28px;height:28px}
+.qr2{width:100%;height:100%;fill:#10152F}
+.p2tag{display:inline-flex;font-size:10px;font-weight:800;letter-spacing:.08em;padding:3px 7px;border-radius:999px;background:var(--field);color:var(--tx-3);box-shadow:inset 0 0 0 1px var(--edge)}
+
+/* ---------- motion: progress fills like light, numbers count, taps press ---------- */
+.bar i{position:relative;overflow:hidden}
+.bar i::after{content:"";position:absolute;inset:0 -24px 0 0;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.22) 0 6px,transparent 6px 12px);animation:stripes 1.2s linear infinite}
+@keyframes stripes{to{transform:translateX(-16.97px)}}
+.lightbar{position:relative;height:12px;border-radius:999px;background:rgba(0,0,0,.28);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.lightbar i{position:absolute;inset:0 auto 0 0;width:var(--p);border-radius:inherit;overflow:hidden;background:linear-gradient(90deg,rgba(255,255,255,.85),#fff 55%,var(--acc));transform-origin:left;animation:lbIn 1.6s .25s cubic-bezier(.16,1,.3,1) both;box-shadow:0 0 14px rgba(255,255,255,.35)}
+.lightbar i::after{content:"";position:absolute;inset:0 -24px 0 0;background:repeating-linear-gradient(-45deg,rgba(42,61,134,.16) 0 6px,transparent 6px 12px);animation:stripes 1.4s linear infinite}
+.lightbar b{position:absolute;top:50%;left:var(--p);width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,rgba(255,255,255,.55) 45%,transparent 70%);animation:tipIn .5s 1.5s both,tipGlow 2.2s 2s ease-in-out infinite;pointer-events:none}
+@keyframes lbIn{from{transform:scaleX(0)}}
+@keyframes tipIn{from{opacity:0;transform:scale(.3)}}
+@keyframes tipGlow{50%{transform:scale(1.35);opacity:.7}}
+button.glass:active,button.rcd:active,.row:active{transform:scale(.985)}
+button.glass,button.rcd{transition:transform .18s cubic-bezier(.16,1,.3,1)}
+@keyframes stampIn{0%{opacity:0;transform:scale(1.8) rotate(-14deg);filter:blur(4px)}60%{opacity:1;transform:scale(.94) rotate(-3deg);filter:none}100%{transform:rotate(-4deg)}}
+@keyframes ticketIn{from{opacity:0;transform:translateY(22px) scale(.97)}}
+@keyframes medalIn{from{opacity:0;transform:rotate(-40deg) scale(.6)}}
+.bs.on{animation:none}
+@media (prefers-reduced-motion:reduce){.bar i::after,.lightbar i::after,.lightbar b{animation:none!important}}
+
+/* switches: the on state stays green in light mode too */
+.device[data-mode=light] .sw[aria-checked=true]{background:#16A37B}
+.sw[aria-checked=true]{box-shadow:inset 0 0 0 1px rgba(0,0,0,.04),0 4px 12px -4px rgba(22,137,111,.6)}
+
+/* ===================== GLASS MATERIAL =====================
+   One material across the app: frosted body, a specular top edge, soft depth.
+   Dark: smoked glass over the prayer gradient. Light: milky glass on the pale sky. */
+.device{--g-fill:linear-gradient(160deg,rgba(255,255,255,.095),rgba(255,255,255,.035) 60%);--g-edge:rgba(255,255,255,.11);--g-spec:rgba(255,255,255,.16);--g-depth:0 18px 40px -26px rgba(0,0,0,.7);--g-blur:blur(18px) saturate(1.5)}
+.device[data-mode=light]{--g-fill:linear-gradient(160deg,rgba(255,255,255,.88),rgba(255,255,255,.7));--g-edge:rgba(255,255,255,.9);--g-spec:rgba(255,255,255,1);--g-depth:0 1px 2px rgba(16,21,47,.05),0 16px 32px -20px rgba(16,21,47,.32)}
+.glass,.opt,.swrow,.grid2>.rcd,.ladder>.tr,.cab>.bd,.rws .rc2,button.nxt,button.rw,.empty3,.tix>.tx2,.prods>.prod{background:var(--g-fill)!important;-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:inset 0 1px 0 var(--g-spec),inset 0 0 0 1px var(--g-edge),var(--g-depth)}
+.opt[aria-checked=true]{box-shadow:inset 0 1px 0 var(--g-spec),inset 0 0 0 2px var(--acc),var(--g-depth)}
+.device[data-mode=light] .opt[aria-checked=true]{box-shadow:inset 0 0 0 2px var(--accInk),var(--g-depth)}
+.ladder>.tr.cur{box-shadow:inset 0 1px 0 var(--g-spec),inset 0 0 0 2px var(--acc),0 18px 40px -22px var(--glowA)}
+.device[data-mode=light] .ladder>.tr.cur{box-shadow:inset 0 0 0 2px var(--accInk),var(--g-depth)}
+button.nxt,button.rw{box-shadow:inset 0 1px 0 var(--g-spec),inset 0 0 0 1.5px rgba(255,201,77,.4),var(--g-depth)}
+/* controls */
+.chip,.seg,.ibtn,.fhead .x,.day,.slot,.search,.sr2,.find,.inp,.step2 button{-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+.chip:not([aria-pressed=true]),.ibtn,.fhead .x,.day:not([aria-pressed=true]){background:var(--g-fill);box-shadow:inset 0 1px 0 var(--g-spec),inset 0 0 0 1px var(--g-edge)}
+.chip,.ibtn,.fhead .x,.day,.slot,.opt,.cab>.bd,.grid2>.rcd,.step2 button{transition:transform .18s cubic-bezier(.16,1,.3,1),background .25s,box-shadow .25s,color .25s}
+.chip:active,.ibtn:active,.fhead .x:active,.day:active,.slot:active,.opt:active,.step2 button:active{transform:scale(.94)}
+/* sticky header frosts once content scrolls under it */
+.fhead{transition:background .3s,box-shadow .3s,-webkit-backdrop-filter .3s,backdrop-filter .3s}
+.fhead.frost{background:color-mix(in srgb,var(--bg) 62%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 1px 0 var(--g-edge)}
+.ph{position:sticky;top:0;z-index:20;padding-bottom:12px;transition:background .3s,box-shadow .3s}
+.ph.frost{background:color-mix(in srgb,var(--bg) 62%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 1px 0 var(--g-edge)}
+/* sheets are thick glass over a blurred page */
+.bs{background:linear-gradient(180deg,color-mix(in srgb,var(--sheet) 82%,transparent),color-mix(in srgb,var(--sheet) 94%,transparent));-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);box-shadow:inset 0 1px 0 var(--g-spec),0 -24px 60px -24px rgba(0,0,0,.65)}
+.scrim{-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:opacity .3s,backdrop-filter .35s,-webkit-backdrop-filter .35s}
+.sheet-open .scrim{-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.bottom{background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 70%,transparent) 30%);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}
+.toast{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 1px 0 #fff,0 12px 28px -10px rgba(0,0,0,.5)}
+.device[data-mode=light] .toast{background:rgba(16,21,47,.86)}
+/* hero cards get a moving specular sheen when they arrive */
+.hero,.th,.bh,.bh3,.wc,.gb,.vt{position:relative}
+.hero::after,.th::after,.bh::after,.bh3::after,.wc::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.16) 48%,transparent 62%);transform:translateX(-120%);animation:sheen2 1.6s .5s cubic-bezier(.16,1,.3,1) both}
+@keyframes sheen2{to{transform:translateX(120%)}}
+
+/* ===================== MOTION SYSTEM =====================
+   fast feedback, short state changes, one authored entrance per screen */
+.screen{animation:pageIn .5s cubic-bezier(.16,1,.3,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px);filter:blur(4px)}}
+/* lists and grids cascade in (capped) */
+.list>.row,.list>button,.list>a,.grid2>*,.cab>*,.shots>*,.feed>*,.evl>*,.lst>*,.vn>*,.res>*,.ladder>*,.mine>*,.rws>*,.svc>*,.grid>*,.opts>*,.days>*,.slots>*{animation:itemIn .5s cubic-bezier(.16,1,.3,1) both}
+:is(.list,.grid2,.cab,.feed,.evl,.lst,.vn,.res,.ladder,.mine,.rws,.svc,.grid,.opts,.days,.slots)>*:nth-child(2){animation-delay:40ms}
+:is(.list,.grid2,.cab,.feed,.evl,.lst,.vn,.res,.ladder,.mine,.rws,.svc,.grid,.opts,.days,.slots)>*:nth-child(3){animation-delay:80ms}
+:is(.list,.grid2,.cab,.feed,.evl,.lst,.vn,.res,.ladder,.mine,.rws,.svc,.grid,.opts,.days,.slots)>*:nth-child(4){animation-delay:120ms}
+:is(.list,.grid2,.cab,.feed,.evl,.lst,.vn,.res,.ladder,.mine,.rws,.svc,.grid,.opts,.days,.slots)>*:nth-child(5){animation-delay:160ms}
+:is(.list,.grid2,.cab,.feed,.evl,.lst,.vn,.res,.ladder,.mine,.rws,.svc,.grid,.opts,.days,.slots)>*:nth-child(6){animation-delay:200ms}
+:is(.list,.grid2,.cab,.feed,.evl,.lst,.vn,.res,.ladder,.mine,.rws,.svc,.grid,.opts,.days,.slots)>*:nth-child(n+7){animation-delay:240ms}
+@keyframes itemIn{from{opacity:0;transform:translateY(12px) scale(.985)}}
+/* sheet contents rise after the sheet lands */
+.bs.on>*:not(.grab){animation:sheetItem .45s .08s cubic-bezier(.16,1,.3,1) both}
+.bs.on>*:nth-child(3){animation-delay:.13s}.bs.on>*:nth-child(4){animation-delay:.18s}.bs.on>*:nth-child(n+5){animation-delay:.22s}
+@keyframes sheetItem{from{opacity:0;transform:translateY(14px)}}
+/* success: the tick pops, then a ring of light expands */
+.okmark{position:relative}
+.okmark::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2px rgba(47,211,154,.7);animation:okRing .9s .35s cubic-bezier(.16,1,.3,1) both}
+@keyframes okRing{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.7)}}
+/* the CTA lifts on press, and shimmers once when it becomes available */
+.cta{position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);animation:sheen2 1.4s .9s cubic-bezier(.16,1,.3,1) both;pointer-events:none}
+.cta[disabled]::before{display:none}
+.still .screen,.still .bs.on>*{animation:none!important}
+@media (prefers-reduced-motion:reduce){.screen,.hero::after,.th::after,.bh::after,.bh3::after,.wc::after,.cta::before,.okmark::after,.bs.on>*{animation:none!important}.list>*,.grid2>*,.cab>*,.feed>*,.evl>*{animation:none!important}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bs{background:var(--sheet)}.fhead.frost,.ph.frost{background:var(--bg)}}
+
+/* ---------- Quran ---------- */
+.search{display:flex;align-items:center;gap:10px;height:52px;margin:18px 16px 0;padding:0 16px;border-radius:17px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--edge);transition:box-shadow .2s}
+.tdb{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;width:100%;padding:14px 16px;text-align:left}
+.tdb small{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--acc)}
+.device[data-mode=light] .tdb small{color:var(--accInk)}
+.tdb b{display:block;font-family:"Uthmanic Hafs","Amiri Quran",Amiri,serif;font-size:21px;font-weight:400;line-height:1.5;direction:rtl;text-align:left}
+.tdb em{display:block;font-style:normal;font-size:12.5px;font-weight:700;color:var(--tx-3)}
+.tdb .chev{width:18px;height:18px;fill:none;stroke:var(--tx-3);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.search:focus-within{box-shadow:inset 0 0 0 2px var(--acc)}
+.search svg{width:20px;height:20px;fill:none;stroke:var(--tx-3);stroke-width:2;stroke-linecap:round}
+.search input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:15px;font-weight:600;color:var(--tx)}
+.search input::placeholder{color:var(--tx-3)}
+.cont{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.cont .ar{font-family:"Uthmanic Hafs","Amiri Quran",Amiri,serif;font-weight:700;font-size:34px;line-height:1.1;margin-top:10px}
+.cont h3{font-size:17px;font-weight:800;margin-top:6px}
+.cont p{font-size:13.5px;color:var(--tx-2);font-weight:600;margin-top:2px}
+.ring{position:relative;width:78px;height:78px}
+.ring svg{width:78px;height:78px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:6}
+.ring .bg{stroke:rgba(255,255,255,.18)}
+.ring .fg{stroke:#fff;stroke-linecap:round;stroke-dasharray:207;stroke-dashoffset:207;animation:ringFill 1.5s .4s var(--ease-out) forwards}
+@keyframes ringFill{to{stroke-dashoffset:calc(207 - 207 * .6)}}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--disp);font-size:18px;font-weight:800}
+.cont .actions{grid-column:1/-1;display:flex;gap:10px}
+.cont .go{flex:1;height:48px;display:flex;align-items:center;justify-content:center;gap:8px}
+.cont .go svg{width:18px;height:18px;fill:currentColor}
+.cont .alt{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.cont .alt svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pop .chip{display:inline-flex;align-items:center;gap:8px}
+.pop .chip .a{font-family:"Uthmanic Hafs","Amiri Quran",Amiri,serif;font-size:17px;font-weight:700;line-height:1}
+.num{position:relative;width:42px;height:42px;display:grid;place-items:center;font-family:var(--disp);font-size:13.5px;font-weight:800}
+.num svg{position:absolute;inset:0;width:42px;height:42px;fill:none;stroke:var(--acc);stroke-width:1.4;opacity:.75}
+.row .ar{font-family:"Uthmanic Hafs","Amiri Quran",Amiri,serif;font-size:22px;font-weight:700;color:var(--acc);line-height:1}
+.device[data-mode=light] .row .ar{color:var(--accInk)}
+.device[data-mode=light] .num svg{stroke:var(--accInk)}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.08);color:var(--tx-2);margin-left:6px;vertical-align:1px}
+.device[data-mode=light] .tag{background:rgba(16,21,47,.06)}
+.jz .bar{margin-top:8px;width:150px}
+.jz.done .num{background:var(--acc);border-radius:50%;color:#2A1A10}
+.jz.done .num svg{display:none}
+.pane[hidden]{display:none}
+.pane{animation:rise .45s var(--ease-out)}
+.empty{padding:22px;text-align:center;font-size:14px;color:var(--tx-3);font-weight:600}
+/* mini player */
+.player{position:absolute;z-index:34;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;border-radius:20px;
+  background:linear-gradient(120deg,var(--card2),var(--card3));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 16px 30px -14px rgba(0,0,0,.6);color:#fff;
+  transform:translateY(20px);opacity:0;animation:pin .7s .8s var(--ease-out) forwards}
+@keyframes pin{to{transform:none;opacity:1}}
+.player .cv{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.14);font-family:"Uthmanic Hafs","Amiri Quran",Amiri,serif;font-weight:700;font-size:17px}
+.player div{flex:1;min-width:0}
+.player b{display:block;font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player small{font-size:12px;color:rgba(255,255,255,.7);font-weight:600}
+.player .pb{height:3px;border-radius:3px;background:rgba(255,255,255,.2);margin-top:6px;overflow:hidden}
+.player .pb i{display:block;height:100%;width:27%;background:#fff;border-radius:inherit;transition:width 1s linear}
+.player button{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#10152F}
+.player button svg{width:18px;height:18px;fill:currentColor}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:10px;margin-right:5px;vertical-align:-1px}
+.eq i{width:2.5px;background:var(--acc);border-radius:2px;animation:eq 1s ease-in-out infinite;transform-origin:bottom}
+.eq i:nth-child(1){height:60%;animation-delay:-.3s}.eq i:nth-child(2){height:100%;animation-delay:-.6s}.eq i:nth-child(3){height:75%}
+@keyframes eq{50%{transform:scaleY(.35)}}
+.paused .eq i{animation-play-state:paused}
+.screen{padding-bottom:200px}
+/* surah number tile: tabular figures, fits 1 to 114 */
+.no{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--field);box-shadow:inset 0 0 0 1px var(--edge);
+  font-family:var(--disp);font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--tx-2)}
+.no.n3{font-size:13px;letter-spacing:-.04em}
+.row.cur .no,.no.ok{background:linear-gradient(160deg,var(--acc),var(--acc2));color:#2A1A10;box-shadow:none}
+.row.cur h3::after{content:"Reading";margin-left:8px;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;vertical-align:2px;background:rgba(255,224,138,.16);color:var(--acc)}
+.device[data-mode=light] .row.cur h3::after{background:rgba(59,84,165,.1);color:var(--accInk)}
+.row p.mt{display:flex;gap:4px;white-space:nowrap}
+.row p.mt span{overflow:hidden;text-overflow:ellipsis}
+.row>span:nth-child(2){min-width:0}
+
+/* Continue reading v3 (user reference): calm centred surah card, no pattern, circular progress kept */
+.qc2{--qa:#8EC5FF;--qcard:#14161F;--qt:#F3F5FF;--qt2:rgba(243,245,255,.62);--qt3:rgba(243,245,255,.45);--qpill:rgba(142,197,255,.14);
+  position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 22px 20px;border-radius:28px;
+  background:var(--qcard);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 0 0 1px rgba(255,255,255,.08),0 24px 50px -30px rgba(0,0,0,.8);color:var(--qt)}
+.device[data-mode=light] .qc2{--qa:#1F5FD6;--qcard:#fff;--qt:#10152F;--qt2:rgba(16,21,47,.65);--qt3:rgba(16,21,47,.45);--qpill:#EAF2FF;
+  box-shadow:inset 0 0 0 1px rgba(28,21,101,.06),0 20px 40px -26px rgba(28,21,101,.3)}
+.qlab{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--qt3)}
+.qname{font-family:"Uthmanic Hafs","Amiri Quran",Amiri,serif;font-weight:700;font-size:44px;line-height:1.35;color:var(--qa);margin-top:4px}
+.qen{font-size:14px;font-weight:800;letter-spacing:.16em;color:var(--qa)}
+.qmeta{margin-top:6px;font-size:13px;font-weight:600;color:var(--qt3)}
+.qbis{font-family:"Uthmanic Hafs","Amiri Quran",Amiri,serif;font-size:24px;line-height:1.6;margin-top:12px;color:var(--qt2)}
+.qdiv{width:30px;height:2px;border-radius:2px;background:var(--qa);opacity:.6;margin:12px 0}
+.qdesc{max-width:300px;font-size:14px;line-height:1.5;font-weight:500;color:var(--qt2)}
+.qrow{display:flex;align-items:center;gap:12px;margin-top:18px;text-align:left}
+.qring{position:relative;width:56px;height:56px;flex:none}
+.qring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.qring circle{fill:none;stroke-width:5}.qring .t{stroke:color-mix(in srgb,var(--qt) 12%,transparent)}
+.qring .f{stroke:var(--qa);stroke-linecap:round;stroke-dasharray:150.8;stroke-dashoffset:60.3;transition:stroke-dashoffset 1s var(--ease-out)}
+.qring b{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;font-weight:900;font-variant-numeric:tabular-nums}
+.qwhere b{display:block;font-size:15px;font-weight:800}
+.qwhere small{display:block;margin-top:2px;font-size:12.5px;font-weight:600;color:var(--qt3)}
+.qbtns{display:flex;gap:10px;margin-top:16px}
+.qpill{height:46px;padding:0 22px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;background:var(--qpill);color:var(--qa);font-size:15px;font-weight:800;transition:transform .2s var(--ease-out)}
+.qlis{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--qpill);color:var(--qa)}
+.qpill svg,.qlis svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qpill:active,.qlis:active{transform:scale(.96)}
+
+/* qc2 tune: system spacing (16 padding, 4/8/12/16 steps) + Tawfir colours (brand gradient, white pill, glass) */
+.qc2{--qa:#C4B8FF;--qcard:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.025));--qt:#F3F5FF;--qt2:rgba(243,245,255,.72);--qt3:rgba(243,245,255,.5);
+  padding:16px;border-radius:24px;background:var(--qcard)}
+.device[data-mode=light] .qc2{--qa:#1C1565;--qt:#10152F;--qt2:rgba(16,21,47,.72);--qt3:rgba(16,21,47,.5)}
+.qname{margin-top:8px;font-size:40px;line-height:1.25;background:linear-gradient(120deg,#FF3B57,#D33C8E 50%,#A08FFF);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 4px}
+.device[data-mode=light] .qname{background-image:linear-gradient(120deg,#E52638,#A01F48 50%,#1C1565)}
+.qen{margin-top:4px;font-size:13px;letter-spacing:.14em;color:var(--qt)}
+.qmeta{margin-top:4px;font-size:12.5px}
+.qbis{margin-top:8px;font-size:22px;line-height:1.5}
+.qdiv{width:24px;margin:8px 0;opacity:1;background:linear-gradient(90deg,#FF3B57,#A08FFF)}
+.qdesc{font-size:13.5px;line-height:1.45}
+.qrow{margin-top:12px}
+.qring .f{stroke:url(#qrg)}
+.qbtns{margin-top:12px;width:100%}
+.qpill{flex:1;justify-content:center;height:48px;background:#fff;color:#0E0D1A}
+.device[data-mode=light] .qpill{background:#0E0D1A;color:#fff}
+.qlis{width:48px;height:48px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:var(--qt)}
+.device[data-mode=light] .qlis{background:#fff;box-shadow:inset 0 0 0 1px rgba(16,21,47,.1);color:#10152F}
+
+/* qc2 fixes: calligraphy marks no longer clipped (gradient text needs room inside its box); even gap around the divider */
+.qname{line-height:1.5;padding:6px 8px 0;margin-top:2px}
+.qbis{margin-top:8px;line-height:1.7}
+.qdiv{margin:12px 0}
+.qdesc{max-width:290px}
+
+/* Uthmani (Quranic) script: Amiri Quran has a single weight, so no faux bold */
+.qname,.qbis{font-family:"Uthmanic Hafs","Amiri Quran",Amiri,serif;font-weight:400}
+.qname{font-size:42px;line-height:1.7}
+.qbis{line-height:1.9}
+
+/* Amiri Quran (Uthmani) has taller marks: give Arabic lines room */
+[lang=ar]{line-height:1.9}
+.tdb b{line-height:1.9;padding-top:2px}
+
+/* hafs weight */[lang=ar],.ar{font-synthesis:none}
+
+/* Hafs draws smaller than Amiri: bring the surah name back to scale */
+.qname{font-size:52px;line-height:1.6}
+
+/* Continue reading v4 (user pick B): header row (label, English name, meta | calligraphy), bismillah + short summary,
+   hairline, footer with progress ring, current ayah and Resume */
+.qc3{position:relative;padding:16px;border-radius:24px;color:var(--tx);background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.025));box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 0 0 1px rgba(255,255,255,.08);cursor:pointer}
+.device[data-mode=light] .qc3{background:#fff;box-shadow:inset 0 0 0 1px rgba(28,21,101,.06),0 20px 40px -26px rgba(28,21,101,.3)}
+.q3head{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.q3k{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--tx-3)}
+.q3en{display:block;margin-top:8px;font-size:13px;font-weight:800;letter-spacing:.14em}
+.q3meta{display:block;margin-top:3px;font-size:12.5px;font-weight:600;color:var(--tx-3)}
+.q3cal{font-family:"Uthmanic Hafs","Amiri Quran",Amiri,serif;font-size:44px;line-height:1.5;padding:4px 6px 0;background:linear-gradient(120deg,#FF3B57,#D33C8E 50%,#A08FFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.device[data-mode=light] .q3cal{background-image:linear-gradient(120deg,#E52638,#A01F48 50%,#1C1565)}
+.q3bis{font-family:"Uthmanic Hafs","Amiri Quran",Amiri,serif;text-align:center;font-size:20px;line-height:1.8;color:var(--tx-2);margin-top:8px}
+.q3desc{text-align:center;font-size:13.5px;line-height:1.45;font-weight:500;color:var(--tx-2);margin-top:4px}
+.q3foot{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin:14px -16px -16px;padding:14px 16px 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.device[data-mode=light] .q3foot{box-shadow:inset 0 1px 0 rgba(16,21,47,.08)}
+.q3foot .qring{width:52px;height:52px}
+.q3foot .qwhere b{display:block;font-size:15px;font-weight:800}
+.q3foot .qwhere small{display:block;margin-top:2px;font-size:12.5px;font-weight:600;color:var(--tx-3)}
+.q3go{height:44px;padding:0 20px;border-radius:999px;background:#fff;color:#0E0D1A;font-size:15px;font-weight:800;transition:transform .2s var(--ease-out)}
+.device[data-mode=light] .q3go{background:#0E0D1A;color:#fff}
+.q3go:active{transform:scale(.96)}
+
+/* surah / juz numbers follow the reader's ayah marker: number inside the eight-point star, Arabic name in Uthmani white */
+.no{width:40px;height:40px;border-radius:0;background:none!important;box-shadow:none!important;position:relative;font-family:var(--disp);font-size:12.5px;font-weight:800;color:var(--tx)}
+.no.n3{font-size:10.5px}
+.no svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--acc);stroke-width:1.3;transition:fill .2s}
+.no b{position:relative}
+.device[data-mode=light] .no svg{stroke:var(--accInk)}
+.row.cur .no svg,.no.ok svg{fill:var(--acc)}
+.row.cur .no,.no.ok{color:#2A1A10}
+.device[data-mode=light] .row.cur .no svg,.device[data-mode=light] .no.ok svg{fill:var(--accInk)}
+.device[data-mode=light] .row.cur .no,.device[data-mode=light] .no.ok{color:#fff}
+.row .ar{color:var(--tx);font-weight:400;font-size:24px;line-height:1.3}
+.device[data-mode=light] .row .ar{color:var(--tx)}
+
+/* progress ring: the unread part of the circle shows as a muted track */
+.qring .t{stroke:rgba(255,255,255,.14)}
+.device[data-mode=light] .qring .t{stroke:rgba(16,21,47,.1)}
+
+/* ===== Ways to read: glass stack (user pick K) ===== */
+.qks{display:grid;gap:10px}
+.qkl{margin:0 4px 2px;font-size:11px;font-weight:800;letter-spacing:.18em;color:var(--tx-3)}
+.qk{display:block;width:100%;text-align:left;color:var(--tx);padding:16px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 0 0 1px rgba(255,255,255,.07);transition:transform .15s var(--ease-out)}
+.qk:active{transform:scale(.985)}
+.device[data-mode=light] .qk{background:#fff;box-shadow:inset 0 0 0 1px rgba(16,21,47,.06),0 14px 30px -22px rgba(16,21,47,.35)}
+.qkh{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+.qkt b{display:block;font-size:16px;font-weight:800}
+.qkt small{display:block;margin-top:2px;font-size:12px;font-weight:600;color:var(--tx-3)}
+.qkc{height:26px;padding:0 10px;border-radius:999px;display:grid;place-items:center;font-size:11px;font-weight:800;white-space:nowrap;color:var(--tx-2);background:rgba(255,255,255,.07)}
+.device[data-mode=light] .qkc{background:#F1F0F6}
+.qkx{display:block;margin-top:14px;padding:14px;border-radius:18px;background:rgba(0,0,0,.25);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.device[data-mode=light] .qkx{background:#F7F5FB;box-shadow:inset 0 0 0 1px rgba(16,21,47,.05)}
+.qka{display:block;font-family:"Uthmanic Hafs","Amiri Quran",Amiri,serif;font-size:22px;line-height:1.7;text-align:right;direction:rtl}
+.qkr{display:flex;gap:10px;margin-top:8px;font-size:12.5px;line-height:1.5;font-weight:600;color:var(--tx-2)}
+.qkr i{width:2px;border-radius:2px;flex:none;background:linear-gradient(#FF3B57,#A08FFF)}
+.qkf{display:flex;justify-content:flex-end;margin-top:12px}
+.qkgo{height:40px;padding:0 18px;border-radius:999px;display:grid;place-items:center;font-size:13.5px;font-weight:800;background:#F4F2F8;color:#0E0D1A}
+.device[data-mode=light] .qkgo{background:#10152F;color:#fff}
+</style>
+</head>
+<body data-tab="quran">
+<main class="device" id="app" aria-label="Al-Quran">
+  <div class="screen" id="screen">
+    <header class="ph in"><h1><small>Read, listen, reflect</small>Al-Quran</h1><button class="ibtn" data-go="notifications.html" aria-label="Notifications, 3 new"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i></i></button></header>
+    <label class="search in" style="--d:1"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Search surah, juz or ayah" aria-label="Search the Quran"></label>
+
+    <section class="sec in" style="--d:2;margin-top:20px">
+      <article class="qc3" data-go="mushaf.html?p=2">
+        <div class="q3head"><div><span class="q3k">CONTINUE READING</span><b class="q3en">THE COW</b><span class="q3meta">Medinan · 286 verses</span></div><p class="q3cal" lang="ar">البَقَرَة</p></div>
+        <p class="q3bis" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+        <p class="q3desc">Guidance for those who believe: faith, Bani Israel, and the laws of fasting, Hajj and charity.</p>
+        <div class="q3foot">
+          <div class="qring" role="img" aria-label="60% read"><svg viewBox="0 0 56 56"><defs><linearGradient id="qrg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF3B57"/><stop offset=".55" stop-color="#D33C8E"/><stop offset="1" stop-color="#A08FFF"/></linearGradient></defs><circle cx="28" cy="28" r="24" class="t"/><circle cx="28" cy="28" r="24" class="f" style="stroke:url(#qrg3)"/></svg><b>60%</b></div>
+          <div class="qwhere"><b>Ayah 172</b><small>Page 28 · 2 hours ago</small></div>
+          <button class="q3go" data-go="reader.html?s=2">Resume</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="sec in qks" style="--d:3;margin-top:18px"><p class="qkl">WAYS TO READ</p>
+  <button class="qk" data-go="tadabbur.html"><span class="qkh"><span class="ic" style="--c:rgba(160,143,255,.2)"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3zM9.5 20h5"/></svg></span><span class="qkt"><b>Read and reflect</b><small>Tadabbur view · reflect on every ayah</small></span><span class="qkc">Ash-Sharh · 5</span></span><span class="qkx"><span class="qka" lang="ar">فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا</span><span class="qkr"><i></i><span>Allah says <b>with</b>, not after. Ease is already inside the hardship.</span></span></span><span class="qkf"><span class="qkgo">Continue reading</span></span></button>
+  <button class="qk" data-go="mushaf.html?p=28"><span class="qkh"><span class="ic" style="--c:rgba(160,143,255,.2)"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg></span><span class="qkt"><b>Page by page</b><small>Mushaf Madinah · 604 pages</small></span><span class="qkc">Page 28 / 604</span></span></button>
+  <button class="qk" data-go="player.html"><span class="qkh"><span class="ic" style="--c:rgba(160,143,255,.2)"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H4zM17 14h3v6h-3z"/></svg></span><span class="qkt"><b>Al-Qur&#8217;an Audio</b><small>114 surahs · 2 styles</small></span><span class="qkc">Ar-Rahman 03:12</span></span></button>
+  <button class="qk" data-go="tasmik.html"><span class="qkh"><span class="ic" style="--c:rgba(160,143,255,.2)"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="qkt"><b>Recite Al-Falaq</b><small>Tasmik · Juz Amma memorisation</small></span><span class="qkc">14 / 37</span></span></button>
+</section>
+
+    <section class="sec pop in" style="--d:3">
+      <div class="sh"><h2>Often read</h2></div>
+      <div class="chips" id="pop"></div>
+    </section>
+
+    <section class="sec in" style="--d:4">
+      <div class="seg" id="seg" role="tablist" style="--n:3"><span class="ind"></span><button role="tab" aria-selected="true" data-p="surah">Surah</button><button role="tab" aria-selected="false" data-p="juz">Juz</button><button role="tab" aria-selected="false" data-p="marks">Bookmarks</button></div>
+      <div class="glass" style="margin-top:14px">
+        <div class="pane list" id="surah"></div>
+        <div class="pane list" id="juz" hidden></div>
+        <div class="pane list" id="marks" hidden></div>
+      </div>
+    </section>
+    <p class="end">114 surahs · 6,236 ayahs</p>
+  </div>
+
+  <div class="player" id="player" data-go="player.html" style="cursor:pointer"><span class="cv" lang="ar">الرحمن</span><div><b><span class="eq"><i></i><i></i><i></i></span>Ar-Rahman</b><small>Mishary Alafasy · <span id="pt">03:12</span> / 11:46</small><div class="pb"><i id="pbar"></i></div></div><button id="pp" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button></div>
+  <nav class="tabs" id="tabs" aria-label="Main">
+    <span class="lens" aria-hidden="true"></span>
+    <button class="tab" data-tab="quran" data-href="quran.html" aria-label="Quran"><svg viewBox="0 0 24 24"><g class="tf-o"><path d="M3 6c3-1.5 6-1.5 9 .8V20c-3-2.3-6-2.3-9-.8zM21 6c-3-1.5-6-1.5-9 .8V20c3-2.3 6-2.3 9-.8z"/></g><g class="tf-f"><mask id="tmQ" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g fill="none" stroke="#000" stroke-linecap="round"><path stroke-width="1.5" d="M12 7.6V19.6"/><path stroke-width="1.3" d="M5.6 10.2c1.4-.4 2.8-.3 4.2.4M5.6 13.4c1.4-.4 2.8-.3 4.2.4M18.4 10.2c-1.4-.4-2.8-.3-4.2.4M18.4 13.4c-1.4-.4-2.8-.3-4.2.4"/></g></mask><path fill="currentColor" stroke="currentColor" stroke-linejoin="round" mask="url(#tmQ)" d="M3 6c3-1.5 6-1.5 9 .8V20c-3-2.3-6-2.3-9-.8zM21 6c-3-1.5-6-1.5-9 .8V20c3-2.3 6-2.3 9-.8z"/></g></svg></button>
+    <button class="tab infaq" data-tab="infaq" data-href="infaq.html" aria-label="Waqaf and Donation"><svg viewBox="0 0 24 24"><g class="tf-o"><rect x="3.5" y="10" width="17" height="11" rx="3"/><path d="M9 10h6"/><circle cx="12" cy="5" r="2.6"/><path d="M12 18.2s-2.6-1.5-2.6-3.2a1.3 1.3 0 0 1 2.6-.4 1.3 1.3 0 0 1 2.6.4c0 1.7-2.6 3.2-2.6 3.2z"/></g><g class="tf-f"><mask id="tmI" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><path fill="#000" stroke="#000" stroke-width="1.5" stroke-linejoin="round" transform="translate(12 15.7) scale(.32) translate(-12 -12.2)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></mask><rect fill="currentColor" stroke="currentColor" mask="url(#tmI)" x="3.5" y="10" width="17" height="11" rx="3"/><circle fill="currentColor" stroke="currentColor" cx="12" cy="5" r="2.6"/></g></svg></button>
+    <button class="tab" data-tab="home" data-href="home-v6.html" aria-label="Home"><svg class="wm tf" viewBox="336 709 315 347" aria-hidden="true"><defs><linearGradient id="tfN" gradientUnits="userSpaceOnUse" x1="348" y1="0" x2="650" y2="0"><stop offset="0" style="stop-color:var(--tfA)"/><stop offset=".5" style="stop-color:var(--tfM)"/><stop offset="1" style="stop-color:var(--tfB)"/></linearGradient></defs><path fill="url(#tfN)" d="M562.1,994.2c-36.9-20.2-57-54.8-47.4-97.5c10.5-46.7,56.2-73.1,100.6-80c1.6-0.3,10.2-2.3,10.2,0v132.1v0 v0c-1.1,6-4.5,11.3-9.4,14.8c-15.4,10.3-31.4,19.6-47.9,27.9c-1.3,0.7-4.5,2.6-5.9,2.6C562.2,994.3,562.1,994.3,562.1,994.2 M361.4,823.8c0.9-9,2.2-18.5,11-23.3c36.9-18.4,73-45.9,109.9-63.6c5.6-3.5,12.6-4.1,18.8-1.8l43.2,24.4h0 c0.2,1.1-0.1,1.3-0.8,1.9c-2.4,2.2-10.9,6-14.4,8.2c-55,35-86.4,84.5-69.4,151.5c8.5,32.4,29.6,59.9,58.6,76.6 c6.7,4,13.8,7,20.5,10.7l-37.2,21.4c-6.3,2.6-13.5,2-19.3-1.6c-36.7-17.7-72.6-45-109.4-63.3c-5.6-3.2-9.5-8.8-10.6-15.2 c-0.9-12-1-24-0.1-35.9c0.1-0.9,0-1.7,0.8-2.3l66.9-24.6c-1.2-37.2,14.1-70.5,36.3-99.3l-102.9,37.4L361.4,823.8z M491.7,720.5 c-5.1,0.4-10.1,1.8-14.6,4.2c-17.9,8.6-38.5,22-56.1,32.2c-17.7,10.2-40.6,21.7-56.8,33.1c-9.6,6.6-15.3,17.5-15.4,29.1 c-0.7,11-1,22.4-1,33.8v0.1c0,33.7,2.3,68.4,2,101.1c2,8.5,7.1,15.9,14.4,20.8c37.1,19.5,72.8,44.6,110,63.6 c7.7,3.9,13.7,5.9,19.8,5.9h0.1c5.9,0,11.9-2,19.5-5.9c35.9-19,70.1-42.2,106-61.3c9.6-5.2,16.4-14.5,18.5-25.2 c-1.8-43.1,2-86.8,0.8-129.8c-0.8-29.7-21.6-35.6-44.1-48.9c-25.9-15.4-55.3-33.8-81.8-47.2c-6.3-3.7-13.4-5.6-20.6-5.6 C492.1,720.5,491.9,720.5,491.7,720.5"/></svg></button>
+    <button class="tab" data-tab="prayer" data-href="prayer.html" aria-label="Prayer times"><svg viewBox="0 0 24 24"><g class="tf-o"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g><g class="tf-f"><mask id="tmP" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><path fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 7.5V12l3 2"/></mask><circle fill="currentColor" stroke="currentColor" mask="url(#tmP)" cx="12" cy="12" r="8.5"/></g></svg></button>
+    <button class="tab" data-tab="settings" data-href="settings.html" aria-label="Settings"><svg viewBox="0 0 24 24"><g class="tf-o"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></g><g class="tf-f"><mask id="tmS" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><circle fill="#000" cx="12" cy="12" r="3.1"/></mask><path fill="currentColor" stroke="currentColor" stroke-width="1.1" mask="url(#tmS)" d="M10.23 4.92L10.45 2.22A9.9 9.9 0 0 1 13.55 2.22L13.77 4.92A7.3 7.3 0 0 1 15.76 5.74L15.76 5.74L17.82 3.99A9.9 9.9 0 0 1 20.01 6.18L18.26 8.24A7.3 7.3 0 0 1 19.08 10.23L19.08 10.23L21.78 10.45A9.9 9.9 0 0 1 21.78 13.55L19.08 13.77A7.3 7.3 0 0 1 18.26 15.76L18.26 15.76L20.01 17.82A9.9 9.9 0 0 1 17.82 20.01L15.76 18.26A7.3 7.3 0 0 1 13.77 19.08L13.77 19.08L13.55 21.78A9.9 9.9 0 0 1 10.45 21.78L10.23 19.08A7.3 7.3 0 0 1 8.24 18.26L8.24 18.26L6.18 20.01A9.9 9.9 0 0 1 3.99 17.82L5.74 15.76A7.3 7.3 0 0 1 4.92 13.77L4.92 13.77L2.22 13.55A9.9 9.9 0 0 1 2.22 10.45L4.92 10.23A7.3 7.3 0 0 1 5.74 8.24L5.74 8.24L3.99 6.18A9.9 9.9 0 0 1 6.18 3.99L8.24 5.74A7.3 7.3 0 0 1 10.23 4.92Z"/></g></svg></button>
+  </nav>
+  <div class="toast" id="toast" role="status"></div>
+</main>
+<script>
+/* shared screen shell: prayer theme, light/dark, toast, entrance */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const Q=new URLSearchParams(location.search),R=document.documentElement,app=$('#app'),STILL=Q.has('still');
+if(STILL){R.classList.add('still');Q.get('w')&&R.style.setProperty('--w',Q.get('w')+'px');Q.get('h')&&R.style.setProperty('--h',Q.get('h')+'px')}
+const fmt=n=>n.toLocaleString('en-MY');
+const P=[{k:'Subuh',t:'05:52'},{k:'Zohor',t:'13:07'},{k:'Asar',t:'16:13'},{k:'Maghrib',t:'19:09'},{k:'Isyak',t:'20:18'}];
+const m=s=>{const[h,mi]=s.split(':').map(Number);return h*60+mi};
+const now=()=>{if(Q.get('time'))return m(Q.get('time'));const d=new Date();return d.getHours()*60+d.getMinutes()};
+const TH={
+  Subuh:{bg:'#120F2E',gA:'rgba(255,150,170,.30)',gB:'rgba(120,110,230,.22)',c:['#2E2F7E','#6A4C9C','#D9849A'],acc:'#FFD2B8',acc2:'#FF8FA3',lbg:'#FBF2F5',lgA:'rgba(255,150,170,.35)',ink:'#B83E66'},
+  Zohor:{bg:'#08183F',gA:'rgba(90,170,255,.36)',gB:'rgba(255,214,92,.12)',c:['#3A86F0','#1F4FC2','#0F2A78'],acc:'#FFE27A',acc2:'#FFC233',lbg:'#EEF4FF',lgA:'rgba(90,160,255,.35)',ink:'#1F5FD6'},
+  Asar:{bg:'#1A1024',gA:'rgba(255,170,80,.32)',gB:'rgba(255,110,60,.14)',c:['#E39A3F','#B4552E','#4A1E3A'],acc:'#FFE3A3',acc2:'#FFB547',lbg:'#FFF5E8',lgA:'rgba(255,170,80,.38)',ink:'#A85A16'},
+  Maghrib:{bg:'#1A0D26',gA:'rgba(255,100,120,.34)',gB:'rgba(160,80,220,.22)',c:['#F0756A','#B23A73','#3A1960'],acc:'#FFC9A8',acc2:'#FF7F6E',lbg:'#FFF0F1',lgA:'rgba(255,110,130,.34)',ink:'#BF3656'},
+  Isyak:{bg:'#060A1F',gA:'rgba(110,139,255,.26)',gB:'rgba(169,185,255,.10)',c:['#1E2A6E','#121A4A','#080C26'],acc:'#D6DEFF',acc2:'#8FA3FF',lbg:'#EEF0FA',lgA:'rgba(110,139,255,.32)',ink:'#3F50B8'}};
+function themeFor(n){let c=-1;P.forEach((p,i)=>{if(m(p.t)<=n)c=i});if(c<0||c===4)return 'Isyak';if(c===0)return n<m('07:30')?'Subuh':'Zohor';return P[c].k}
+function setMode(mode){app.dataset.mode=mode;applyTheme()}
+function applyTheme(){
+  const name=(Q.get('theme')&&TH[Q.get('theme')])?Q.get('theme'):themeFor(now()),T=TH[name],L=app.dataset.mode==='light';
+  const set=(k,v)=>app.style.setProperty(k,v);
+  /* Tawfir: background follows the app theme like Home (APP_BG), not the prayer */set('--bg',L?'#F6F5FA':'#07060D');set('--glowA',L?'rgba(211,60,142,.12)':'rgba(211,60,142,.22)');set('--glowB',L?'rgba(160,143,255,.12)':'rgba(160,143,255,.14)');set('--card1',T.c[0]);set('--card2',T.c[1]);set('--card3',T.c[2]);set('--acc',T.acc);set('--acc2',T.acc2);set('--accInk',T.ink);
+  app.dataset.prayer=name;
+}
+function resolveMode(){let pref=null;try{pref=localStorage.getItem('wan-mode')}catch(e){}
+  if(pref==='light'||pref==='dark')return pref;                       // the user's own choice in Settings wins
+  if(Q.get('mode')==='light'||Q.get('mode')==='dark')return Q.get('mode'); // demo links, only when nothing is saved
+  return matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}
+app.dataset.mode=resolveMode();applyTheme();
+matchMedia('(prefers-color-scheme: light)').addEventListener('change',()=>{setMode(resolveMode())});
+window.addEventListener('pageshow',()=>{const m=resolveMode();if(app.dataset.mode!==m)setMode(m)});  // back/forward cache
+let tt;function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-toast]');if(b){e.preventDefault();toast(b.dataset.toast)}
+  const g=e.target.closest('[data-go]');if(g){e.preventDefault();window.goTo?goTo(g.dataset.go):location.href=g.dataset.go}});
+const DIA='<svg viewBox="0 0 24 24"><path d="M12 2 20 12 12 22 4 12z" fill="#FFC94D"/><path d="M12 2 20 12H4z" fill="#FFE08A"/><path d="M12 6.5 16 12 12 17.5 8 12z" fill="#fff" opacity=".55"/></svg>';
+const CHEV='<svg class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>';
+/* sub-page back, bottom sheets */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-back]');if(!b)return;e.preventDefault();
+  if(history.length>1&&document.referrer.includes(location.host))history.back();else(window.goTo?goTo(b.dataset.back):location.href=b.dataset.back)});
+function openSheet(id){$$('.bs.on').forEach(s=>s.classList.remove('on'));$('#'+id).classList.add('on');app.classList.add('sheet-open');$('#'+id).scrollTop=0}
+function closeSheet(){const open=$$('.bs.on');open.forEach(s=>s.classList.remove('on'));app.classList.remove('sheet-open');
+  setTimeout(()=>open.forEach(sh=>{const d=sh.querySelector('[data-done]');if(d&&!d.hidden){d.hidden=true;d.innerHTML='';sh.querySelectorAll('[data-form]').forEach(f=>{f.hidden=false;f.querySelectorAll('input:not([type=checkbox]),textarea').forEach(i=>i.value='')})}}),450)}
+/* swap a sheet's form for its success state; closing the sheet resets it */
+function sheetDone(id,title,text){const sh=$('#'+id);sh.querySelectorAll('[data-form]').forEach(f=>f.hidden=true);let d=sh.querySelector('[data-done]');if(!d){d=document.createElement('div');d.setAttribute('data-done','');sh.appendChild(d)}d.hidden=false;d.innerHTML=okPanel(title,text)+'<button class="cta" data-close>Done</button>';sh.scrollTop=0}
+document.addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target.classList.contains('scrim'))closeSheet();const o=e.target.closest('[data-open]');if(o){e.preventDefault();openSheet(o.dataset.open)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+function pick(group,btn,attr='aria-pressed'){[...group.querySelectorAll('[aria-pressed],[aria-checked],[aria-selected]')].forEach(x=>x.setAttribute(attr,x===btn))}
+function segSet(seg,btn){const bs=[...seg.querySelectorAll('button')];bs.forEach(x=>x.setAttribute('aria-selected',x===btn));seg.style.setProperty('--i',bs.indexOf(btn))}
+function busyBtn(b,ms,fn){b.classList.add('busy');setTimeout(()=>{b.classList.remove('busy');fn()},ms)}
+function okPanel(title,text){return `<div class="done-panel"><div class="okmark"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><h3>${title}</h3><p>${text}</p></div>`}
+function days(n=10){const out=[],d0=new Date();for(let i=0;i<n;i++){const d=new Date(d0.getTime()+i*864e5);out.push({d,lbl:i===0?'TODAY':d.toLocaleDateString('en-GB',{weekday:'short'}).toUpperCase(),n:d.getDate(),iso:d.toISOString().slice(0,10)})}return out}
+const fmtDate=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const ref=p=>p+'-'+String(Math.floor(Math.random()*90000)+10000);
+/* one icon set for every feature */
+const IC={
+ prayer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2.5h6"/>',
+ quran:'<path d="M3 6c3-1.5 6-1.5 9 .8V20c-3-2.3-6-2.3-9-.8zM21 6c-3-1.5-6-1.5-9 .8V20c3-2.3 6-2.3 9-.8z"/>',
+ halal:'<path d="M3 12h18a9 9 0 0 1-18 0zM2 12h20M9 8c0-1.5 1.5-1.5 1.5-3M13.5 8c0-1.5 1.5-1.5 1.5-3"/>',
+ qiblah:'<circle cx="12" cy="12" r="9"/><path d="m12 5 2.6 7H9.4zM12 19l-2.6-7h5.2z"/>',
+ player:'<path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10"/>',
+ games:'<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',
+ preacher:'<circle cx="12" cy="7" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0M9 16h6"/>',
+ fiqh:'<path d="M4 7a3 3 0 0 1 3-3h9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-5l-4 3.5V16H7a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 12h4"/>',
+ analytics:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ bell:'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+ member:'<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0M14 10h4M14 13h3"/>',
+ activity:'<rect x="5" y="4" width="14" height="17" rx="3"/><path d="m8.5 10 1.5 1.5 3-3M8.5 16l1.5 1.5 3-3M15 10.5h1M15 16.5h1"/>',
+ infaq:'<rect x="3.5" y="10" width="17" height="11" rx="3"/><path d="M9 10h6"/><circle cx="12" cy="5" r="2.6"/><path d="M12 18.2s-2.6-1.5-2.6-3.2a1.3 1.3 0 0 1 2.6-.4 1.3 1.3 0 0 1 2.6.4c0 1.7-2.6 3.2-2.6 3.2z"/>',
+ khairat:'<path d="M12 20S4 15 4 9.5a4.5 4.5 0 0 1 8-2.8 4.5 4.5 0 0 1 8 2.8C20 15 12 20 12 20z"/><path d="M4 12h4l2-3 3 6 2-3h5"/>',
+ socio:'<path d="M4 20V14M9 20V10M14 20v-7M19 20V6M3 20h18"/><path d="M4 9l5-4 5 3 6-5"/>',
+ health:'<rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12 8v8M8 12h8"/>',
+ centre:'<path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-5h4v5"/>',
+ apps:'<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+ pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+ phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ doc:'<path d="M6 3h9l3 3v15H6z"/><path d="M9 12h6M9 16h4"/>',
+ send:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ tasbih:'<circle cx="12" cy="4.5" r="1.8"/><circle cx="17.3" cy="6.7" r="1.8"/><circle cx="19.5" cy="12" r="1.8"/><circle cx="17.3" cy="17.3" r="1.8"/><circle cx="6.7" cy="6.7" r="1.8"/><circle cx="4.5" cy="12" r="1.8"/><circle cx="6.7" cy="17.3" r="1.8"/><path d="M12 19.5v2.5"/>',
+ tadabbur:'<path d="M12 20c-3-2.3-6-2.3-9-.8V6c3-1.5 6-1.5 9 .8 3-2.3 6-2.3 9-.8v13.2c-3-1.5-6-1.5-9 .8z"/><path d="M12 6.8V20M15.5 10.5l1.2-1.2M6.5 9.5h2.5"/>',
+ niaga:'<path d="M4 9h16l-1 11H5zM8 9V7a4 4 0 0 1 8 0v2"/><path d="M9.5 14.5 11 16l3.5-3.5"/>',
+ gold:'<path d="M3 19h18l-2.2-5H5.2zM6.5 14l1.6-4h7.8l1.6 4M9 10l.8-3h4.4l.8 3"/>',
+ bus:'<rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v2.5M16 18v2.5M8 14.5h.01M16 14.5h.01M8 6.5h8"/>',
+ building:'<path d="M4 21V8l8-5 8 5v13M4 21h16M9 21v-5h6v5M8 11h2M14 11h2"/>',
+ clinic:'<path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M12 9v6M9 12h6"/>',
+ wallet:'<path d="M4 7a3 3 0 0 1 3-3h10v4"/><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M17 14h.01"/>',
+ card:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/>',
+ check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>'};
+const icon=(k,c)=>`<span class="ic" style="--c:${c||'rgba(110,139,255,.2)'}"><svg viewBox="0 0 24 24">${IC[k]}</svg></span>`;
+/* file pickers show the chosen file; steppers count */
+document.addEventListener('change',e=>{const i=e.target.closest('.upl input');if(!i)return;const l=i.closest('.upl');l.classList.toggle('has',!!i.files.length);if(i.files.length)l.querySelector('b').textContent=i.files[0].name});
+document.addEventListener('click',e=>{const b=e.target.closest('.step2 button');if(!b)return;const v=b.parentElement.querySelector('b'),n=Math.max(+(b.dataset.min||1),Math.min(+(b.dataset.max||20),+v.textContent+(b.dataset.d==='-'?-1:1)));v.textContent=n;b.parentElement.dispatchEvent(new CustomEvent('step',{detail:n,bubbles:true}))});
+const UPL=(label,hint)=>`<label class="upl"><input type="file" accept="image/*,.pdf"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg><span><b>${label}</b><small>${hint||'Photo or PDF, up to 5 MB'}</small></span></label>`;
+const STEP=(id,v=1,min=1,max=20)=>`<div class="step2" id="${id}"><button type="button" data-d="-" data-min="${min}" data-max="${max}" aria-label="Fewer">−</button><b>${v}</b><button type="button" data-d="+" data-min="${min}" data-max="${max}" aria-label="More">+</button></div>`;
+function tl(items){return `<div class="tl2">${items.map(t=>`<div class="ti ${t[0]}"><span class="dt"></span><div><h4>${t[1]}</h4><p>${t[2]}</p></div></div>`).join('')}</div>`}
+/* light mode: each icon takes a deep shade of its own tile tint instead of one theme blue */
+function inkFor(el){const m=(el.style.getPropertyValue('--c')||'').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);if(!m)return;
+  let[r,g,b]=m.slice(1).map(n=>n/255);const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let h=0,s=0;
+  if(d){s=d/(1-Math.abs(2*l-1));h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h=Math.round(h*60);if(h<0)h+=360}
+  el.style.setProperty('--ink',`hsl(${h} ${Math.min(80,Math.round(s*100))}% ${h>35&&h<70?32:40}%)`)}
+function inkAll(root=document){root.querySelectorAll('.ic[style*="--c"]').forEach(inkFor)}
+inkAll();new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches?.('.ic'))inkFor(n);inkAll(n)}}))).observe(document.body,{childList:true,subtree:true});
+if(Q.get('open'))setTimeout(()=>{const t=document.querySelector(Q.get('open'));if(t)t.click()},300);
+
+/* all 114 surahs: [no, name, meaning, arabic, ayahs, revelation] */
+const SURAHS=[[1,"Al-Fatihah","The Opening","الفاتحة",7,"Makki"],[2,"Al-Baqarah","The Cow","البقرة",286,"Madani"],[3,"Ali 'Imran","Family of Imran","آل عمران",200,"Madani"],[4,"An-Nisa","The Women","النساء",176,"Madani"],[5,"Al-Ma'idah","The Table Spread","المائدة",120,"Madani"],[6,"Al-An'am","The Cattle","الأنعام",165,"Makki"],[7,"Al-A'raf","The Heights","الأعراف",206,"Makki"],[8,"Al-Anfal","The Spoils of War","الأنفال",75,"Madani"],[9,"At-Tawbah","The Repentance","التوبة",129,"Madani"],[10,"Yunus","Jonah","يونس",109,"Makki"],[11,"Hud","Hud","هود",123,"Makki"],[12,"Yusuf","Joseph","يوسف",111,"Makki"],[13,"Ar-Ra'd","The Thunder","الرعد",43,"Madani"],[14,"Ibrahim","Abraham","إبراهيم",52,"Makki"],[15,"Al-Hijr","The Rocky Tract","الحجر",99,"Makki"],[16,"An-Nahl","The Bee","النحل",128,"Makki"],[17,"Al-Isra","The Night Journey","الإسراء",111,"Makki"],[18,"Al-Kahf","The Cave","الكهف",110,"Makki"],[19,"Maryam","Mary","مريم",98,"Makki"],[20,"Taha","Ta-Ha","طه",135,"Makki"],[21,"Al-Anbiya","The Prophets","الأنبياء",112,"Makki"],[22,"Al-Hajj","The Pilgrimage","الحج",78,"Madani"],[23,"Al-Mu'minun","The Believers","المؤمنون",118,"Makki"],[24,"An-Nur","The Light","النور",64,"Madani"],[25,"Al-Furqan","The Criterion","الفرقان",77,"Makki"],[26,"Ash-Shu'ara","The Poets","الشعراء",227,"Makki"],[27,"An-Naml","The Ant","النمل",93,"Makki"],[28,"Al-Qasas","The Stories","القصص",88,"Makki"],[29,"Al-'Ankabut","The Spider","العنكبوت",69,"Makki"],[30,"Ar-Rum","The Romans","الروم",60,"Makki"],[31,"Luqman","Luqman","لقمان",34,"Makki"],[32,"As-Sajdah","The Prostration","السجدة",30,"Makki"],[33,"Al-Ahzab","The Confederates","الأحزاب",73,"Madani"],[34,"Saba","Sheba","سبإ",54,"Makki"],[35,"Fatir","The Originator","فاطر",45,"Makki"],[36,"Ya-Sin","Ya-Sin","يس",83,"Makki"],[37,"As-Saffat","Those Ranged in Rows","الصافات",182,"Makki"],[38,"Sad","Sad","ص",88,"Makki"],[39,"Az-Zumar","The Groups","الزمر",75,"Makki"],[40,"Ghafir","The Forgiver","غافر",85,"Makki"],[41,"Fussilat","Explained in Detail","فصلت",54,"Makki"],[42,"Ash-Shura","The Consultation","الشورى",53,"Makki"],[43,"Az-Zukhruf","The Ornaments of Gold","الزخرف",89,"Makki"],[44,"Ad-Dukhan","The Smoke","الدخان",59,"Makki"],[45,"Al-Jathiyah","The Kneeling","الجاثية",37,"Makki"],[46,"Al-Ahqaf","The Wind-Curved Sandhills","الأحقاف",35,"Makki"],[47,"Muhammad","Muhammad","محمد",38,"Madani"],[48,"Al-Fath","The Victory","الفتح",29,"Madani"],[49,"Al-Hujurat","The Rooms","الحجرات",18,"Madani"],[50,"Qaf","Qaf","ق",45,"Makki"],[51,"Adh-Dhariyat","The Winnowing Winds","الذاريات",60,"Makki"],[52,"At-Tur","The Mount","الطور",49,"Makki"],[53,"An-Najm","The Star","النجم",62,"Makki"],[54,"Al-Qamar","The Moon","القمر",55,"Makki"],[55,"Ar-Rahman","The Most Merciful","الرحمن",78,"Madani"],[56,"Al-Waqi'ah","The Inevitable","الواقعة",96,"Makki"],[57,"Al-Hadid","The Iron","الحديد",29,"Madani"],[58,"Al-Mujadila","The Pleading Woman","المجادلة",22,"Madani"],[59,"Al-Hashr","The Exile","الحشر",24,"Madani"],[60,"Al-Mumtahanah","She That Is Examined","الممتحنة",13,"Madani"],[61,"As-Saf","The Ranks","الصف",14,"Madani"],[62,"Al-Jumu'ah","Friday","الجمعة",11,"Madani"],[63,"Al-Munafiqun","The Hypocrites","المنافقون",11,"Madani"],[64,"At-Taghabun","Mutual Loss and Gain","التغابن",18,"Madani"],[65,"At-Talaq","Divorce","الطلاق",12,"Madani"],[66,"At-Tahrim","The Prohibition","التحريم",12,"Madani"],[67,"Al-Mulk","The Sovereignty","الملك",30,"Makki"],[68,"Al-Qalam","The Pen","القلم",52,"Makki"],[69,"Al-Haqqah","The Reality","الحاقة",52,"Makki"],[70,"Al-Ma'arij","The Ascending Stairways","المعارج",44,"Makki"],[71,"Nuh","Noah","نوح",28,"Makki"],[72,"Al-Jinn","The Jinn","الجن",28,"Makki"],[73,"Al-Muzzammil","The Enshrouded One","المزمل",20,"Makki"],[74,"Al-Muddaththir","The Cloaked One","المدثر",56,"Makki"],[75,"Al-Qiyamah","The Resurrection","القيامة",40,"Makki"],[76,"Al-Insan","Man","الإنسان",31,"Madani"],[77,"Al-Mursalat","Those Sent Forth","المرسلات",50,"Makki"],[78,"An-Naba","The Tidings","النبإ",40,"Makki"],[79,"An-Nazi'at","Those Who Drag Forth","النازعات",46,"Makki"],[80,"'Abasa","He Frowned","عبس",42,"Makki"],[81,"At-Takwir","The Overthrowing","التكوير",29,"Makki"],[82,"Al-Infitar","The Cleaving","الانفطار",19,"Makki"],[83,"Al-Mutaffifin","The Defrauding","المطففين",36,"Makki"],[84,"Al-Inshiqaq","The Splitting Open","الانشقاق",25,"Makki"],[85,"Al-Buruj","The Constellations","البروج",22,"Makki"],[86,"At-Tariq","The Night Comer","الطارق",17,"Makki"],[87,"Al-A'la","The Most High","الأعلى",19,"Makki"],[88,"Al-Ghashiyah","The Overwhelming","الغاشية",26,"Makki"],[89,"Al-Fajr","The Dawn","الفجر",30,"Makki"],[90,"Al-Balad","The City","البلد",20,"Makki"],[91,"Ash-Shams","The Sun","الشمس",15,"Makki"],[92,"Al-Layl","The Night","الليل",21,"Makki"],[93,"Ad-Duha","The Morning Hours","الضحى",11,"Makki"],[94,"Ash-Sharh","The Relief","الشرح",8,"Makki"],[95,"At-Tin","The Fig","التين",8,"Makki"],[96,"Al-'Alaq","The Clot","العلق",19,"Makki"],[97,"Al-Qadr","The Power","القدر",5,"Makki"],[98,"Al-Bayyinah","The Clear Proof","البينة",8,"Madani"],[99,"Az-Zalzalah","The Earthquake","الزلزلة",8,"Madani"],[100,"Al-'Adiyat","The Coursers","العاديات",11,"Makki"],[101,"Al-Qari'ah","The Calamity","القارعة",11,"Makki"],[102,"At-Takathur","Competition in Increase","التكاثر",8,"Makki"],[103,"Al-'Asr","The Declining Day","العصر",3,"Makki"],[104,"Al-Humazah","The Slanderer","الهمزة",9,"Makki"],[105,"Al-Fil","The Elephant","الفيل",5,"Makki"],[106,"Quraysh","Quraysh","قريش",4,"Makki"],[107,"Al-Ma'un","Small Kindnesses","الماعون",7,"Makki"],[108,"Al-Kawthar","Abundance","الكوثر",3,"Makki"],[109,"Al-Kafirun","The Disbelievers","الكافرون",6,"Makki"],[110,"An-Nasr","The Divine Support","النصر",3,"Madani"],[111,"Al-Masad","The Palm Fibre","المسد",5,"Makki"],[112,"Al-Ikhlas","Sincerity","الإخلاص",4,"Makki"],[113,"Al-Falaq","The Daybreak","الفلق",5,"Makki"],[114,"An-Nas","Mankind","الناس",6,"Makki"]];
+
+/* ---------- payment gateway: one checkout sheet for every paid flow ----------
+   PAY.open({title,lines:[[label,value]],total,onDone(r)}) · wallet balance and history live in localStorage */
+const WAL={get(){try{const v=localStorage.getItem('wan-wallet');return v===null?248.6:+v}catch(e){return 248.6}},set(v){try{localStorage.setItem('wan-wallet',String(Math.round(v*100)/100))}catch(e){}},
+  tx(){try{return JSON.parse(localStorage.getItem('wan-tx')||'[]')}catch(e){return[]}},
+  add(t){try{const a=WAL.tx();a.unshift({...t,at:Date.now()});localStorage.setItem('wan-tx',JSON.stringify(a.slice(0,60)))}catch(e){}}};
+const rm=n=>'RM '+(+n).toLocaleString('en-MY',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const PAY=(()=>{const BANKS=['Maybank2u','CIMB Clicks','Bank Islam','Bank Rakyat','RHB Now','Public Bank','BSN','Hong Leong'],BK=[['maybank.svg','M2U','#E8A200'],['cimb.svg','CIMB','#C8102E'],['bankislam.jpg','BI','#9E1B32'],['','BR','#0057A8'],['rhb.svg','RHB','#0067B1'],['publicbank.svg','PB','#C4161C'],['bsn.jpg','BSN','#1E3A8A'],['hongleong.svg','HL','#003DA5']],blg=i=>`<span class="blg${BK[i][0]?' has':''}" style="--c:${BK[i][2]}"><b>${BK[i][1]}</b>${BK[i][0]?`<img src="../art/banks/${BK[i][0]}" alt="" onerror="this.parentNode.classList.remove('has');this.remove()">`:''}</span>`;
+  const MET=[['fpx','FPX online banking','All Malaysian banks','centre','rgba(47,211,154,.22)'],['duitnow','DuitNow QR','Scan with any banking app','apps','rgba(228,28,64,.22)'],['card','Visa •••• 2291','Debit card','card','rgba(255,201,77,.22)'],['tng',"Touch 'n Go eWallet",'Pay in the TNG app','phone','rgba(255,159,46,.22)']];
+  let O=null,M='fpx',B=0,el=null;
+  function build(){el=document.createElement('section');el.className='bs pay';el.id='payS';el.setAttribute('role','dialog');el.setAttribute('aria-label','Checkout');
+    el.innerHTML=`<div class="grab"></div><div class="pf"><p class="pay-k">CHECKOUT · SECURED BY FPX</p><h2 id="payT"></h2><div class="pay-l" id="payL"></div>
+      <p class="sect">PAY WITH</p><div class="pay-m" id="payM"></div><p class="pay-bl" id="payBL" hidden>BANK</p><div class="pay-b" id="payB" hidden></div><p class="pay-e" id="payE" hidden></p>
+      <button class="cta" id="payGo"><span id="payGT">Pay</span><i class="spin"></i></button><p class="pay-s"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Encrypted end to end. Tawfir never stores your bank login.</p></div>
+      <div class="pp" id="payP" hidden><div class="pp-ring"><i></i></div><h3 id="payPT">Redirecting to Maybank2u</h3><p id="payPS">Approve the payment in your bank app</p><ol id="payPL"><li>Order created</li><li>Bank approval</li><li>Payment confirmed</li></ol></div>`;
+    app.appendChild(el);
+    el.querySelector('#payM').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;M=b.dataset.m;render()});
+    el.querySelector('#payB').addEventListener('click',e=>{const t=e.target.closest('.pdd-btn');if(t){const m=el.querySelector('.pdd-menu'),o=m.hidden;m.hidden=!o;t.setAttribute('aria-expanded',o);if(o){m.classList.remove('pdd-up');const r=t.getBoundingClientRect();if(r.bottom+m.offsetHeight+12>Math.min(innerHeight,app.getBoundingClientRect().bottom))m.classList.add('pdd-up')}return}const b=e.target.closest('[data-b]');if(!b)return;B=+b.dataset.b;render()});
+    el.addEventListener('click',e=>{const m=el.querySelector('.pdd-menu');if(m&&!m.hidden&&!e.target.closest('#payB')){m.hidden=true;el.querySelector('.pdd-btn').setAttribute('aria-expanded',false)}});el.querySelector('#payGo').addEventListener('click',go)}
+  function render(){const bal=WAL.get();el.querySelector('#payM').innerHTML=MET.map(m=>`<button class="opt" role="radio" aria-checked="${M===m[0]}" data-m="${m[0]}">${icon(m[3],m[4])}<span><h3>${m[1]}</h3><p>${m[0]==='wallet'?'Balance '+rm(bal):m[2]}</p></span><span class="rd"></span></button>`).join('');
+    const fb=el.querySelector('#payB');fb.hidden=M!=='fpx';el.querySelector('#payBL').hidden=M!=='fpx';fb.innerHTML=`<button class="pdd-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Bank: ${BANKS[B]}">${blg(B)}<span>${BANKS[B]}</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="pdd-menu" role="listbox" aria-label="Bank" hidden>${BANKS.map((b,i)=>`<button class="pdd-opt" type="button" role="option" aria-selected="${i===B}" data-b="${i}">${blg(i)}<span>${b}</span><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>`).join('')}</div>`;
+    const low=false,er=el.querySelector('#payE');er.hidden=!low;er.innerHTML='';
+    const g=el.querySelector('#payGo');g.disabled=low;el.querySelector('#payGT').textContent=low?'Not enough balance':`Pay ${rm(O.total)}`}
+  function go(e){if(M==='wallet'&&WAL.get()<O.total)return;const f=el.querySelector('.pf'),p=el.querySelector('#payP'),bank=M==='fpx'?BANKS[B]:'';
+    f.hidden=true;p.hidden=false;const L=[...p.querySelectorAll('li')];L.forEach(x=>x.className='');
+    el.querySelector('#payPT').textContent=M==='fpx'?`Redirecting to ${bank}`:M==='duitnow'?'Waiting for DuitNow':M==='tng'?"Opening Touch 'n Go":'Verifying your card';
+    el.querySelector('#payPS').textContent='Approve the payment in your bank app';
+    L[0].className='ok';setTimeout(()=>L[1].className='ok',700);setTimeout(()=>L[2].className='ok',1300);
+    setTimeout(()=>{const r={ref:ref('WAN'),method:M==='fpx'?'FPX · '+bank:MET.find(x=>x[0]===M)[1],total:O.total};
+      if(M==='wallet')WAL.set(WAL.get()-O.total);WAL.add({t:O.title,v:-O.total,m:r.method,ref:r.ref,k:O.kind||'pay'});
+      const cb=O.onDone;closeSheet();setTimeout(()=>{f.hidden=false;p.hidden=true;cb&&cb(r)},420)},1800)}
+  return{open(o){O=o;if(!el)build();el.querySelector('#payT').textContent=o.title;
+      el.querySelector('#payL').innerHTML=(o.lines||[]).map(l=>`<div class="kv"><span>${l[0]}</span><b>${l[1]}</b></div>`).join('')+`<div class="kv tot"><span>Total</span><b>${rm(o.total)}</b></div>`;
+      M='fpx';render();openSheet('payS')}}})();
+/* a ticket-style receipt any flow can show after paying */
+function receiptHTML(title,rows,total){return `<div class="rcpt2"><div class="rc-top"><span class="okmark sm"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><small>PAID</small><b>${rm(total)}</b><p>${title}</p></div><div class="rc-cut"></div><div class="rc-bd">${rows.map(r=>`<div class="kv"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div></div>`}
+const QR=(()=>{let r='';const f=(x,y)=>(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);for(let y=0;y<21;y++)for(let x=0;x<21;x++){let on;if(f(x,y)){const lx=x>13?x-14:x,ly=y>13?y-14:y;on=lx===0||ly===0||lx===6||ly===6||(lx>=2&&lx<=4&&ly>=2&&ly<=4)}else on=((x*3+y*7+x*y)%5)<2;if(on)r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}return `<svg viewBox="0 0 21 21" class="qr2">${r}</svg>`})();
+
+/* count a number up when it first appears: <b data-count="2375">; keeps the final text for still/reduced motion */
+function countUp(el,to,dur=1300,dec=0){const out=n=>n.toLocaleString('en-MY',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+  if(STILL||matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=out(to);return}
+  const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,4);el.textContent=out(to*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function countAll(root=document){root.querySelectorAll('[data-count]:not([data-counted])').forEach(el=>{el.dataset.counted=1;countUp(el,+el.dataset.count,+(el.dataset.dur||1300),+(el.dataset.dec||0))})}
+setTimeout(()=>countAll(),250);
+/* headers frost once content scrolls under them */
+{const sc=document.getElementById('screen'),hd=document.querySelector('.fhead,.ph');if(sc&&hd){const f=()=>hd.classList.toggle('frost',sc.scrollTop>6);sc.addEventListener('scroll',f,{passive:true});f()}}
+/* News & Blog: shared by news.html and article.html (demo stories) */
+const NEWS=[
+ {id:'ext',c:'news',t:'Masjid An-Nur extension passes 71% of its waqaf target',d:'The new prayer hall will add 600 places. Roof works begin at 80%.',a:'Pejabat Masjid An-Nur',r:'Masjid office',on:'2 days ago',m:3,col:['#5D79E0','#2A3D86'],art:'mosque',
+  b:['Alhamdulillah, the waqaf for the Masjid An-Nur extension has reached RM 284,500 of its RM 400,000 target, with 1,284 donors from the kariah and beyond.','The extension adds a 600-place prayer hall, a women’s section with its own entrance, and wheelchair access to the main hall. The structure is complete; the roof and the air-conditioning are next.','Every brick is RM 100 and is recorded in the donor’s name. Families have been laying bricks for parents who have passed on, and several businesses on Jalan Melati have pledged a row each.'],
+  q:'Every brick is a sadaqah jariah that keeps giving long after us.',cta:['Lay a brick · RM 100','donate.html']},
+ {id:'lark',c:'waqaf',t:'How a bus terminal pays for dialysis',d:'Rent from Larkin Sentral keeps 120 patients on dialysis every week.',a:'Nur Syafiqah Ahmad',r:'WAN writer',on:'5 days ago',m:5,col:['#2BB08F','#14705C'],art:'bus',
+  b:['Most people pass through Larkin Sentral without knowing it is waqaf. The terminal’s shop lots, kiosks and food court are rented out, and the income flows back into causes chosen when the waqaf was made.','The largest share goes to Klinik Waqaf An-Nur. Last year the rent covered 6,200 dialysis sessions for patients who could not afford them, at no cost to the patient.','“I come three times a week,” says Pak Rahim, 64, a retired lorry driver. “I didn’t know the bus station was paying for it until the nurse told me.”'],
+  q:'A waqaf does not sit still. It keeps working, every single day.',cta:['Rent a waqaf space','web.html?s=properties']},
+ {id:'jumaat',c:'blog',t:'Five sunnah habits for a better Friday',d:'Small things the Prophet ﷺ did on Jumaat that are easy to bring back.',a:'Ustaz Hafiz Rahman',r:'Imam, Masjid An-Nur',on:'Thursday',m:4,col:['#E3A43F','#A8641B'],art:'book',
+  b:['Friday is the best day of the week, and the sunnah gives us simple ways to honour it. None of them take long; together they change the feel of the day.','1. Ghusl before Jumaat, and wear your best clean clothes. 2. Read Surah Al-Kahf; scholars mention its light lasts until the next Friday. 3. Send abundant selawat upon the Prophet ﷺ.','4. Go early to the masjid and sit close to the khatib, listening without speaking. 5. Make du’a in the last hour before Maghrib, a time many scholars say du’a is answered.'],
+  q:'Start with one habit this Friday. Add another next week.',cta:['Read Al-Kahf now','reader.html?s=18']},
+ {id:'gotong',c:'kariah',t:'60 volunteers, one Sunday: the Maulid clean-up',d:'Photos and thanks from the gotong-royong before Maulidur Rasul.',a:'Biro Kebajikan',r:'Kariah volunteers',on:'1 week ago',m:2,col:['#F0756A','#8E2F5E'],art:'people',
+  b:['Sixty volunteers turned up at 8 AM to clean the masjid grounds, put up the tents and prepare the kitchen for Malam Maulidur Rasul.','The youngest helper was seven; the oldest, Haji Osman, was 78 and supervised the tent ropes. Breakfast was nasi lemak from Dapur Kampung, sponsored by the owner.','Thank you to everyone who came. The next gotong-royong is before Ramadan; sign up through Activities.'],
+  q:'A masjid is built by many hands, and kept alive by many more.',cta:['Find an activity','activities.html']},
+ {id:'hibah',c:'blog',t:'Hibah or wasiat: what is the difference?',d:'A short guide before you pledge an asset as waqaf.',a:'Ustazah Siti Aminah',r:'Fiqh teacher',on:'2 weeks ago',m:6,col:['#A98BFF','#5A3FB0'],art:'scroll',
+  b:['Both hibah and wasiat let you give part of what you own, but they work at different times. A hibah is a gift during your lifetime and takes effect once it is made and received.','A wasiat takes effect after death and is limited to one third of the estate, and cannot be made to an heir who already inherits under faraid without the other heirs’ consent.','Hibah Lil Waqaf in the app lets you choose either. If you are unsure which suits your family, speak to an ustaz or a syarie lawyer before you pledge.'],
+  q:'Give while you can see the good it does.',cta:['Start a hibah pledge','hibah.html']},
+ {id:'kwan',c:'news',t:'New Klinik Waqaf An-Nur opens in Pasir Gudang',d:'GP, dental and screening from RM 5, open 8 AM to 10 PM.',a:'Pejabat Waqaf An-Nur',r:'Waqaf An-Nur Corporation',on:'3 weeks ago',m:2,col:['#E86A80','#A3203C'],art:'clinic',
+  b:['The newest Klinik Waqaf An-Nur opened its doors in Pasir Gudang this month, the eighth in Johor.','It offers GP consultations and dental care from RM 5, health screening, and a dialysis referral service. Kariah members can book and check in from the app.','The clinic is funded by waqaf and run on a not-for-profit basis, so fees stay low for every patient.'],
+  q:'Care should never depend on what is in your pocket.',cta:['Book a visit','web.html?s=klinik']}];
+const NEWSCAT={news:'Masjid news',waqaf:'Waqaf stories',kariah:'Kariah',blog:'Blog'};
+const NEWSART={mosque:'<path d="M90 120V70a30 30 0 0 1 60 0v50z" fill="#fff" opacity=".9"/><path d="M70 120V62l7-12 7 12v58zM156 120V62l7-12 7 12v58z" fill="#fff" opacity=".75"/><rect x="117" y="28" width="6" height="16" rx="3" fill="#FFE08A"/><path d="M20 120h200" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>',
+ clinic:'<path d="M14 118h212" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><rect x="58" y="50" width="124" height="68" rx="6" fill="#fff" opacity=".94"/><rect x="58" y="50" width="124" height="12" rx="6" fill="#fff"/><rect x="58" y="56" width="124" height="6" fill="#A3203C" opacity=".18"/><rect x="104" y="30" width="32" height="32" rx="9" fill="#fff"/><rect x="104" y="30" width="32" height="32" rx="9" fill="none" stroke="#A3203C" stroke-opacity=".2" stroke-width="2"/><path d="M120 38v16M112 46h16" stroke="#E41C40" stroke-width="5" stroke-linecap="round"/><g fill="#A3203C" opacity=".22"><rect x="70" y="72" width="22" height="14" rx="3"/><rect x="148" y="72" width="22" height="14" rx="3"/><rect x="70" y="94" width="22" height="14" rx="3"/><rect x="148" y="94" width="22" height="14" rx="3"/></g><rect x="106" y="86" width="28" height="32" rx="4" fill="#A3203C" opacity=".35"/><path d="M120 86v32" stroke="#fff" stroke-width="2" opacity=".8"/><path d="M30 118v-14a8 8 0 0 1 16 0v14M194 118v-14a8 8 0 0 1 16 0v14" fill="#fff" opacity=".35"/>',
+ bus:'<path d="M14 26h212" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M34 26v92M206 26v92" stroke="#fff" stroke-width="4" opacity=".3"/><path d="M14 118h212" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><path d="M44 52a8 8 0 0 1 8-8h120c12 0 20 8 22 18l4 28v14a6 6 0 0 1-6 6H50a6 6 0 0 1-6-6z" fill="#fff" opacity=".95"/><g fill="#14705C" opacity=".55"><rect x="54" y="54" width="22" height="18" rx="3"/><rect x="80" y="54" width="22" height="18" rx="3"/><rect x="106" y="54" width="22" height="18" rx="3"/><rect x="132" y="54" width="22" height="18" rx="3"/></g><path d="M160 54h12c7 0 11 4 13 10l3 10h-28z" fill="#14705C" opacity=".7"/><rect x="44" y="80" width="150" height="5" fill="#E41C40" opacity=".85"/><rect x="132" y="88" width="16" height="22" rx="2" fill="#14705C" opacity=".25"/><g><circle cx="74" cy="110" r="10" fill="#0E3F33"/><circle cx="74" cy="110" r="4" fill="#fff" opacity=".8"/><circle cx="170" cy="110" r="10" fill="#0E3F33"/><circle cx="170" cy="110" r="4" fill="#fff" opacity=".8"/></g><circle cx="204" cy="56" r="17" fill="#fff"/><path d="M204 66l-7.5-7a4.6 4.6 0 0 1 7.5-5.6 4.6 4.6 0 0 1 7.5 5.6z" fill="#E41C40"/>',
+ book:'<path d="M60 44c20-8 40-8 60 6v70c-20-14-40-14-60-6zM180 44c-20-8-40-8-60 6v70c20-14 40-14 60-6z" fill="#fff" opacity=".9"/><path d="M76 66h28M76 80h28M136 66h28M136 80h28" stroke="#A8641B" stroke-width="4" stroke-linecap="round"/>',
+ people:'<g fill="#fff" opacity=".9"><circle cx="85" cy="58" r="14"/><circle cx="120" cy="50" r="16"/><circle cx="155" cy="58" r="14"/><path d="M60 120a25 25 0 0 1 50 0zM92 120a28 28 0 0 1 56 0zM130 120a25 25 0 0 1 50 0z"/></g>',
+ scroll:'<rect x="80" y="30" width="80" height="92" rx="8" fill="#fff" opacity=".92"/><path d="M96 54h48M96 70h48M96 86h32" stroke="#5A3FB0" stroke-width="5" stroke-linecap="round"/>'};
+const newsArt=(n,cls='')=>`<svg class="${cls}" viewBox="0 0 240 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="na${n.id}${cls}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${n.col[0]}"/><stop offset="1" stop-color="${n.col[1]}"/></linearGradient></defs><rect width="240" height="130" fill="url(#na${n.id}${cls})"/><circle cx="200" cy="24" r="34" fill="#fff" opacity=".08"/>${NEWSART[n.art]}</svg>`;
+const newsSaved={get(){try{return JSON.parse(localStorage.getItem('wan-news-saved')||'[]')}catch(e){return[]}},toggle(id){const a=newsSaved.get(),i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);try{localStorage.setItem('wan-news-saved',JSON.stringify(a))}catch(e){}return i<0}};
+
+const S=SURAHS;
+const POP=[['Al-Ikhlas','الإخلاص',112],['Yasin','يس',36],['Al-Kahf','الكهف',18],['Al-Mulk','الملك',67],['Ar-Rahman','الرحمن',55],["Al-Waqi'ah",'الواقعة',56]];
+const J=['Al-Fatihah 1:1','Al-Baqarah 2:142','Al-Baqarah 2:253',"Ali 'Imran 3:93",'An-Nisa 4:24','An-Nisa 4:148',"Al-Ma'idah 5:82","Al-An'am 6:111","Al-A'raf 7:88",'Al-Anfal 8:41','At-Tawbah 9:93','Hud 11:6','Yusuf 12:53','Al-Hijr 15:1','Al-Isra 17:1','Al-Kahf 18:75','Al-Anbiya 21:1',"Al-Mu'minun 23:1",'Al-Furqan 25:21','An-Naml 27:56',"Al-'Ankabut 29:46",'Al-Ahzab 33:31','Ya-Sin 36:28','Az-Zumar 39:32','Fussilat 41:47','Al-Ahqaf 46:1','Adh-Dhariyat 51:31','Al-Mujadila 58:1','Al-Mulk 67:1','An-Naba 78:1'];
+const NSTAR='<svg viewBox="0 0 34 34"><rect x="7" y="7" width="20" height="20" rx="2"/><rect x="7" y="7" width="20" height="20" rx="2" transform="rotate(45 17 17)"/></svg>';const NO=n=>`<span class="no${n>99?' n3':''}">${NSTAR}<b>${n}</b></span>`;
+$('#pop').innerHTML=POP.map(p=>`<button class="chip" data-go="reader.html?s=${p[2]}"><span class="a" lang="ar">${p[1]}</span>${p[0]}</button>`).join('');
+function surahRows(list){return list.length?list.map(s=>`<button class="row ${s[0]===2?'cur':''}" data-go="reader.html?s=${s[0]}">${NO(s[0])}<span><h3>${s[1]}</h3><p class="mt"><span>${s[2]}</span> · ${s[4]} ayahs · ${s[5]}</p></span><span class="ar" lang="ar">${s[3]}</span></button>`).join(''):'<p class="empty">No surah matches that search.</p>'}
+$('#surah').innerHTML=surahRows(S);
+$('#juz').innerHTML=J.map((j,i)=>{const n=i+1,done=n===1,cur=n===2;const sn=parseInt(j.match(/(\d+):/)[1]);return `<button class="row jz ${done?'done':''}" data-go="reader.html?s=${sn}">${done?`<span class="no ok">${NSTAR}<b>✓</b></span>`:NO(n)}<span><h3>Juz ${n}</h3><p>Starts at ${j}</p>${cur?'<div class="bar"><i style="--p:53%"></i></div>':''}</span>${cur?'<span class="pts">53%</span>':done?'<span class="pts">Done</span>':CHEV}</button>`}).join('');
+$('#marks').innerHTML=[['Ayat al-Kursi','Al-Baqarah 2:255','آية الكرسي',2],['Last 2 ayahs of Al-Baqarah','Al-Baqarah 2:285–286','آمن الرسول',2],['Surah Al-Kahf','Read every Friday','الكهف',18]].map(b=>`<button class="row" data-go="reader.html?s=${b[3]}"><span class="ic" style="--c:rgba(255,201,77,.2)"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span><span><h3>${b[0]}</h3><p>${b[1]}</p></span><span class="ar" lang="ar">${b[2]}</span></button>`).join('');
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const btns=$$('#seg button');btns.forEach(x=>x.setAttribute('aria-selected',x===b));
+  $('#seg').style.setProperty('--i',btns.indexOf(b));['surah','juz','marks'].forEach(id=>$('#'+id).hidden=id!==b.dataset.p)});
+$('#q').addEventListener('input',e=>{const v=e.target.value.trim().toLowerCase();$$('#seg button')[0].click();$('#surah').innerHTML=surahRows(S.filter(s=>!v||s[1].toLowerCase().includes(v)||s[2].toLowerCase().includes(v)||String(s[0])===v))});
+/* mini player */
+let playing=true,sec=192;const fmtT=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+$('#pp').addEventListener('click',e=>{e.stopPropagation();playing=!playing;$('#player').classList.toggle('paused',!playing);$('#pp').setAttribute('aria-label',playing?'Pause':'Play');
+  $('#pp').innerHTML=playing?'<svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'});
+if(!STILL)setInterval(()=>{if(!playing)return;sec=Math.min(706,sec+1);$('#pt').textContent=fmtT(sec);$('#pbar').style.width=(sec/706*100)+'%'},1000);
+/* glass nav: the lens slides from the tab you came from to this screen's tab; tapping a tab
+   slides it on and the app moves to that screen. ?mode / ?theme / ?time carry across screens */
+(function(){
+  const tabs=$$('.tab'),lens=$('.tabs .lens'),here=document.body.dataset.tab||'home';
+  const idx=t=>tabs.findIndex(x=>x.dataset.tab===t),cur=idx(here);
+  if(cur<0)lens.style.opacity=0; // a screen outside the tabs (e.g. notifications)
+  let from=null;try{from=sessionStorage.getItem('wan-tab-from')}catch(e){}
+  const fi=cur<0?0:(from!==null&&+from!==cur?+from:cur);
+  lens.style.transition='none';lens.style.setProperty('--i',fi);
+  tabs.forEach((t,i)=>{if(i===cur)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{lens.style.transition='';if(cur>=0&&fi!==cur){lens.style.setProperty('--i',cur);lens.classList.add('stretch')}}));
+  try{sessionStorage.removeItem('wan-tab-from')}catch(e){}
+  const q=new URLSearchParams(location.search),keep=new URLSearchParams();['theme','time'].forEach(k=>q.get(k)&&keep.set(k,q.get(k)));
+  const qs=keep.toString()?'?'+keep:'';
+  const withQ=h=>qs?h+(h.includes('?')?'&':'?')+keep:h;
+  tabs.forEach((t,i)=>t.addEventListener('click',()=>{if(i===cur)return;lens.style.opacity='';
+    tabs.forEach(x=>x.removeAttribute('aria-current'));t.setAttribute('aria-current','page');
+    lens.style.setProperty('--i',i);lens.classList.remove('stretch');void lens.offsetWidth;lens.classList.add('stretch');
+    try{sessionStorage.setItem('wan-tab-from',i)}catch(e){}
+    document.documentElement.classList.add('nav-out');setTimeout(()=>{location.href=withQ(t.dataset.href)},320)}));
+  window.goTo=(href)=>{document.documentElement.classList.add('nav-out');setTimeout(()=>{location.href=withQ(href)},260)};
+})();
+
+</script>
+<script src="duo.js"></script>
+<script src="nightglass.js"></script>
+<script src="phase1.js"></script>
+</body>
+</html>

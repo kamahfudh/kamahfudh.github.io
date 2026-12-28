@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tawfir Phase 1 · Partner website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Phase 1: partner services (Gold, Larkin, Klinik, Properties) open a third-party site.
+     This is the in-app browser placeholder until the real links are supplied. ?s=gold|larkin|klinik|properties -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#000;font-family:Urbanist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{display:block}
+.device{--bg:#0B0A12;--bar:rgba(20,18,30,.92);--tx:#F3F5FF;--tx2:rgba(243,245,255,.62);--edge:rgba(255,255,255,.1);--glass:rgba(255,255,255,.07);
+  --web:#F4F4F7;--webtx:#1A1D2E;--webtx2:#6B7088;--sk:#E3E4EC;--card:#FFFFFF;
+  position:relative;width:min(100%,430px);height:100dvh;margin:0 auto;overflow:hidden;background:var(--bg);color:var(--tx);display:flex;flex-direction:column}
+.device[data-mode=light]{--bg:#F6F5FA;--bar:rgba(255,255,255,.94);--tx:#10152F;--tx2:rgba(16,21,47,.6);--edge:rgba(16,21,47,.1);--glass:rgba(16,21,47,.05)}
+.still .device{position:fixed;left:0;top:0;width:390px;height:844px}
+:focus-visible{outline:2px solid #D33C8E;outline-offset:2px;border-radius:12px}
+
+/* app chrome: the in-app browser bar */
+.bar{position:relative;flex:none;display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 16px 12px;background:var(--bar);border-bottom:1px solid var(--edge)}
+.ib{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--glass);box-shadow:inset 0 0 0 1px var(--edge);transition:transform .2s}
+.ib:active{transform:scale(.92)}
+.ib svg{width:20px;height:20px;fill:none;stroke:var(--tx);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ti{flex:1;min-width:0;text-align:center}
+.ti b{display:block;font-size:16px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ti small{display:inline-flex;align-items:center;gap:5px;margin-top:2px;font-size:12.5px;font-weight:600;color:var(--tx2)}
+.ti small svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.load{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,#FF3B57,#D33C8E,#A08FFF);animation:load 1.1s cubic-bezier(.3,.7,.3,1) .1s forwards}
+@keyframes load{70%{width:88%;opacity:1}100%{width:100%;opacity:0}}
+
+/* the website itself: a neutral page, independent of the app theme */
+.web{flex:1;overflow-y:auto;background:var(--web);color:var(--webtx);scrollbar-width:none}
+.web::-webkit-scrollbar{display:none}
+.wnav{display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--card);border-bottom:1px solid #EBECF2}
+.wlogo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;background:var(--pc)}
+.wlogo svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wnav b{font-size:15px;font-weight:800;flex:1}
+.wnav i{width:22px;height:2px;border-radius:2px;background:var(--webtx);box-shadow:0 -6px 0 var(--webtx),0 6px 0 var(--webtx);margin-right:2px}
+.hero{margin:18px;border-radius:20px;padding:26px 22px;color:#fff;background:linear-gradient(140deg,var(--pc),var(--pc2));position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero small{font-size:12px;font-weight:700;opacity:.85}
+.hero h1{margin-top:8px;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.12;max-width:15ch}
+.hero .sk{height:9px;border-radius:5px;background:rgba(255,255,255,.35);margin-top:12px}
+.hero .cta{display:inline-block;margin-top:18px;padding:11px 18px;border-radius:999px;background:#fff;color:var(--webtx);font-size:13.5px;font-weight:800}
+.blk{margin:0 18px 14px;padding:16px;border-radius:16px;background:var(--card);display:flex;gap:14px;align-items:center}
+.blk .im{flex:none;width:56px;height:56px;border-radius:12px;background:var(--sk)}
+.blk .ln{flex:1}
+.sk{height:10px;border-radius:5px;background:var(--sk)}
+.sk+.sk{margin-top:8px}
+.note{margin:22px 18px 30px;padding:16px;border-radius:16px;border:1.5px dashed #C9CBD8;text-align:center;color:var(--webtx2);font-size:13.5px;font-weight:600;line-height:1.45}
+.note b{display:block;color:var(--webtx);font-size:14.5px;margin-bottom:4px}
+.toast{position:absolute;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;padding:11px 16px;border-radius:999px;background:#10152F;color:#fff;font-size:13.5px;font-weight:700;white-space:nowrap;transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.load{animation:none;width:0}}
+</style>
+</head>
+<body>
+<main class="device" id="app">
+  <header class="bar">
+    <button class="ib" id="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+    <div class="ti"><b id="nm">Partner website</b><small><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="dm">Link to be added</span></small></div>
+    <button class="ib" id="ext" aria-label="Open in browser"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button>
+    <span class="load" aria-hidden="true"></span>
+  </header>
+  <div class="web" aria-label="Partner website placeholder">
+    <div class="wnav"><span class="wlogo" id="lg"></span><b id="wn">Partner</b><i aria-hidden="true"></i></div>
+    <section class="hero"><small id="hk">Waqaf An-Nur partner</small><h1 id="hh">Partner website</h1><div class="sk" style="width:82%"></div><div class="sk" style="width:60%"></div><span class="cta" id="hc">Get started</span></section>
+    <div class="blk"><span class="im"></span><div class="ln"><div class="sk" style="width:70%"></div><div class="sk" style="width:92%"></div><div class="sk" style="width:45%"></div></div></div>
+    <div class="blk"><span class="im"></span><div class="ln"><div class="sk" style="width:58%"></div><div class="sk" style="width:86%"></div><div class="sk" style="width:38%"></div></div></div>
+    <div class="blk"><span class="im"></span><div class="ln"><div class="sk" style="width:64%"></div><div class="sk" style="width:80%"></div><div class="sk" style="width:50%"></div></div></div>
+    <p class="note"><b>Placeholder</b><span id="nt">The partner website opens here inside Tawfir once the link is ready.</span></p>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</main>
+<script>
+const Q=new URLSearchParams(location.search),app=document.getElementById('app');
+if(Q.has('still'))document.documentElement.classList.add('still');
+(function(){let m=null;try{m=localStorage.getItem('wan-mode')}catch(e){}
+  if(m!=='light'&&m!=='dark')m=(Q.get('mode')==='light'||Q.get('mode')==='dark')?Q.get('mode'):(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+  app.dataset.mode=m})();
+const S={
+  gold:{n:'An-Nur Gold',k:'Save in gold',h:'Shariah-compliant gold savings',c:'Open an account',pc:'#C99A2E',pc2:'#8A6414',ic:'<path d="M3 19h18l-2.2-5H5.2zM6.5 14l1.6-4h7.8l1.6 4M9 10l.8-3h4.4l.8 3"/>'},
+  larkin:{n:'Larkin Tickets',k:'Bus from Larkin Sentral',h:'Book your bus ticket from Larkin Sentral',c:'Search trips',pc:'#4F6BE0',pc2:'#2B3F99',ic:'<rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v3M16 18v3M8 14.5h.01M16 14.5h.01"/>'},
+  klinik:{n:'Klinik Waqaf',k:'Book, queue, MC',h:'Book a visit at Klinik Waqaf An-Nur',c:'Book a visit',pc:'#E0475E',pc2:'#9E2338',ic:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>'},
+  properties:{n:'Waqaf Properties',k:'Rent a space',h:'Rent homes, shops and halls on waqaf land',c:'Browse spaces',pc:'#1FA57E',pc2:'#11684F',ic:'<path d="M4 21V8l8-5 8 5v13M4 21h16M9 21v-5h6v5"/>'}};
+const p=S[Q.get('s')]||S.gold,$=id=>document.getElementById(id);
+document.title='Tawfir · '+p.n;
+$('nm').textContent=p.n;$('wn').textContent=p.n;$('hk').textContent=p.k;$('hh').textContent=p.h;$('hc').textContent=p.c;
+$('lg').innerHTML='<svg viewBox="0 0 24 24">'+p.ic+'</svg>';
+app.style.setProperty('--pc',p.pc);app.style.setProperty('--pc2',p.pc2);
+$('nt').textContent='The '+p.n+' website opens here inside Tawfir once the link is ready.';
+let tt=0;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)};
+$('ext').onclick=()=>toast('Opens in your browser once the link is added');
+$('back').onclick=()=>{let same=false;try{same=document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(same&&history.length>1)history.back();else location.href='features.html'};
+</script>
+<script src="phase1.js"></script>
+</body>
+</html>
