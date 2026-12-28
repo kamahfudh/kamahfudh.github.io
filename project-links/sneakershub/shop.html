@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop Sneakers — SneakersHub</title>
+<meta name="description" content="Shop authentic Nike, Jordan and Adidas sneakers at SneakersHub.">
+<meta name="theme-color" content="#7bafd4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Big+Shoulders+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="shop">
+<main id="main">
+  <section class="page-head mat-paint">
+    <svg class="court-lines" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="draw" style="--len:1400" d="M1440 40 H1300 A 360 360 0 0 0 1300 480 H1440"/>
+      <path class="draw" style="--len:800;--d:.2s" d="M1440 170 H1120 V350 H1440"/>
+      <circle class="draw" style="--len:800;--d:.3s" cx="1120" cy="260" r="110"/>
+    </svg>
+    <div class="wrap" style="position:relative">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Shop</span></nav>
+      <p class="kicker">The full roster</p>
+      <h1 class="display" style="color:var(--navy)">The Shop</h1>
+      <p class="lede">Every pair on our floor right now. Free shipping on all of them.</p>
+    </div>
+  </section>
+  <section class="section mat-maple" style="padding-top:56px" aria-label="Products">
+    <div class="wrap">
+      <div class="filters">
+        <div class="chips" role="group" aria-label="Filter by brand">
+          <button class="chip" data-brand="All" aria-pressed="true">All</button>
+          <button class="chip" data-brand="Jordan" aria-pressed="false">Jordan</button>
+          <button class="chip" data-brand="Nike" aria-pressed="false">Nike</button>
+          <button class="chip" data-brand="Adidas" aria-pressed="false">Adidas</button>
+          <button class="chip" data-brand="Offers" aria-pressed="false">Hot Offers</button>
+        </div>
+        <label class="sort">Sort
+          <select data-sort><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+        </label>
+      </div>
+      <p class="result-count" data-count aria-live="polite"></p>
+      <div class="roster" data-grid></div>
+    </div>
+  </section>
+  <section class="section tipoff mat-ink" aria-labelledby="soon-title">
+    <div class="tipoff-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="kicker" style="color:var(--led)">Tip-off · 28 April</p>
+      <h2 class="h-section" id="soon-title">Coming Soon</h2>
+      <div class="drops" data-drops></div>
+    </div>
+  </section>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>

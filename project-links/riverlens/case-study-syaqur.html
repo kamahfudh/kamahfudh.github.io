@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syaqur - Case Study - RiverLens</title>
+<meta name="description" content="How RiverLens built Syaqur, an editorial Islamic bookstore with a full storefront, customer account and an operations console for orders, marketplace sync, catalogue and packing inventory.">
+<script>(function(){try{var t=localStorage.getItem('rl-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="styles.css?v=40">
+<style>
+/* Scoped to this page only: colors read directly from syaqur.com's own stylesheet
+   (--c-primary/--c-secondary/--c-paper/--c-ink/--c-line) - not RiverLens's indigo/mint, and not
+   used anywhere else on this site. The real site has no dark mode, so this page's dark canvas
+   stays the sitewide v2 treatment, but the light theme uses Syaqur's exact paper/ink neutrals -
+   the secondary blue (brighter, better contrast on a dark canvas) is used as the primary accent
+   here; the deep navy primary shows up directly in a couple of brand-authentic spots instead. */
+:root, :root[data-theme="dark"] {
+  --bg: #0B1220 !important;
+  --bg-alt: #101A2C !important;
+  --surface: #131F33 !important;
+  --text: #F1F5F9 !important;
+  --text-rgb: 241,245,249 !important;
+  --text-body: #CBD5E1 !important;
+  --muted: rgba(241,245,249,0.64) !important;
+  --muted-2: rgba(241,245,249,0.5) !important;
+  --muted-3: rgba(241,245,249,0.38) !important;
+  --border: rgba(241,245,249,0.12) !important;
+  --border-2: rgba(241,245,249,0.18) !important;
+  --accent: #4DB9EA !important;
+  --accent-rgb: 77,185,234 !important;
+  --accent-2: #19A974 !important;
+  --accent-2-rgb: 25,169,116 !important;
+  --deep: #0F172A !important;
+  --shadow: 0 24px 60px -28px rgba(0,0,0,0.55) !important;
+}
+:root[data-theme="light"] {
+  --bg: #F7F6F2 !important;
+  --bg-alt: #EFEDE5 !important;
+  --surface: #FFFFFF !important;
+  --text: #16203A !important;
+  --text-rgb: 22,32,58 !important;
+  --text-body: #3A4256 !important;
+  --muted: rgba(22,32,58,0.58) !important;
+  --muted-2: rgba(22,32,58,0.45) !important;
+  --muted-3: rgba(22,32,58,0.33) !important;
+  --border: rgba(22,32,58,0.11) !important;
+  --border-2: rgba(22,32,58,0.16) !important;
+  --deep: #16203A !important;
+  --shadow: 0 24px 60px -32px rgba(22,32,58,0.22) !important;
+}
+
+/* Syaqur feature widgets: theme-aware mockup cards mirroring the real storefront, account and admin UI */
+.sy-card { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--border-2); border-radius: 22px; padding: 22px; box-shadow: var(--shadow); }
+.sy-card-alt { width: 100%; max-width: 420px; background: var(--bg-alt); border: 1px solid var(--border-2); border-radius: 22px; padding: 22px; box-shadow: var(--shadow); }
+.sy-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 700; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border-2); color: var(--text); background: var(--surface); }
+.sy-pill.accent { border-color: rgba(var(--accent-2-rgb),0.35); color: var(--accent-2); background: rgba(var(--accent-2-rgb),0.1); }
+.sy-pill.warn { border-color: rgba(245,166,35,0.4); color: #F5A623; background: rgba(245,166,35,0.12); }
+.sy-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--border); }
+.sy-row:first-child { border-top: none; padding-top: 0; }
+
+/* Shared moving/animated touches reused across every widget below */
+.sy-bar-fill { display: block; transform-origin: left center; transform: scaleX(0); transition: transform 900ms var(--ease-out); }
+.reveal.in .sy-bar-fill { transform: scaleX(1); }
+.sy-cursor { display: inline-block; width: 6px; height: 0.95em; background: var(--accent); vertical-align: text-bottom; margin-left: 2px; animation: sy-blink 1s steps(1) infinite; }
+@keyframes sy-blink { 50% { opacity: 0; } }
+.sy-shimmer { position: relative; overflow: hidden; }
+.sy-shimmer::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%); animation: sy-shine 2.4s ease-in-out infinite; }
+@keyframes sy-shine { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+.sy-heart { display: inline-flex; animation: sy-heartbeat 1.6s ease-in-out infinite; transform-origin: center; }
+@keyframes sy-heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+@media (prefers-reduced-motion: reduce) {
+  .sy-cursor, .sy-shimmer::after, .sy-heart { animation: none !important; }
+  .sy-bar-fill { transition: none; transform: scaleX(1); }
+}
+
+/* Hero "account snapshot" widget, fills the space beside the hero copy */
+.sy-hero-widget { width: 320px; max-width: 100%; flex-shrink: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 22px; box-shadow: var(--shadow); }
+.sy-hero-divider { height: 1px; background: var(--border); margin: 16px 0 14px; }
+@media (max-width: 720px) { .sy-hero-widget { width: 100%; } }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo"><img src="images/logo.svg" alt="RiverLens"></a>
+  <div class="nav-links">
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" href="services.html">Services</a>
+    <a class="nav-link" aria-current="page" href="works.html">Works</a>
+    <a class="nav-link" href="about.html">About</a>
+    <a class="nav-link" href="contact.html">Contact</a>
+    <a class="btn btn-primary nav-cta" href="contact.html">Start a project</a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-inner">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="works.html">Works</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a class="btn btn-primary" href="contact.html">Start a project</a>
+    <button class="theme-toggle" id="themeToggleMobile" aria-label="Toggle dark mode">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="wrap" style="padding-top:28px;">
+  <a class="crumb-link" href="works.html">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+    All work
+  </a>
+</div>
+
+<header class="hero wrap grid-texture" style="padding-top:0;">
+  <div class="cs-hero">
+    <div class="cs-hero-text">
+      <span class="eyebrow hero-eyebrow hero-in" style="animation-delay:0ms;">Case study - Islamic bookstore · E-commerce &amp; operations platform</span>
+      <h1 style="margin-top:20px;">
+        <span class="hero-in" style="display:inline-block; background:#fff; border-radius:18px; padding:14px 20px; box-shadow:var(--shadow); animation-delay:0.6s;">
+          <img src="images/syaqur-logo.svg" alt="Syaqur" style="width:clamp(150px, 20vw, 220px); height:auto; display:block;">
+        </span>
+      </h1>
+      <div class="cs-hero-tagline hero-in" style="animation-delay:0.9s;">Sahabat Buku Anda &middot; Malaysia's editorial bookstore.</div>
+      <p class="sub hero-in" style="animation-delay:200ms;">Syaqur is an editorial Islamic bookstore curating original titles across faith, fiction, business and children's reading. RiverLens designed and built the storefront, customer account, and the full operations console the team runs the business from - orders, marketplace sync, catalogue and packing inventory.</p>
+    </div>
+    <div class="sy-hero-widget hero-in" style="animation-delay:150ms;">
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
+        <div style="text-align:center;"><div style="font-size:17px; font-weight:800; color:var(--text);">11</div><div style="font-size:9px; color:var(--muted); margin-top:2px;">Orders</div></div>
+        <div style="text-align:center;"><div style="font-size:17px; font-weight:800; color:var(--text);">1</div><div style="font-size:9px; color:var(--muted); margin-top:2px;">Wishlist</div></div>
+        <div style="text-align:center;"><div style="font-size:17px; font-weight:800; color:var(--accent-2);">546</div><div style="font-size:9px; color:var(--muted); margin-top:2px;">Points</div></div>
+      </div>
+      <div class="sy-hero-divider"></div>
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <span><span style="font-size:12px; font-weight:700; color:var(--text); display:block;">SYQ-260727-9581F</span><span style="font-size:10px; color:var(--muted);">26 Jul 2026</span></span>
+        <span style="text-align:right;"><span style="font-size:13px; font-weight:800; color:var(--text); display:block;">RM47.90</span><span class="sy-pill accent" style="padding:2px 9px; margin-top:3px;"><span class="ping-dot" style="background:var(--accent-2);"></span>Paid</span></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="meta-grid reveal">
+      <div class="meta-item">
+        <div class="meta-label">Project type</div>
+        <div class="meta-value">Islamic Bookstore E-commerce Platform</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Client</div>
+        <div class="meta-value">Syaqur</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Website</div>
+        <a class="meta-value link" href="https://syaqur.com" target="_blank" rel="noopener noreferrer">
+          syaqur.com
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+        </a>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Platform</div>
+        <div class="meta-value">Web · Storefront, Account &amp; Admin</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Status</div>
+        <div class="meta-status"><span class="ping-dot"></span><span class="meta-value" style="margin-top:0;">Live</span></div>
+      </div>
+    </div>
+
+    <div class="banner-panel reveal">
+      <div>
+        <span class="eyebrow" style="color:var(--accent-2);">Get started</span>
+        <h3>Shop at syaqur.com.</h3>
+      </div>
+      <div class="badge-row">
+        <a class="store-badge" href="https://syaqur.com" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span class="sb-label"><span class="sb-sub">Browse the shop at</span><span class="sb-main">syaqur.com</span></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" style="color:var(--accent);">For readers</span>
+      <h2 style="margin-top:14px;">A bookstore that remembers you.</h2>
+      <p>Every order earns points automatically, wishlists carry over between visits, and the account area keeps addresses and history in one place.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="feature-group reveal" style="border-top:none; margin-top:0; padding-top:0;">
+      <div class="feature-group-head">
+        <span class="feature-index" style="color:var(--accent);">01</span>
+        <div>
+          <h3>Every order, wishlist and reward point in one place</h3>
+          <p>The account dashboard rolls up total orders, wishlist count and reward points, then surfaces recent orders with their status at a glance.</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-phone-col">
+          <div class="feature-phone-wrap" style="padding:36px 20px;">
+            <div class="phone-fade-in" style="width:100%;">
+              <div class="sy-card">
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px;">
+                  <div class="sy-card-alt" style="max-width:none; padding:12px; text-align:center;"><div style="font-size:18px; font-weight:800; color:var(--text);">11</div><div style="font-size:9.5px; color:var(--muted); margin-top:2px;">Orders</div></div>
+                  <div class="sy-card-alt" style="max-width:none; padding:12px; text-align:center;"><div style="font-size:18px; font-weight:800; color:var(--text);">1</div><div style="font-size:9.5px; color:var(--muted); margin-top:2px;">Wishlist</div></div>
+                  <div class="sy-card-alt" style="max-width:none; padding:12px; text-align:center;"><div style="font-size:18px; font-weight:800; color:var(--accent-2);">546</div><div style="font-size:9.5px; color:var(--muted); margin-top:2px;">Points</div></div>
+                </div>
+                <div class="sy-pill" style="margin-top:14px;">Recent orders</div>
+                <div style="display:flex; flex-direction:column; margin-top:8px;">
+                  <div class="sy-row"><span><span style="font-size:11.5px; font-weight:700; color:var(--text); display:block;">SYQ-260727-9581F</span><span style="font-size:9.5px; color:var(--muted);">26 Jul 2026</span></span><span style="text-align:right;"><span style="font-size:12px; font-weight:800; color:var(--text); display:block;">RM47.90</span><span class="sy-pill accent" style="padding:2px 8px; margin-top:2px;">Paid</span></span></div>
+                  <div class="sy-row"><span><span style="font-size:11.5px; font-weight:700; color:var(--text); display:block;">SYQ-260726-5C85D</span><span style="font-size:9.5px; color:var(--muted);">25 Jul 2026</span></span><span style="text-align:right;"><span style="font-size:12px; font-weight:800; color:var(--text); display:block;">RM62.00</span><span class="sy-pill warn" style="padding:2px 8px; margin-top:2px;"><span class="ping-dot" style="background:#F5A623;"></span>Pending</span></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list-col" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; align-content:start;">
+          <div class="info-tile">
+            <div class="b-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="8.5" y="14" width="7" height="7" rx="1.5"/></svg></div>
+            <h3>One dashboard, every order</h3>
+            <p>Orders, wishlist and points, summarised the moment you sign in.</p>
+          </div>
+          <div class="info-tile">
+            <div class="b-icon" style="background:rgba(var(--accent-2-rgb),0.15); color:var(--accent-2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+            <h3>Live order status</h3>
+            <p>Pending, paid, shipped - every order's real status, always current.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Wishlist saved for later</h3>
+            <p>Saved titles stay tied to the account across sessions and devices.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Points earned automatically</h3>
+            <p>No code to enter - reward points land the moment an order is paid.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-group reverse reveal">
+      <div class="feature-group-head">
+        <span class="feature-index" style="color:var(--accent-2);">02</span>
+        <div>
+          <h3>Every ringgit spent earns points</h3>
+          <p>Reward points accrue automatically on every paid order and show their approximate cash value, with a full history of what earned what.</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-phone-col">
+          <div class="feature-phone-wrap" style="padding:36px 20px;">
+            <div class="phone-fade-in" style="width:100%;">
+              <div class="sy-card">
+                <div class="sy-shimmer" style="border-radius:16px; padding:18px; background:linear-gradient(135deg,#213A85,#19A974); color:#fff;">
+                  <div style="font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; opacity:0.85;">Your balance</div>
+                  <div style="font-size:26px; font-weight:800; margin-top:6px;">546 pts</div>
+                  <div style="font-size:11px; opacity:0.85; margin-top:2px;">&asymp; RM5.46 in rewards</div>
+                </div>
+                <div class="sy-pill" style="margin-top:14px;">History</div>
+                <div style="display:flex; flex-direction:column; margin-top:8px;">
+                  <div class="sy-row"><span style="font-size:11px; color:var(--muted);">Order SYQ-260727-9581F</span><span style="font-size:12px; font-weight:800; color:var(--accent-2);">+47</span></div>
+                  <div class="sy-row"><span style="font-size:11px; color:var(--muted);">Order SYQ-260727-179E7</span><span style="font-size:12px; font-weight:800; color:var(--accent-2);">+62</span></div>
+                  <div class="sy-row"><span style="font-size:11px; color:var(--muted);">Order SYQ-260726-04AE6</span><span style="font-size:12px; font-weight:800; color:var(--accent-2);">+62</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list-col" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; align-content:start;">
+          <div class="info-tile">
+            <div class="b-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            <h3>Earns on every paid order</h3>
+            <p>Roughly a point per ringgit, credited without any extra step.</p>
+          </div>
+          <div class="info-tile">
+            <div class="b-icon" style="background:rgba(var(--accent-2-rgb),0.15); color:var(--accent-2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg></div>
+            <h3>Cash value shown instantly</h3>
+            <p>The balance always shows what it's actually worth in ringgit.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Full earning history</h3>
+            <p>Every order that contributed points stays on the record.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Redeemable on future orders</h3>
+            <p>Points bank up and apply straight to a later purchase.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-group reveal">
+      <div class="feature-group-head">
+        <span class="feature-index" style="color:var(--accent);">03</span>
+        <div>
+          <h3>Save it now, buy it later</h3>
+          <p>Wishlisted titles stay saved to the account and show live stock status, so a book never gets lost in a closed tab.</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-phone-col">
+          <div class="feature-phone-wrap" style="padding:36px 20px;">
+            <div class="phone-fade-in" style="width:100%;">
+              <div class="sy-card">
+                <div style="font-size:13px; font-weight:800; color:var(--text);">My Wishlist</div>
+                <div style="display:flex; gap:14px; margin-top:12px;">
+                  <div style="width:110px; height:150px; border-radius:12px; background:linear-gradient(160deg,#213A85,#102569); position:relative; flex-shrink:0; overflow:hidden;">
+                    <span class="sy-heart" style="position:absolute; top:8px; right:8px; width:20px; height:20px; border-radius:50%; background:rgba(255,255,255,0.18); display:flex; align-items:center; justify-content:center;"><svg width="11" height="11" viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-6.7-4.3-9.3-8.1C.8 9.7 1.6 6 4.7 4.6c2.2-1 4.6-.2 5.9 1.6l1.4 1.9 1.4-1.9c1.3-1.8 3.7-2.6 5.9-1.6 3.1 1.4 3.9 5.1 2 8.3C18.7 16.7 12 21 12 21z"/></svg></span>
+                    <div style="position:absolute; bottom:10px; left:10px; right:10px; color:#fff;"><div style="font-size:10.5px; font-weight:800;">TADABBUR 30</div><div style="font-size:8px; opacity:0.75; margin-top:2px;">Aiman Banna</div></div>
+                  </div>
+                  <div style="flex:1;">
+                    <span class="sy-pill accent">In Stock</span>
+                    <div style="font-size:12.5px; font-weight:800; color:var(--text); margin-top:10px;">TADABBUR 30</div>
+                    <div style="font-size:10px; color:var(--muted); margin-top:2px;">Aiman Banna</div>
+                    <div style="font-size:15px; font-weight:800; color:var(--text); margin-top:10px;">RM129.00</div>
+                    <div style="text-align:center; margin-top:10px; background:var(--accent); color:#fff; font-size:10.5px; font-weight:800; padding:9px; border-radius:10px;">Add to cart</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list-col" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; align-content:start;">
+          <div class="info-tile">
+            <div class="b-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+            <h3>Saved across sessions</h3>
+            <p>A wishlisted title stays put whether you're on phone or desktop.</p>
+          </div>
+          <div class="info-tile">
+            <div class="b-icon" style="background:rgba(var(--accent-2-rgb),0.15); color:var(--accent-2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/></svg></div>
+            <h3>Live stock status</h3>
+            <p>In Stock or sold out - the wishlist always shows the truth.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">One tap back to cart</h3>
+            <p>No searching required to pick up where you left off.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">A running badge count</h3>
+            <p>The wishlist icon always shows how many titles are saved.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-group reverse reveal">
+      <div class="feature-group-head">
+        <span class="feature-index" style="color:var(--accent-2);">04</span>
+        <div>
+          <h3>Addresses and details, kept tidy</h3>
+          <p>A default delivery address speeds up every checkout, and profile details stay editable without contacting support.</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-phone-col">
+          <div class="feature-phone-wrap" style="padding:36px 20px;">
+            <div class="phone-fade-in" style="width:100%;">
+              <div class="sy-card">
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                  <span style="font-size:13px; font-weight:800; color:var(--text);">My Addresses</span>
+                  <span class="sy-pill accent"><span class="ping-dot" style="background:var(--accent-2);"></span>Default</span>
+                </div>
+                <div class="sy-card-alt" style="max-width:none; margin-top:12px; padding:14px;">
+                  <div style="font-size:12px; font-weight:800; color:var(--text);">Nur Hidayah Rahman</div>
+                  <p style="font-size:10.5px; color:var(--muted); margin-top:4px; line-height:1.6;">12-3A Jalan Meranti, Bandar Sunway<br>46150 Petaling Jaya, Selangor</p>
+                </div>
+                <div class="sy-pill" style="margin-top:14px;">Profile</div>
+                <div style="display:flex; flex-direction:column; gap:9px; margin-top:8px;">
+                  <div style="border:1px solid var(--border-2); border-radius:10px; padding:9px 12px; font-size:10.5px; color:var(--muted);">reader@syaqur.com</div>
+                  <div style="border:1px solid var(--border-2); border-radius:10px; padding:9px 12px; font-size:10.5px; color:var(--muted); display:flex; align-items:center; justify-content:space-between;">Subscribed to newsletter<span style="width:14px; height:14px; border-radius:4px; background:var(--accent-2); display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list-col" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; align-content:start;">
+          <div class="info-tile">
+            <div class="b-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5z"/><path d="M9.5 12l2 2 3.5-3.5"/></svg></div>
+            <h3>One-tap default address</h3>
+            <p>Checkout starts pre-filled, with a clearly marked default.</p>
+          </div>
+          <div class="info-tile">
+            <div class="b-icon" style="background:rgba(var(--accent-2-rgb),0.15); color:var(--accent-2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg></div>
+            <h3>Multiple saved addresses</h3>
+            <p>Home, office or a gift address, all kept on file.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Editable profile &amp; password</h3>
+            <p>Name, phone and password, changed without a support ticket.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Newsletter opt-in control</h3>
+            <p>A simple toggle keeps marketing consent explicit and honest.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" style="color:var(--accent-2);">For the Syaqur team</span>
+      <h2 style="margin-top:14px;">Run the whole store from one console.</h2>
+      <p>Beyond the storefront, an operations console handles orders, marketplace sales, the full catalogue and packing inventory - everything the team needs to run the business.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="feature-group reveal" style="border-top:none; margin-top:0; padding-top:0;">
+      <div class="feature-group-head">
+        <span class="feature-index" style="color:var(--accent);">01</span>
+        <div>
+          <h3>Revenue, orders and stock, at a glance</h3>
+          <p>The admin dashboard rolls up paid revenue, total and pending orders, product count and customers, with recent orders and low-stock alerts underneath.</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-phone-col">
+          <div class="feature-phone-wrap" style="padding:36px 20px;">
+            <div class="phone-fade-in" style="width:100%;">
+              <div class="sy-card">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                  <div class="sy-card-alt" style="max-width:none; padding:12px;"><div style="font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted-2);">Revenue (paid)</div><div style="font-size:18px; font-weight:800; color:var(--accent-2); margin-top:3px;">RM680.90</div></div>
+                  <div class="sy-card-alt" style="max-width:none; padding:12px;"><div style="font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted-2);">Pending orders</div><div style="font-size:18px; font-weight:800; color:var(--text); margin-top:3px;">8</div></div>
+                </div>
+                <div class="sy-pill" style="margin-top:14px;">Recent orders</div>
+                <div style="display:flex; flex-direction:column; margin-top:8px;">
+                  <div class="sy-row"><span style="font-size:11px; color:var(--muted);">SYQ-260727-F1AB0</span><span class="sy-pill warn" style="padding:2px 8px;"><span class="ping-dot" style="background:#F5A623;"></span>Pending</span></div>
+                  <div class="sy-row"><span style="font-size:11px; color:var(--muted);">SYQ-260727-9581F</span><span class="sy-pill accent" style="padding:2px 8px;">Paid</span></div>
+                </div>
+                <div class="sy-card-alt" style="max-width:none; margin-top:12px; padding:12px; display:flex; align-items:center; gap:10px;">
+                  <span style="width:26px; height:26px; border-radius:8px; background:rgba(var(--accent-2-rgb),0.15); color:var(--accent-2); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/></svg></span>
+                  <span style="font-size:10.5px; color:var(--muted);">All products well stocked</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list-col" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; align-content:start;">
+          <div class="info-tile">
+            <div class="b-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
+            <h3>Revenue &amp; order counts, live</h3>
+            <p>Paid revenue, total orders and pending orders, always current.</p>
+          </div>
+          <div class="info-tile">
+            <div class="b-icon" style="background:rgba(var(--accent-2-rgb),0.15); color:var(--accent-2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+            <h3>Recent orders surfaced instantly</h3>
+            <p>No need to open Orders just to see what came in today.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Low-stock alerts</h3>
+            <p>Titles running low surface here before they sell out entirely.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">One screen for the whole shop</h3>
+            <p>Products, customers and unread messages, all on the home screen.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-group reverse reveal">
+      <div class="feature-group-head">
+        <span class="feature-index" style="color:var(--accent-2);">02</span>
+        <div>
+          <h3>Orders from every channel, one queue</h3>
+          <p>Storefront orders sit alongside TikTok Shop and Shopee sales recorded manually until those APIs are approved - stock still comes down immediately, and buyers never get a duplicate email.</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-phone-col">
+          <div class="feature-phone-wrap" style="padding:36px 20px;">
+            <div class="phone-fade-in" style="width:100%;">
+              <div class="sy-card">
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <span class="sy-pill accent" style="padding:4px 10px;">All</span>
+                  <span class="sy-pill" style="padding:4px 10px;">Pending</span>
+                  <span class="sy-pill" style="padding:4px 10px;">Paid</span>
+                  <span class="sy-pill" style="padding:4px 10px;">Shipped</span>
+                </div>
+                <div style="display:flex; flex-direction:column; margin-top:12px;">
+                  <div class="sy-row"><span><span style="font-size:11px; font-weight:700; color:var(--text); display:block;">SYQ-260727-F1AB0 <span class="sy-pill" style="padding:1px 6px; font-size:8.5px; margin-left:4px;">LP</span></span><span style="font-size:9.5px; color:var(--muted);">aisyah.reads@gmail.com</span></span><span class="sy-pill warn" style="padding:2px 8px;"><span class="ping-dot" style="background:#F5A623;"></span>Pending</span></div>
+                  <div class="sy-row"><span><span style="font-size:11px; font-weight:700; color:var(--text); display:block;">SYQ-260726-BB0C6</span><span style="font-size:9.5px; color:var(--muted);">farah.iman88@gmail.com</span></span><span class="sy-pill accent" style="padding:2px 8px;">Paid</span></div>
+                </div>
+                <div class="sy-card-alt" style="max-width:none; margin-top:14px; padding:12px;">
+                  <div style="font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted-2);">Record a marketplace order</div>
+                  <p style="font-size:10.5px; color:var(--muted); margin-top:5px; line-height:1.5;">Marks the order paid, deducts book stock immediately, no email goes to the buyer<span class="sy-cursor"></span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list-col" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; align-content:start;">
+          <div class="info-tile">
+            <div class="b-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M16 3H8L5 7h14z"/></svg></div>
+            <h3>One queue, every channel</h3>
+            <p>Storefront, TikTok Shop and Shopee orders all land in Orders.</p>
+          </div>
+          <div class="info-tile">
+            <div class="b-icon" style="background:rgba(var(--accent-2-rgb),0.15); color:var(--accent-2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div>
+            <h3>Manual entry until APIs connect</h3>
+            <p>A stopgap that keeps stock and reporting accurate today.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Stock deducts either way</h3>
+            <p>Marketplace sales bring inventory down exactly like a storefront order.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Duplicate-safe by design</h3>
+            <p>The same marketplace order ID can't be recorded a second time.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-group reveal">
+      <div class="feature-group-head">
+        <span class="feature-index" style="color:var(--accent);">03</span>
+        <div>
+          <h3>The full catalogue, organised centrally</h3>
+          <p>Products, categories, authors, publishers, collections and bundles are all managed from one place, each tracked with live stock.</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-phone-col">
+          <div class="feature-phone-wrap" style="padding:36px 20px;">
+            <div class="phone-fade-in" style="width:100%;">
+              <div class="sy-card">
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                  <span style="font-size:13px; font-weight:800; color:var(--text);">Products</span>
+                  <span class="sy-pill">7 products</span>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:11px; margin-top:12px;">
+                  <div style="display:flex; align-items:center; gap:10px;"><span style="font-size:10.5px; color:var(--text); font-weight:700; width:96px; flex-shrink:0;">TADABBUR 30</span><div style="flex:1; height:6px; border-radius:4px; background:var(--border-2); overflow:hidden;"><span class="sy-bar-fill" style="width:92%; height:100%; background:var(--accent-2);"></span></div><span style="font-size:10.5px; font-weight:800; color:var(--text); width:46px; text-align:right;">RM129</span></div>
+                  <div style="display:flex; align-items:center; gap:10px;"><span style="font-size:10.5px; color:var(--text); font-weight:700; width:96px; flex-shrink:0;">Soleh</span><div style="flex:1; height:6px; border-radius:4px; background:var(--border-2); overflow:hidden;"><span class="sy-bar-fill" style="width:60%; height:100%; background:var(--accent-2); transition-delay:80ms;"></span></div><span style="font-size:10.5px; font-weight:800; color:var(--text); width:46px; text-align:right;">RM60</span></div>
+                  <div style="display:flex; align-items:center; gap:10px;"><span style="font-size:10.5px; color:var(--text); font-weight:700; width:96px; flex-shrink:0;">Dajjal &amp; al-Kahfi</span><div style="flex:1; height:6px; border-radius:4px; background:var(--border-2); overflow:hidden;"><span class="sy-bar-fill" style="width:75%; height:100%; background:var(--accent-2); transition-delay:160ms;"></span></div><span style="font-size:10.5px; font-weight:800; color:var(--text); width:46px; text-align:right;">RM35</span></div>
+                </div>
+                <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;">
+                  <span class="sy-pill" style="padding:4px 10px;">6 categories</span>
+                  <span class="sy-pill" style="padding:4px 10px;">3 authors</span>
+                  <span class="sy-pill" style="padding:4px 10px;">2 publishers</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list-col" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; align-content:start;">
+          <div class="info-tile">
+            <div class="b-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+            <h3>Products &amp; stock together</h3>
+            <p>Price, stock and active status, edited from a single table.</p>
+          </div>
+          <div class="info-tile">
+            <div class="b-icon" style="background:rgba(var(--accent-2-rgb),0.15); color:var(--accent-2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+            <h3>Authors &amp; publishers linked</h3>
+            <p>Every title ties back to its author and publisher record.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Collections curate the shop</h3>
+            <p>Drag-to-reorder shelves like "Books for Ramadan" or "Editor's Picks".</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Bundles sell titles together</h3>
+            <p>Multi-book sets like the Young Reader Starter Set, priced as one.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-group reverse reveal">
+      <div class="feature-group-head">
+        <span class="feature-index" style="color:var(--accent-2);">04</span>
+        <div>
+          <h3>Packing materials, costed down to the parcel</h3>
+          <p>Every poly mailer, thank-you card and sheet of bubble wrap is tracked as inventory, and packing recipes calculate the exact material cost of shipping each order.</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-phone-col">
+          <div class="feature-phone-wrap" style="padding:36px 20px;">
+            <div class="phone-fade-in" style="width:100%;">
+              <div class="sy-card">
+                <div style="font-size:13px; font-weight:800; color:var(--text);">Packing BOMs</div>
+                <div style="display:flex; flex-direction:column; margin-top:10px;">
+                  <div class="sy-row"><span><span style="font-size:11.5px; font-weight:700; color:var(--text); display:block;">Single book parcel</span><span style="font-size:9.5px; color:var(--muted);">4 materials</span></span><span style="font-size:12px; font-weight:800; color:var(--text);">RM1.13</span></div>
+                  <div class="sy-row"><span><span style="font-size:11.5px; font-weight:700; color:var(--text); display:block;">Kombo parcel</span><span style="font-size:9.5px; color:var(--muted);">5 materials</span></span><span style="font-size:12px; font-weight:800; color:var(--text);">RM2.34</span></div>
+                </div>
+                <div class="sy-pill" style="margin-top:14px;">Material stock</div>
+                <div style="display:flex; flex-direction:column; gap:9px; margin-top:8px;">
+                  <div style="display:flex; align-items:center; gap:10px;"><span style="font-size:10.5px; color:var(--muted); width:88px; flex-shrink:0;">Poly mailer M</span><div style="flex:1; height:6px; border-radius:4px; background:var(--border-2); overflow:hidden;"><span class="sy-bar-fill" style="width:80%; height:100%; background:var(--accent-2);"></span></div><span style="font-size:10px; font-weight:700; color:var(--text); width:48px; text-align:right;">400 pcs</span></div>
+                  <div style="display:flex; align-items:center; gap:10px;"><span style="font-size:10.5px; color:var(--muted); width:88px; flex-shrink:0;">Thank-you card</span><div style="flex:1; height:6px; border-radius:4px; background:var(--border-2); overflow:hidden;"><span class="sy-bar-fill" style="width:40%; height:100%; background:#F5A623; transition-delay:100ms;"></span></div><span style="font-size:10px; font-weight:700; color:var(--text); width:48px; text-align:right;">80 pcs</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list-col" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; align-content:start;">
+          <div class="info-tile">
+            <div class="b-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 8V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"/><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M9 12h6"/></svg></div>
+            <h3>Cost per parcel, automatic</h3>
+            <p>Packing recipes total material cost for every shipment type.</p>
+          </div>
+          <div class="info-tile">
+            <div class="b-icon" style="background:rgba(var(--accent-2-rgb),0.15); color:var(--accent-2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 7.3 12 12l-8.5-4.7M12 22V12M3.3 7.3l8.7-4.6 8.7 4.6-8.7 4.7z"/></svg></div>
+            <h3>Materials deduct on shipment</h3>
+            <p>Mailers and cards come down from stock the moment an order ships.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Reorder thresholds flagged</h3>
+            <p>Every material has a reorder-at level, so packing never stalls.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Recipes reused across products</h3>
+            <p>One "single book" recipe covers most of the catalogue at once.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-group reveal">
+      <div class="feature-group-head">
+        <span class="feature-index" style="color:var(--accent);">05</span>
+        <div>
+          <h3>Content, audit trail and access, covered</h3>
+          <p>Blog posts and media live alongside a full activity log of who changed what, and role-based admin accounts keep control tight.</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-phone-col">
+          <div class="feature-phone-wrap" style="padding:36px 20px;">
+            <div class="phone-fade-in" style="width:100%;">
+              <div class="sy-card">
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                  <span style="font-size:13px; font-weight:800; color:var(--text);">Activity log</span>
+                  <span class="sy-pill">125 recorded</span>
+                </div>
+                <div style="display:flex; flex-direction:column; margin-top:10px;">
+                  <div class="sy-row"><span style="display:flex; align-items:center; gap:8px;"><span class="ping-dot" style="background:var(--accent-2);"></span><span style="font-size:10.5px; color:var(--text); font-weight:700;">Store Admin</span></span><span style="font-size:9.5px; color:var(--muted);">signed in</span></div>
+                  <div class="sy-row"><span style="font-size:10.5px; color:var(--text); font-weight:700;">Hafiz Rahman</span><span style="font-size:9.5px; color:var(--accent-2); font-weight:700;">created product</span></div>
+                  <div class="sy-row"><span style="font-size:10.5px; color:var(--text); font-weight:700;">Hafiz Rahman</span><span style="font-size:9.5px; color:var(--muted);">updated TADABBUR SOLAT</span></div>
+                </div>
+                <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+                  <span class="sy-pill" style="padding:4px 10px;">3 blog posts</span>
+                  <span class="sy-pill" style="padding:4px 10px;">3 admin roles</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list-col" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; align-content:start;">
+          <div class="info-tile">
+            <div class="b-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg></div>
+            <h3>Every change, attributed</h3>
+            <p>Who did what, and when - a full timestamped audit trail.</p>
+          </div>
+          <div class="info-tile">
+            <div class="b-icon" style="background:rgba(var(--accent-2-rgb),0.15); color:var(--accent-2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3v5h5M9 13h6M9 17h6"/><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/></svg></div>
+            <h3>Blog &amp; media managed centrally</h3>
+            <p>Posts and every uploaded image live in one searchable library.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Role-based admin access</h3>
+            <p>Admin accounts see everything except who else has access.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Super admin controls entry</h3>
+            <p>Only a super admin can add, edit or remove other admin accounts.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt reveal">
+  <div class="wrap">
+    <span class="eyebrow">More work</span>
+    <h2 style="margin-top:14px;">Other projects worth a look.</h2>
+    <div class="cs-more-grid" style="margin-top:40px;">
+      <a class="work-card" href="case-study-ommri.html" style="text-decoration:none;">
+        <div class="work-card-img"><span class="work-tag">Travel</span><img src="images/works/ommritravel.png" alt="Ommri Travel & Tours" loading="lazy"></div>
+        <div class="work-card-body">
+          <h3>Ommri Travel &amp; Tours</h3>
+          <p>A B2B booking platform for travel agencies to block-book Umrah &amp; Hajj charter flights.</p>
+        </div>
+      </a>
+      <a class="work-card" href="case-study-kienkopet.html" style="text-decoration:none;">
+        <div class="work-card-img"><span class="work-tag">Lifestyle</span><img src="images/works/kienkopet.png" alt="KienkoPet" loading="lazy"></div>
+        <div class="work-card-body">
+          <h3>KienkoPet</h3>
+          <p>E-commerce and product experience for a pet-care lifestyle brand.</p>
+        </div>
+      </a>
+      <a class="work-card" href="case-study-smart-a.html" style="text-decoration:none;">
+        <div class="work-card-img"><span class="work-tag">Education</span><div class="work-logo-tile"><img src="images/smart-a-logo.svg" alt="Smart A+" loading="lazy"></div></div>
+        <div class="work-card-body">
+          <h3>Smart A+</h3>
+          <p>A gamified K-12 learning platform with four connected roles.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta-panel reveal grid-texture">
+      <span class="eyebrow">Like what you see?</span>
+      <h2>Want a project like this?</h2>
+      <p>Tell us what you're building. We'll come back with a clear plan and estimate.</p>
+      <div class="hero-ctas">
+        <a href="contact.html" class="btn btn-primary btn-on-dark">Start a project</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html"><img src="images/logo.svg" alt="RiverLens" style="height:28px;"></a>
+        <p class="footer-desc">A Kuala Lumpur software house building apps, web platforms and enterprise systems for brands across Malaysia and the region.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="works.html">Works</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <div class="footer-links">
+          <span>Mobile Apps</span>
+          <span>Web &amp; Enterprise Software</span>
+          <span>UI/UX &amp; Product Design</span>
+          <span>Consulting &amp; Strategy</span>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-links">
+          <span>C-02-27, DM Mall, Persiaran Kewajipan, USJ 1, 47600 Subang Jaya, Selangor</span>
+          <a href="mailto:hello@riverlens.co">hello@riverlens.co</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 RiverLens Sdn Bhd</span>
+      <span>202401046847 (1592693-W)</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js?v=10"></script>
+</body>
+</html>

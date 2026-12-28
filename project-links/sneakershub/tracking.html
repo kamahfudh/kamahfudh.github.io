@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Tracking — SneakersHub</title>
+<meta name="description" content="Track your SneakersHub order.">
+<meta name="theme-color" content="#7bafd4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Big+Shoulders+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="tracking">
+<main id="main">
+  <section class="page-head mat-paint">
+    <svg class="court-lines" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="draw" style="--len:1400" d="M1440 40 H1300 A 360 360 0 0 0 1300 480 H1440"/>
+      <path class="draw" style="--len:800;--d:.2s" d="M1440 170 H1120 V350 H1440"/>
+      <circle class="draw" style="--len:800;--d:.3s" cx="1120" cy="260" r="110"/>
+    </svg>
+    <div class="wrap" style="position:relative">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Order Tracking</span></nav>
+      <p class="kicker">Where is my pair?</p>
+      <h1 class="display" style="color:var(--navy)">Order Tracking</h1>
+      <p class="lede">Enter your order number and email to follow your sneakers from our shelf to your door.</p>
+    </div>
+  </section>
+  <section class="section mat-maple" style="padding-top:64px" aria-label="Track an order">
+    <div class="wrap track-grid">
+      <form class="track-form" data-track novalidate>
+        <h2>Track your order</h2>
+        <div class="field"><label for="order-id">Order number</label><input id="order-id" placeholder="SH-10234" autocomplete="off"><span class="err" aria-live="polite"></span></div>
+        <div class="field"><label for="order-email">Email</label><input id="order-email" type="email" placeholder="you@example.com" autocomplete="email"><span class="err" aria-live="polite"></span></div>
+        <button class="btn">Track order <span data-arrow></span></button>
+        <p style="margin:0;font-size:.9rem;color:var(--text-soft)">Your order number is in the confirmation email we sent after checkout.</p>
+      </form>
+      <div data-result tabindex="-1" aria-live="polite" style="outline:none">
+        <div class="empty" style="color:var(--maple-ink);text-align:left;padding:10px 0">
+          <h3>Every stage, courtside</h3>
+          <p style="max-width:44ch">Placed, packed and checked, shipped, out for delivery, delivered — you will see exactly where your pair is.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>

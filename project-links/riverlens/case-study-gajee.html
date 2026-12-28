@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gajee.co - Case Study - RiverLens</title>
+<meta name="description" content="How RiverLens built Gajee.co, modern HR and payroll software for Malaysian SMEs, from statutory payroll to face-recognition attendance.">
+<script>(function(){try{var t=localStorage.getItem('rl-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="styles.css?v=40">
+<style>
+/* Scoped to this page only: Gajee.co's own brand palette (fresh green / slate navy / cool paper),
+   pulled from gajee.co's real theme colors, not RiverLens's indigo/mint. Dark is this page's
+   default too, matching the sitewide v2 default (no prefers-color-scheme dependency). */
+:root, :root[data-theme="dark"] {
+  --bg: #0B1220 !important;
+  --bg-alt: #101A2C !important;
+  --surface: #131F33 !important;
+  --text: #F1F5F9 !important;
+  --text-rgb: 241,245,249 !important;
+  --text-body: #CBD5E1 !important;
+  --muted: rgba(241,245,249,0.64) !important;
+  --muted-2: rgba(241,245,249,0.5) !important;
+  --muted-3: rgba(241,245,249,0.38) !important;
+  --border: rgba(241,245,249,0.12) !important;
+  --border-2: rgba(241,245,249,0.18) !important;
+  --accent: #20BF67 !important;
+  --accent-rgb: 32,191,103 !important;
+  --accent-2: #20BF67 !important;
+  --accent-2-rgb: 32,191,103 !important;
+  --deep: #0F172A !important;
+  --shadow: 0 24px 60px -28px rgba(0,0,0,0.55) !important;
+}
+:root[data-theme="light"] {
+  --bg: #F5F7FB !important;
+  --bg-alt: #EDF1F8 !important;
+  --surface: #FFFFFF !important;
+  --text: #0F172A !important;
+  --text-rgb: 15,23,42 !important;
+  --text-body: #334155 !important;
+  --muted: rgba(15,23,42,0.62) !important;
+  --muted-2: rgba(15,23,42,0.48) !important;
+  --muted-3: rgba(15,23,42,0.36) !important;
+  --border: rgba(15,23,42,0.11) !important;
+  --border-2: rgba(15,23,42,0.16) !important;
+  --deep: #0F172A !important;
+  --shadow: 0 24px 60px -32px rgba(15,23,42,0.28) !important;
+}
+
+/* Gajee.co feature widgets: theme-aware mockup cards mirroring gajee.co's real product UI */
+.gj-card { width: 100%; max-width: 400px; background: var(--surface); border: 1px solid var(--border-2); border-radius: 22px; padding: 22px; box-shadow: var(--shadow); }
+.gj-card-alt { width: 100%; max-width: 400px; background: var(--bg-alt); border: 1px solid var(--border-2); border-radius: 22px; padding: 22px; box-shadow: var(--shadow); }
+.gj-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 700; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border-2); color: var(--text); background: var(--surface); }
+.gj-pill.accent { border-color: rgba(var(--accent-2-rgb),0.35); color: var(--accent-2); background: rgba(var(--accent-2-rgb),0.1); }
+.gj-pill.warn { border-color: rgba(255,173,0,0.4); color: #FFAD00; background: rgba(255,173,0,0.12); }
+.gj-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--border); }
+.gj-row:first-child { border-top: none; padding-top: 0; }
+.gj-avatar { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #fff; flex-shrink: 0; }
+.gj-bar-anim { animation: gj-wave 1.1s ease-in-out infinite alternate; transform-origin: bottom; }
+@keyframes gj-wave { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
+.gj-bar-fill { display: block; transform-origin: left center; transform: scaleX(0); transition: transform 900ms var(--ease-out); }
+.reveal.in .gj-bar-fill { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { .gj-bar-fill { transition: none; transform: scaleX(1); } }
+.gj-cursor { display: inline-block; width: 6px; height: 0.95em; background: var(--accent-2); vertical-align: text-bottom; margin-left: 2px; animation: gj-blink 1s steps(1) infinite; }
+@keyframes gj-blink { 50% { opacity: 0; } }
+.gj-shimmer { position: relative; overflow: hidden; }
+.gj-shimmer::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%); animation: gj-shine 2.4s ease-in-out infinite; }
+@keyframes gj-shine { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .gj-bar-anim, .gj-cursor, .gj-shimmer::after { animation: none !important; } }
+
+/* Hero "live HR activity" widget, fills the space beside the hero copy */
+.gj-hero-widget { width: 320px; max-width: 100%; flex-shrink: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 22px; box-shadow: var(--shadow); }
+.gj-hero-divider { height: 1px; background: var(--border); margin: 16px 0 14px; }
+.gj-hero-live { display: flex; align-items: center; gap: 8px; font-size: 10.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+.gj-hero-line { font-size: 13px; font-weight: 700; color: var(--text); margin-top: 9px; line-height: 1.35; min-height: 2.7em; transition: opacity 300ms ease; }
+.gj-hero-line.swap { opacity: 0; }
+.gj-hero-wave { display: flex; align-items: flex-end; gap: 3px; height: 16px; margin-top: 14px; }
+.gj-hero-wave span { width: 3px; border-radius: 2px; background: var(--accent); animation: gj-wave 1s ease-in-out infinite alternate; }
+.gj-hero-wave span:nth-child(1) { height: 40%; animation-delay: -0.1s; }
+.gj-hero-wave span:nth-child(2) { height: 100%; animation-delay: -0.4s; }
+.gj-hero-wave span:nth-child(3) { height: 60%; animation-delay: -0.7s; }
+.gj-hero-wave span:nth-child(4) { height: 85%; animation-delay: -0.2s; }
+.gj-hero-wave span:nth-child(5) { height: 50%; animation-delay: -0.55s; }
+@media (prefers-reduced-motion: reduce) { .gj-hero-wave span { animation: none; transform: scaleY(0.7); } }
+@media (max-width: 720px) { .gj-hero-widget { width: 100%; } }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo"><img src="images/logo.svg" alt="RiverLens"></a>
+  <div class="nav-links">
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" href="services.html">Services</a>
+    <a class="nav-link" aria-current="page" href="works.html">Works</a>
+    <a class="nav-link" href="about.html">About</a>
+    <a class="nav-link" href="contact.html">Contact</a>
+    <a class="btn btn-primary nav-cta" href="contact.html">Start a project</a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-inner">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="works.html">Works</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a class="btn btn-primary" href="contact.html">Start a project</a>
+    <button class="theme-toggle" id="themeToggleMobile" aria-label="Toggle dark mode">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="wrap" style="padding-top:28px;">
+  <a class="crumb-link" href="works.html">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+    All work
+  </a>
+</div>
+
+<header class="hero wrap grid-texture" style="padding-top:0;">
+  <div class="cs-hero">
+    <div class="cs-hero-text">
+      <span class="eyebrow hero-eyebrow hero-in" style="animation-delay:0ms;">Case study - HR &amp; Payroll · SaaS platform</span>
+      <h1 style="margin-top:20px;">
+        <img src="images/gajee-logo-full.png" alt="Gajee.co" class="hero-in logo-light" style="width:clamp(131px, 17.8vw, 209px); height:auto; animation-delay:0.6s;">
+        <img src="images/gajee-logo-full-dark.svg" alt="Gajee.co" class="hero-in logo-dark" style="width:clamp(131px, 17.8vw, 209px); height:auto; animation-delay:0.6s;">
+      </h1>
+      <p class="sub hero-in" style="animation-delay:200ms;">Gajee.co is modern HR and payroll software built for Malaysian SMEs. RiverLens designed and built the web dashboard and mobile app end to end, from statutory payroll calculations to face-recognition attendance.</p>
+    </div>
+    <div class="gj-hero-widget hero-in" style="animation-delay:150ms;">
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <span style="display:flex; align-items:center;">
+          <img src="images/gajee-logo-full.png" alt="Gajee.co" class="logo-light" style="width:85px; height:auto;">
+          <img src="images/gajee-logo-full-dark.svg" alt="Gajee.co" class="logo-dark" style="width:85px; height:auto;">
+        </span>
+        <span class="gj-pill accent">Live dashboard</span>
+      </div>
+      <div class="gj-row" style="margin-top:14px;"><span style="font-size:12px; color:var(--muted); font-weight:600;">Active employees</span><span style="font-size:14px; font-weight:800; color:var(--text);">142 <span style="font-size:11px; font-weight:700; color:var(--accent);">+8</span></span></div>
+      <div class="gj-row"><span style="font-size:12px; color:var(--muted); font-weight:600;">Payroll cost (May)</span><span style="font-size:14px; font-weight:800; color:var(--text);">RM 487K <span style="font-size:11px; font-weight:700; color:var(--accent);">+2.4%</span></span></div>
+      <div class="gj-hero-divider"></div>
+      <div class="gj-hero-live"><span class="ping-dot" style="background:var(--accent);"></span>Pending approvals</div>
+      <div class="gj-hero-line" id="gajeeHeroLine">Farid Rahman &middot; Annual leave &middot; 3 days</div>
+      <div class="gj-hero-wave"><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="meta-grid reveal">
+      <div class="meta-item">
+        <div class="meta-label">Project type</div>
+        <div class="meta-value">HR &amp; Payroll SaaS</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Client</div>
+        <div class="meta-value">Gajee.co</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Website</div>
+        <a class="meta-value link" href="https://gajee.co" target="_blank" rel="noopener noreferrer">
+          gajee.co
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+        </a>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Platform</div>
+        <div class="meta-value">Web · iOS · Android</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Status</div>
+        <div class="meta-status"><span class="ping-dot"></span><span class="meta-value" style="margin-top:0;">Live</span></div>
+      </div>
+    </div>
+
+    <div class="banner-panel reveal">
+      <div>
+        <span class="eyebrow" style="color:var(--accent-2);">Get started</span>
+        <h3>Run payroll on Gajee.co.</h3>
+      </div>
+      <div class="badge-row">
+        <a class="store-badge" href="https://gajee.co" target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15 15 9"/><path d="M10.5 6.5 12 5a4 4 0 0 1 5.66 5.66l-1.5 1.5"/><path d="M13.5 17.5 12 19a4 4 0 0 1-5.66-5.66l1.5-1.5"/></svg>
+          <span class="sb-label"><span class="sb-sub">Start a free trial at</span><span class="sb-main">gajee.co</span></span>
+        </a>
+        <a class="store-badge" href="https://gajee.co" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="22" viewBox="0 0 814 1000" fill="#fff"><path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76.5 0-103.7 40.8-165.9 40.8s-105.6-57-155.5-127C46.7 790.7 0 663 0 541.8c0-194.4 126.4-297.5 250.8-297.5 66.1 0 121.2 43.4 162.7 43.4 39.5 0 101.1-46 176.3-46 28.5 0 130.9 2.6 198.3 99.2zm-234-181.5c31.1-36.9 53.1-88.1 53.1-139.3 0-7.1-.6-14.3-1.9-20.1-50.6 1.9-110.8 33.7-147.1 75.8-28.5 32.4-55.1 83.6-55.1 135.5 0 7.8 1.3 15.6 1.9 18.1 3.2.6 8.4 1.3 13.6 1.3 45.4 0 102.5-30.4 135.5-71.3z"/></svg>
+          <span class="sb-label"><span class="sb-sub">Download on the</span><span class="sb-main">App Store</span></span>
+        </a>
+        <a class="store-badge" href="https://gajee.co" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="20" viewBox="30 336.7 120.9 129.2"><path fill="#FFD400" d="M119.2,421.2c15.3-8.4,27-14.8,28-15.3c3.2-1.7,6.5-6.2,0-9.7c-2.1-1.1-13.4-7.3-28-15.3l-20.1,20.2L119.2,421.2z"/><path fill="#FF3333" d="M99.1,401.1l-64.2,64.7c1.5,0.2,3.2-0.2,5.2-1.3c4.2-2.3,48.8-26.7,79.1-43.3L99.1,401.1L99.1,401.1z"/><path fill="#48FF48" d="M99.1,401.1l20.1-20.2c0,0-74.6-40.7-79.1-43.1c-1.7-1-3.6-1.3-5.3-1L99.1,401.1z"/><path fill="#3BCCFF" d="M99.1,401.1l-64.3-64.3c-2.6,0.6-4.8,2.9-4.8,7.6c0,7.5,0,107.5,0,113.8c0,4.3,1.7,7.4,4.9,7.7L99.1,401.1z"/></svg>
+          <span class="sb-label"><span class="sb-sub">GET IT ON</span><span class="sb-main">Google Play</span></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="feature-group reveal" style="border-top:none; margin-top:0; padding-top:0;">
+      <div class="feature-group-head">
+        <span class="feature-index" style="color:var(--accent);">01</span>
+        <div>
+          <h3>Profiles, departments and roles in one place</h3>
+          <p>Every employee record organised in one secure system, with role-based permissions and salary masking to keep sensitive data private.</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-phone-col">
+          <div class="feature-phone-wrap" style="padding:36px 20px;">
+            <div class="phone-fade-in" style="width:100%;">
+              <div class="gj-card">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span class="gj-avatar" style="background:#3B82F6;">AS</span>
+                  <span class="gj-avatar" style="background:#F59E0B; margin-left:-14px;">NL</span>
+                  <span class="gj-avatar" style="background:var(--accent); margin-left:-14px;">JC</span>
+                  <span class="gj-avatar" style="background:var(--bg-alt); color:var(--muted); border:1px dashed var(--border-2); margin-left:-14px;">+</span>
+                  <span style="font-size:11.5px; color:var(--muted); margin-left:8px;">Built for Malaysian SMEs &amp; growing teams</span>
+                </div>
+                <div class="gj-row" style="margin-top:16px;">
+                  <span style="display:flex; align-items:center; gap:10px;"><span style="width:32px; height:32px; border-radius:9px; background:rgba(var(--accent-rgb),0.12); color:var(--accent); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span style="font-size:12.5px; color:var(--muted); font-weight:600;">Active employees</span></span>
+                  <span style="font-size:18px; font-weight:800; color:var(--text);">142 <span style="font-size:11px; font-weight:700; color:var(--accent);">+8</span></span>
+                </div>
+                <div class="gj-pill accent" style="margin-top:14px;">Headcount by department</div>
+                <div style="display:flex; flex-direction:column; gap:9px; margin-top:12px;">
+                  <div style="display:flex; align-items:center; gap:10px;"><span style="font-size:11px; color:var(--muted); width:74px; flex-shrink:0;">Engineering</span><div style="flex:1; height:7px; border-radius:4px; background:var(--border-2); overflow:hidden;"><span class="gj-bar-fill" style="width:100%; height:100%; background:var(--accent); transition-delay:0ms;"></span></div><span style="font-size:11px; font-weight:700; color:var(--text); width:18px; text-align:right;">42</span></div>
+                  <div style="display:flex; align-items:center; gap:10px;"><span style="font-size:11px; color:var(--muted); width:74px; flex-shrink:0;">Sales</span><div style="flex:1; height:7px; border-radius:4px; background:var(--border-2); overflow:hidden;"><span class="gj-bar-fill" style="width:67%; height:100%; background:var(--accent); transition-delay:80ms;"></span></div><span style="font-size:11px; font-weight:700; color:var(--text); width:18px; text-align:right;">28</span></div>
+                  <div style="display:flex; align-items:center; gap:10px;"><span style="font-size:11px; color:var(--muted); width:74px; flex-shrink:0;">Operations</span><div style="flex:1; height:7px; border-radius:4px; background:var(--border-2); overflow:hidden;"><span class="gj-bar-fill" style="width:52%; height:100%; background:var(--accent); transition-delay:160ms;"></span></div><span style="font-size:11px; font-weight:700; color:var(--text); width:18px; text-align:right;">22</span></div>
+                  <div style="display:flex; align-items:center; gap:10px;"><span style="font-size:11px; color:var(--muted); width:74px; flex-shrink:0;">Marketing</span><div style="flex:1; height:7px; border-radius:4px; background:var(--border-2); overflow:hidden;"><span class="gj-bar-fill" style="width:43%; height:100%; background:var(--accent); transition-delay:240ms;"></span></div><span style="font-size:11px; font-weight:700; color:var(--text); width:18px; text-align:right;">18</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list-col" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; align-content:start;">
+          <div class="info-tile">
+            <div class="b-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="8.5" y="14" width="7" height="7" rx="1.5"/></svg></div>
+            <h3>Profiles &amp; reporting lines</h3>
+            <p>Departments, roles and reporting structure kept in one organised, secure record.</p>
+          </div>
+          <div class="info-tile">
+            <div class="b-icon" style="background:rgba(var(--accent-2-rgb),0.15); color:var(--accent-2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+            <h3>Role-based permissions</h3>
+            <p>Every user sees exactly what their role allows, nothing more.</p>
+          </div>
+          <div class="info-tile">
+            <div class="b-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
+            <h3>Live headcount</h3>
+            <p>Department breakdowns update automatically as people join and move teams.</p>
+          </div>
+          <div class="info-tile">
+            <div class="b-icon" style="background:rgba(var(--accent-2-rgb),0.15); color:var(--accent-2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 2v4M15 2v4M4 10h16"/></svg></div>
+            <h3>Salary masking</h3>
+            <p>Sensitive pay data stays hidden from anyone without clearance to see it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-group reverse reveal">
+      <div class="feature-group-head">
+        <span class="feature-index" style="color:var(--accent-2);">02</span>
+        <div>
+          <h3>Payroll that feels organised from start to finish</h3>
+          <p>Monthly runs with a structured draft-to-published workflow, every statutory deduction calculated automatically, and net pay tracked clearly.</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-phone-col">
+          <div class="feature-phone-wrap" style="padding:36px 20px;">
+            <div class="phone-fade-in" style="width:100%;">
+              <div class="gj-card">
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                  <span style="font-size:14.5px; font-weight:800; color:var(--text);">May 2026 Payroll Run</span>
+                  <span class="gj-pill"><span class="gj-cursor" style="width:6px; height:6px; border-radius:50%; background:var(--muted-2); margin-left:0;"></span>Draft</span>
+                </div>
+                <p style="font-size:11px; color:var(--muted); margin-top:4px;">Pay date: 29 May 2026 &middot; 11 employees</p>
+                <div style="display:flex; flex-direction:column; gap:0; margin-top:14px;">
+                  <div class="gj-row"><span style="font-size:12px; color:var(--muted);">EPF</span><span style="font-size:12.5px; font-weight:700; color:var(--text);">RM 5,827</span></div>
+                  <div class="gj-row"><span style="font-size:12px; color:var(--muted);">SOCSO</span><span style="font-size:12.5px; font-weight:700; color:var(--text);">RM 524</span></div>
+                  <div class="gj-row"><span style="font-size:12px; color:var(--muted);">EIS</span><span style="font-size:12.5px; font-weight:700; color:var(--text);">RM 87</span></div>
+                  <div class="gj-row"><span style="font-size:12px; color:var(--muted);">PCB</span><span style="font-size:12.5px; font-weight:700; color:var(--text);">RM 2,140</span></div>
+                  <div class="gj-row"><span style="font-size:12px; color:var(--muted);">HRDF</span><span style="font-size:12.5px; font-weight:700; color:var(--text);">RM 524</span></div>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px;">
+                  <div class="gj-card-alt" style="max-width:none; padding:12px;"><div style="font-size:9.5px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:var(--muted-2);">Net pay</div><div style="font-size:17px; font-weight:800; color:var(--accent); margin-top:3px;">RM 44.7K</div></div>
+                  <div class="gj-card-alt" style="max-width:none; padding:12px;"><div style="font-size:9.5px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:var(--muted-2);">Cost to company</div><div style="font-size:17px; font-weight:800; color:var(--text); margin-top:3px;">RM 52,430.20</div></div>
+                </div>
+                <div style="text-align:center; margin-top:14px; background:var(--accent); color:#fff; font-size:12.5px; font-weight:800; padding:11px; border-radius:12px;">Publish payroll</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list-col" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; align-content:start;">
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Draft, then publish</h3>
+            <p>Every run stays editable as a draft until it's reviewed and published.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Statutory, calculated</h3>
+            <p>EPF, SOCSO, EIS, PCB and HRDF work out automatically on every run.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Cost &amp; net pay summaries</h3>
+            <p>Cost-to-company and net pay are always one glance away.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Salary masking</h3>
+            <p>Role-based visibility keeps sensitive payroll data secure.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-group reveal">
+      <div class="feature-group-head">
+        <span class="feature-index" style="color:var(--accent);">03</span>
+        <div>
+          <h3>Track attendance without manual checking</h3>
+          <p>Know who clocked in, who forgot to clock out, and how many hours each employee worked, across the day, week or month.</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-phone-col">
+          <div class="feature-phone-wrap" style="padding:36px 20px;">
+            <div class="phone-fade-in" style="width:100%;">
+              <div class="gj-card">
+                <div style="font-size:14.5px; font-weight:800; color:var(--text);">Attendance &mdash; May 2026</div>
+                <p style="font-size:11px; color:var(--muted); margin-top:2px;">Mohd Sulaiman</p>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px;">
+                  <div class="gj-card-alt" style="max-width:none; padding:12px;"><div style="font-size:18px; font-weight:800; color:var(--text);">6</div><div style="font-size:10px; color:var(--muted); margin-top:2px;">days worked of 22</div></div>
+                  <div class="gj-card-alt" style="max-width:none; padding:12px;"><div style="font-size:18px; font-weight:800; color:var(--text);">55.26h</div><div style="font-size:10px; color:var(--muted); margin-top:2px;">avg 9.21h / day</div></div>
+                  <div class="gj-card-alt" style="max-width:none; padding:12px;"><div style="font-size:18px; font-weight:800; color:var(--accent);">5</div><div style="font-size:10px; color:var(--muted); margin-top:2px;">on time &middot; 83%</div></div>
+                  <div class="gj-card-alt" style="max-width:none; padding:12px;"><div style="font-size:18px; font-weight:800; color:#F59E0B;">1</div><div style="font-size:10px; color:var(--muted); margin-top:2px;">missing clock-out</div></div>
+                </div>
+                <div style="display:flex; align-items:flex-end; gap:6px; height:44px; margin-top:16px;">
+                  <span class="gj-bar-anim" style="flex:1; height:78%; border-radius:3px; background:var(--accent); animation-delay:-0.1s;"></span>
+                  <span style="flex:1; height:4%; border-radius:3px; background:var(--border-2);"></span>
+                  <span class="gj-bar-anim" style="flex:1; height:76%; border-radius:3px; background:var(--accent); animation-delay:-0.5s;"></span>
+                  <span class="gj-bar-anim" style="flex:1; height:80%; border-radius:3px; background:var(--accent); animation-delay:-0.3s;"></span>
+                  <span class="gj-bar-anim" style="flex:1; height:73%; border-radius:3px; background:var(--accent); animation-delay:-0.8s;"></span>
+                  <span style="flex:1; height:4%; border-radius:3px; background:var(--border-2);"></span>
+                  <span style="flex:1; height:4%; border-radius:3px; background:var(--border-2);"></span>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:9.5px; color:var(--muted-2); margin-top:6px;"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list-col" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; align-content:start;">
+          <div class="info-tile">
+            <div class="b-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+            <h3>Location-aware clock-in</h3>
+            <p>Clock-in and clock-out are captured with location, straight from the mobile app.</p>
+          </div>
+          <div class="info-tile">
+            <div class="b-icon" style="background:rgba(var(--accent-2-rgb),0.15); color:var(--accent-2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
+            <h3>Missing records, flagged</h3>
+            <p>Late arrivals and missing clock-outs surface automatically, no chasing required.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Daily, weekly, monthly</h3>
+            <p>Hour summaries roll up at every level HR actually needs to see.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Insights through AI Assist</h3>
+            <p>Ask Gajee AI for attendance patterns in plain English, no spreadsheet required.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-group reverse reveal">
+      <div class="feature-group-head">
+        <span class="feature-index" style="color:var(--accent-2);">04</span>
+        <div>
+          <h3>Leave requests, balances and approvals in one place</h3>
+          <p>Leave management moves out of WhatsApp groups and into a clean approval workflow that everyone can trust.</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-phone-col">
+          <div class="feature-phone-wrap" style="padding:36px 20px;">
+            <div class="phone-fade-in" style="width:100%;">
+              <div class="gj-card">
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <span class="gj-avatar" style="background:var(--accent);">FR</span>
+                  <div style="flex:1;"><div style="font-size:13px; font-weight:800; color:var(--text);">Farid Rahman</div><div style="font-size:10.5px; color:var(--muted);">Senior Engineer &middot; Engineering</div></div>
+                  <span class="gj-pill" style="border-color:rgba(245,158,11,0.4); color:#F59E0B; background:rgba(245,158,11,0.12);"><span class="gj-cursor" style="width:6px; height:6px; border-radius:50%; background:#F59E0B; margin-left:0;"></span>Pending</span>
+                </div>
+                <div class="gj-card-alt" style="max-width:none; margin-top:14px; padding:12px;">
+                  <div class="gj-row" style="padding:7px 0;"><span style="font-size:11px; color:var(--muted);">Leave type</span><span style="font-size:11.5px; font-weight:700; color:var(--text);">Annual Leave</span></div>
+                  <div class="gj-row" style="padding:7px 0;"><span style="font-size:11px; color:var(--muted);">From</span><span style="font-size:11.5px; font-weight:700; color:var(--text);">Mon, 26 May</span></div>
+                  <div class="gj-row" style="padding:7px 0;"><span style="font-size:11px; color:var(--muted);">To</span><span style="font-size:11.5px; font-weight:700; color:var(--text);">Wed, 28 May</span></div>
+                  <div class="gj-row" style="padding:7px 0;"><span style="font-size:11px; color:var(--muted);">Backup</span><span style="font-size:11.5px; font-weight:700; color:var(--text);">Jason Cheong</span></div>
+                </div>
+                <p style="font-size:10.5px; color:var(--muted); font-style:italic; margin-top:10px;">"Family trip to Penang. Handover doc shared with Jason, all good!"</p>
+                <div style="display:flex; gap:10px; margin-top:12px;">
+                  <span class="gj-pill" style="flex:1; justify-content:center;">Reject</span>
+                  <span style="flex:1; text-align:center; background:var(--accent); color:#fff; font-size:11.5px; font-weight:800; padding:9px; border-radius:999px;">Approve</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list-col" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; align-content:start;">
+          <div class="info-tile">
+            <div class="b-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></div>
+            <h3>Custom leave types</h3>
+            <p>Employees apply with the leave type that actually fits, not a generic form.</p>
+          </div>
+          <div class="info-tile">
+            <div class="b-icon" style="background:rgba(var(--accent-2-rgb),0.15); color:var(--accent-2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/></svg></div>
+            <h3>One-click approvals</h3>
+            <p>Managers sign off in a single tap, right from the request.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Live balances</h3>
+            <p>Entitlement and balance tracking that both sides can actually trust.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Configurable policies</h3>
+            <p>Annual, medical, emergency, parental and replacement leave, set per company.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-group reveal">
+      <div class="feature-group-head">
+        <span class="feature-index" style="color:var(--accent);">05</span>
+        <div>
+          <h3>Make claims easier to submit, review and approve</h3>
+          <p>A structured way for employees to submit claims, while HR and finance keep every receipt and approval organised.</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-phone-col">
+          <div class="feature-phone-wrap" style="padding:36px 20px;">
+            <div class="phone-fade-in" style="width:100%;">
+              <div class="gj-card">
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                  <span style="font-size:14.5px; font-weight:800; color:var(--text);">Claims to review</span>
+                  <span class="gj-pill accent"><span class="gj-cursor" style="width:6px; height:6px; border-radius:50%; background:var(--accent); margin-left:0;"></span>4 pending</span>
+                </div>
+                <div style="display:flex; flex-direction:column; margin-top:10px;">
+                  <div class="gj-row"><span style="display:flex; align-items:center; gap:9px;"><span class="gj-avatar" style="width:26px; height:26px; font-size:9.5px; background:#3B82F6;">NL</span><span><div style="font-size:11.5px; font-weight:700; color:var(--text);">Nurul Liyana</div><div style="font-size:9.5px; color:var(--muted);">Travel &middot; KL &rarr; Penang</div></span></span><span style="font-size:11.5px; font-weight:800; color:var(--text);">RM 248.00</span></div>
+                  <div class="gj-row"><span style="display:flex; align-items:center; gap:9px;"><span class="gj-avatar" style="width:26px; height:26px; font-size:9.5px; background:var(--accent);">JC</span><span><div style="font-size:11.5px; font-weight:700; color:var(--text);">Jason Cheong</div><div style="font-size:9.5px; color:var(--muted);">Medical &middot; Klinik Mediviron</div></span></span><span style="font-size:11.5px; font-weight:800; color:var(--text);">RM 90.00</span></div>
+                  <div class="gj-row"><span style="display:flex; align-items:center; gap:9px;"><span class="gj-avatar" style="width:26px; height:26px; font-size:9.5px; background:#8B5CF6;">SH</span><span><div style="font-size:11.5px; font-weight:700; color:var(--text);">Siti Hajar</div><div style="font-size:9.5px; color:var(--muted);">Office supplies &middot; Stationery</div></span></span><span style="font-size:11.5px; font-weight:800; color:var(--text);">RM 134.50</span></div>
+                  <div class="gj-row"><span style="display:flex; align-items:center; gap:9px;"><span class="gj-avatar" style="width:26px; height:26px; font-size:9.5px; background:#F59E0B;">FR</span><span><div style="font-size:11.5px; font-weight:700; color:var(--text);">Farid Rahman</div><div style="font-size:9.5px; color:var(--muted);">Internet &middot; Unifi Home</div></span></span><span style="font-size:11.5px; font-weight:800; color:var(--text);">RM 139.00</span></div>
+                </div>
+                <div class="gj-row" style="margin-top:2px; padding-top:12px;"><span style="font-size:11.5px; font-weight:700; color:var(--muted);">Total pending</span><span style="font-size:14px; font-weight:800; color:var(--accent);">RM 611.50</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list-col" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; align-content:start;">
+          <div class="info-tile">
+            <div class="b-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3v5h5M9 13h6M9 17h6"/><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/></svg></div>
+            <h3>Categorised submissions</h3>
+            <p>Travel, medical, allowance or office, with receipts attached at the point of submission.</p>
+          </div>
+          <div class="info-tile">
+            <div class="b-icon" style="background:rgba(var(--accent-2-rgb),0.15); color:var(--accent-2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div>
+            <h3>Configurable workflows</h3>
+            <p>Approval routing changes by amount, so bigger claims get the right eyes.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Finance-ready export</h3>
+            <p>Approved claims flow straight through to payroll or accounting.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Nothing gets lost</h3>
+            <p>Every receipt and decision stays attached to the claim, permanently.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-group reverse reveal">
+      <div class="feature-group-head">
+        <span class="feature-index" style="color:var(--accent-2);">06</span>
+        <div>
+          <h3>Reach every employee at once</h3>
+          <p>Keep the team informed with HR broadcasts, reminders, office closures and policy updates, all from one composer.</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-phone-col">
+          <div class="feature-phone-wrap" style="padding:36px 20px;">
+            <div class="phone-fade-in" style="width:100%;">
+              <div class="gj-card">
+                <div style="font-size:14.5px; font-weight:800; color:var(--text);">New broadcast</div>
+                <div style="display:flex; gap:8px; margin-top:12px;">
+                  <span style="flex:1; text-align:center; background:var(--accent); color:#fff; font-size:11px; font-weight:800; padding:8px; border-radius:999px;">Email</span>
+                  <span class="gj-pill" style="flex:1; justify-content:center;">Telegram</span>
+                </div>
+                <div class="gj-card-alt" style="max-width:none; margin-top:12px; padding:12px;">
+                  <div style="font-size:9px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:var(--muted-2);">Subject</div>
+                  <div style="font-size:12px; font-weight:700; color:var(--text); margin-top:3px;">Office Closure &mdash; Hari Raya Holiday</div>
+                  <div style="font-size:9px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:var(--muted-2); margin-top:10px;">Message</div>
+                  <p style="font-size:11px; color:var(--muted); line-height:1.5; margin-top:3px;">Salam team! Our office will be closed from Mon 9 Jun to Wed 11 Jun for Hari Raya Haji. Please complete urgent tasks before EOD Friday.<span class="gj-cursor"></span></p>
+                </div>
+                <div class="gj-row" style="margin-top:4px;"><span style="font-size:10.5px; color:var(--muted);">To: All employees &middot; 142 recipients</span></div>
+                <div style="text-align:center; margin-top:6px; background:var(--accent); color:#fff; font-size:12.5px; font-weight:800; padding:11px; border-radius:12px;">Send broadcast</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list-col" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; align-content:start;">
+          <div class="info-tile">
+            <div class="b-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11v2a2 2 0 0 0 2 2h2l4 4V5L7 9H5a2 2 0 0 0-2 2z"/><path d="M17 8a5 5 0 0 1 0 8M20 5a9 9 0 0 1 0 14"/></svg></div>
+            <h3>Email and Telegram together</h3>
+            <p>One composer sends to both channels at once, no double entry.</p>
+          </div>
+          <div class="info-tile">
+            <div class="b-icon" style="background:rgba(var(--accent-2-rgb),0.15); color:var(--accent-2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
+            <h3>Delivery tracking</h3>
+            <p>Sent, partial or draft, every broadcast shows exactly where it landed.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Targeted by audience</h3>
+            <p>Send to everyone, or narrow it down by department or role.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Full history</h3>
+            <p>Every announcement is kept with its sender record, permanently.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-group reveal">
+      <div class="feature-group-head">
+        <span class="feature-index" style="color:var(--accent);">07</span>
+        <div>
+          <h3>Ask your HR system, not your spreadsheet</h3>
+          <p>Gajee AI helps admins ask operational questions in plain English and get HR summaries instantly, with permission-aware answers.</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-phone-col">
+          <div class="feature-phone-wrap" style="padding:36px 20px;">
+            <div class="phone-fade-in" style="width:100%;">
+              <div class="gj-card">
+                <div style="display:flex; align-items:center; gap:9px;">
+                  <span style="width:30px; height:30px; border-radius:9px; background:rgba(var(--accent-rgb),0.12); color:var(--accent); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 4 2.4 7.4 6 8-3.6.6-5.4 4-6 8-.6-4-2.4-7.4-6-8 3.6-.6 5.4-4 6-8z"/></svg></span>
+                  <div><div style="font-size:13px; font-weight:800; color:var(--text);">Gajee AI</div><div style="font-size:9.5px; color:var(--muted);">Privacy-aware HR assistant</div></div>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+                  <div><div style="font-size:11px; font-weight:700; color:var(--text); background:var(--bg-alt); border-radius:10px 10px 10px 3px; padding:8px 11px; display:inline-block;">How many employees are active?</div><p style="font-size:10.5px; color:var(--muted); margin-top:5px;">You have 142 active employees across 6 departments.</p></div>
+                  <div><div style="font-size:11px; font-weight:700; color:var(--text); background:var(--bg-alt); border-radius:10px 10px 10px 3px; padding:8px 11px; display:inline-block;">Who has the most overtime this month?</div><p style="font-size:10.5px; color:var(--muted); margin-top:5px;">Top 3: Farid Rahman (18h), Mohd Sulaiman (14h), Jason Cheong (12h).<span class="gj-cursor"></span></p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list-col" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; align-content:start;">
+          <div class="info-tile">
+            <div class="b-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.4-4 8-9 8-1.3 0-2.5-.2-3.6-.7L3 20l1-4.2C3.4 14.6 3 13.3 3 12c0-4.4 4-8 9-8s9 3.6 9 8z"/></svg></div>
+            <h3>Plain-English queries</h3>
+            <p>Ask about attendance, payroll or headcount the way you'd ask a colleague.</p>
+          </div>
+          <div class="info-tile">
+            <div class="b-icon" style="background:rgba(var(--accent-2-rgb),0.15); color:var(--accent-2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5z"/><path d="M9.5 12l2 2 3.5-3.5"/></svg></div>
+            <h3>Permission-aware</h3>
+            <p>Answers respect the same role-based permissions as the rest of the system.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Instant summaries</h3>
+            <p>Payroll, attendance and headcount answers, generated from real company data.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">No training required</h3>
+            <p>Any admin can ask a question and get a straight answer, no dashboard-hunting.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-group reverse reveal">
+      <div class="feature-group-head">
+        <span class="feature-index" style="color:var(--accent-2);">08</span>
+        <div>
+          <h3>Give every employee a digital identity card</h3>
+          <p>A personal URL and QR code every employee can share, perfect for events, email signatures and networking.</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-phone-col">
+          <div class="feature-phone-wrap" style="padding:36px 20px;">
+            <div class="phone-fade-in" style="width:100%;">
+              <div class="gj-shimmer" style="width:100%; max-width:360px; border-radius:22px; padding:26px; background:linear-gradient(135deg,#2E3FE5,#4655F2); box-shadow:var(--shadow); position:relative; overflow:hidden;">
+                <div style="position:absolute; top:-40px; right:-30px; width:140px; height:140px; border-radius:50%; background:rgba(255,255,255,0.12);"></div>
+                <div style="font-size:16px; font-weight:800; color:#fff; position:relative;">Gajee<span style="color:var(--accent-2);">.co</span></div>
+                <div style="width:52px; height:52px; border-radius:50%; background:var(--accent); display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:800; color:#fff; margin-top:20px; position:relative;">MS</div>
+                <div style="margin-top:16px; position:relative;">
+                  <div style="font-size:16px; font-weight:800; color:#fff;">Mohd Sulaiman</div>
+                  <div style="font-size:11.5px; color:rgba(255,255,255,0.7); margin-top:2px;">HR Manager &middot; Gajee.co</div>
+                </div>
+                <div style="height:1px; background:rgba(255,255,255,0.18); margin:16px 0; position:relative;"></div>
+                <div style="display:flex; align-items:flex-end; justify-content:space-between; position:relative;">
+                  <div style="font-size:10.5px; color:rgba(255,255,255,0.85); line-height:1.7;">
+                    <div>sulaiman@gajee.co</div>
+                    <div>+60 12-345 6789</div>
+                    <div style="color:var(--accent-2); font-weight:700;">gajee.co/c/sulaiman</div>
+                  </div>
+                  <div style="width:52px; height:52px; border-radius:8px; background:#fff; display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:repeat(4,1fr); gap:2px; padding:5px; flex-shrink:0;">
+                    <span style="background:#0F172A;"></span><span></span><span style="background:#0F172A;"></span><span style="background:#0F172A;"></span>
+                    <span></span><span style="background:#0F172A;"></span><span></span><span style="background:#0F172A;"></span>
+                    <span style="background:#0F172A;"></span><span style="background:#0F172A;"></span><span></span><span style="background:#0F172A;"></span>
+                    <span style="background:#0F172A;"></span><span></span><span style="background:#0F172A;"></span><span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list-col" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; align-content:start;">
+          <div class="info-tile">
+            <div class="b-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v7M17 20h4"/></svg></div>
+            <h3>Personal URL &amp; QR code</h3>
+            <p>Every employee gets a shareable link and QR code for their own digital card.</p>
+          </div>
+          <div class="info-tile">
+            <div class="b-icon" style="background:rgba(var(--accent-2-rgb),0.15); color:var(--accent-2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M4 8h16M8 4v4"/></svg></div>
+            <h3>Email signature templates</h3>
+            <p>Built-in templates turn the card into a ready-to-use signature.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Admin branding controls</h3>
+            <p>HR sets the fields and branding once, for every card company-wide.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Always up to date</h3>
+            <p>Updates apply instantly, with nothing to reprint or reissue.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-group reveal">
+      <div class="feature-group-head">
+        <span class="feature-index" style="color:var(--accent);">09</span>
+        <div>
+          <h3>Built for Malaysian compliance</h3>
+          <p>Gajee.co is designed around the statutory and data-protection requirements Malaysian employers actually face.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="info-tile">
+          <h3 style="margin-top:0;">Statutory bodies covered</h3>
+          <p>EPF, SOCSO, EIS, PCB and HRDF calculated automatically on every payroll run.</p>
+        </div>
+        <div class="info-tile">
+          <h3 style="margin-top:0;">PDPA compliance</h3>
+          <p>Role-based permissions and audit support at the enterprise tier keep employee data protected.</p>
+        </div>
+        <div class="info-tile">
+          <h3 style="margin-top:0;">Scales with the team</h3>
+          <p>Free 30-day trial through Enterprise, supporting teams from a handful of staff to 300 and beyond.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt reveal">
+  <div class="wrap">
+    <span class="eyebrow">More work</span>
+    <h2 style="margin-top:14px;">Other projects worth a look.</h2>
+    <div class="cs-more-grid" style="margin-top:40px;">
+      <a class="work-card" href="case-study-dockpilot.html" style="text-decoration:none;">
+        <div class="work-card-img"><span class="work-tag">Developer Tools</span><img src="images/works/dockpilot.png" alt="Dockpilot" loading="lazy"></div>
+        <div class="work-card-body">
+          <h3>Dockpilot</h3>
+          <p>An AI-powered SSH agent that manages remote servers from your pocket.</p>
+        </div>
+      </a>
+      <a class="work-card" href="case-study-nuzio.html" style="text-decoration:none;">
+        <div class="work-card-img"><span class="work-tag">Lifestyle</span><img src="images/works/nuzio.png" alt="Nuzio" loading="lazy"></div>
+        <div class="work-card-body">
+          <h3>Nuzio</h3>
+          <p>A personal magazine app that reads the news your way.</p>
+        </div>
+      </a>
+      <a class="work-card" href="case-study-kienkopet.html" style="text-decoration:none;">
+        <div class="work-card-img"><span class="work-tag">Lifestyle</span><img src="images/works/kienkopet.png" alt="KienkoPet" loading="lazy"></div>
+        <div class="work-card-body">
+          <h3>KienkoPet</h3>
+          <p>E-commerce and product experience for a pet-care lifestyle brand.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta-panel reveal grid-texture">
+      <span class="eyebrow">Like what you see?</span>
+      <h2>Want a project like this?</h2>
+      <p>Tell us what you're building. We'll come back with a clear plan and estimate.</p>
+      <div class="hero-ctas">
+        <a href="contact.html" class="btn btn-primary btn-on-dark">Start a project</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html"><img src="images/logo.svg" alt="RiverLens" style="height:28px;"></a>
+        <p class="footer-desc">A Kuala Lumpur software house building apps, web platforms and enterprise systems for brands across Malaysia and the region.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="works.html">Works</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <div class="footer-links">
+          <span>Mobile Apps</span>
+          <span>Web &amp; Enterprise Software</span>
+          <span>UI/UX &amp; Product Design</span>
+          <span>Consulting &amp; Strategy</span>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-links">
+          <span>C-02-27, DM Mall, Persiaran Kewajipan, USJ 1, 47600 Subang Jaya, Selangor</span>
+          <a href="mailto:hello@riverlens.co">hello@riverlens.co</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 RiverLens Sdn Bhd</span>
+      <span>202401046847 (1592693-W)</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js?v=10"></script>
+</body>
+</html>

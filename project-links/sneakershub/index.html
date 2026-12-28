@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SneakersHub — Authentic Sneakers</title>
+<meta name="claude:search" content="Sneaker store website design. Visitors browse the shop, open a product, choose a size and keep a bag and wishlist. University blue court look with scoreboard details.">
+<meta name="description" content="SneakersHub: authentic Nike, Jordan and Adidas sneakers with free shipping, secure payment and 24/7 support.">
+<meta name="theme-color" content="#7bafd4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Big+Shoulders+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="preload" as="image" href="assets/img/hero-1.jpg">
+</head>
+<!--
+THESIS: SneakersHub is a home court, not a catalogue page. The shop is staged as an arena — painted lane, hardwood, scoreboard, ribbon board, coach's whiteboard — refusing the category's pale product-grid-on-white.
+OWN-WORLD: University Blue court paint (#7bafd4) with navy ink type; lacquered maple hardwood with plank seams; scoreboard ink with dot-masked amber LEDs; white line paint drawn as SVG. Big Shoulders Display (Chicago signage) over Archivo.
+STORY: A visitor sees the hero pair on its own court, reads price on a scoreboard, picks a size like a jersey number, and adds to bag; below, the roster, deals, drops and fans back it up.
+FIRST VIEWPORT: Full-bleed blue paint, court lines drawing in; left: kicker, two-line AJ1 University Blue headline, size chips, qty, LED price, Add to Bag; right: framed photo with 4 view thumbnails.
+FORM: Arena / home court, grounded list #6 of 7; staging: single-artifact hero with scoreboard band; seed 7ae3740b.
+-->
+<body data-page="home">
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero mat-paint" aria-labelledby="hero-title">
+    <svg class="court-lines" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="draw" style="--len:1500;--d:.1s" d="M0 120 H110 A 400 400 0 0 1 110 780 H0"/>
+      <path class="draw" style="--len:900;--d:.25s" d="M0 330 H290 V570 H0"/>
+      <path class="draw" style="--len:800;--d:.4s" d="M290 330 A 120 120 0 0 1 290 570" />
+      <line class="draw" style="--len:900;--d:.2s" x1="1040" y1="0" x2="1040" y2="900"/>
+      <circle class="draw" style="--len:1600;--d:.35s" cx="1040" cy="470" r="250"/>
+      <circle class="draw" style="--len:500;--d:.6s" cx="1040" cy="470" r="74"/>
+      <path class="draw" style="--len:3200;--d:0s" d="M24 24 H1416 V876 H24 Z"/>
+    </svg>
+    <div class="ghost-word" aria-hidden="true">Jordan</div>
+
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker fade-up" style="--d:.1s">High Jordan Sneakers</p>
+        <h1 class="display" id="hero-title">
+          <span class="line"><span style="--i:0">Nike Air Jordan 1</span></span>
+          <span class="line"><span style="--i:1">University Blue</span></span>
+        </h1>
+        <p class="lede fade-up" style="--d:.45s">Introducing Air Jordan University Blue – the epitome of style and sophistication. Experience unrivaled comfort and elevate your sneaker game with these iconic kicks that embody the perfect blend of athletic excellence and timeless fashion.</p>
+
+        <form class="hero-buy" data-buy="aj1-university-blue" novalidate>
+          <div class="buy-row fade-up" style="--d:.6s">
+            <fieldset class="sizes-wrap" style="border:0;padding:0;margin:0">
+              <legend class="size-label">Size (US)</legend>
+              <div class="sizes" data-sizes></div>
+            </fieldset>
+            <div>
+              <span class="size-label" id="qty-l">Qty</span>
+              <div class="qty" role="group" aria-labelledby="qty-l">
+                <button type="button" data-q="-1" aria-label="Decrease quantity"></button>
+                <output aria-live="polite">1</output>
+                <button type="button" data-q="1" aria-label="Increase quantity"></button>
+              </div>
+            </div>
+            <div>
+              <span class="size-label">Price</span>
+              <div class="price-board"><span class="led">$173</span><small>USD</small></div>
+            </div>
+          </div>
+          <p class="size-err" aria-live="polite"></p>
+          <div class="hero-cta fade-up" style="--d:.75s">
+            <button class="btn" type="submit"><span data-bag-icon></span>Add to Bag</button>
+            <a class="link-arrow" href="product.html?id=aj1-university-blue">See Details <span data-arrow></span></a>
+          </div>
+        </form>
+      </div>
+
+      <div class="hero-stage">
+        <div class="hero-frame" data-hero-frame>
+          <img src="assets/img/hero-1.jpg" alt="Nike Air Jordan 1 University Blue, pair on a wooden surface" data-hero-img fetchpriority="high">
+        </div>
+        <div class="hero-tag">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 4 34 9v10c0 9-6 15-14 17C12 34 6 28 6 19V9Z"/><path d="m13 20 5 5 9-10"/></svg>
+          <span><b>100% Authentic</b>Checked before it ships</span>
+        </div>
+        <div class="thumbs" role="group" aria-label="Choose a view">
+          <button type="button" style="--i:0" aria-pressed="true" data-src="assets/img/hero-1.jpg"><img src="assets/img/hero-1.jpg" alt="Pair view"></button>
+          <button type="button" style="--i:1" aria-pressed="false" data-src="assets/img/hero-2.jpg"><img src="assets/img/hero-2.jpg" alt="Side view on box"></button>
+          <button type="button" style="--i:2" aria-pressed="false" data-src="assets/img/hero-3.jpg"><img src="assets/img/hero-3.jpg" alt="On foot"></button>
+          <button type="button" style="--i:3" aria-pressed="false" data-src="assets/img/hero-4.jpg"><img src="assets/img/hero-4.jpg" alt="Lifestyle view"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCOREBOARD ============ -->
+  <section class="scoreboard mat-maple" aria-label="SneakersHub in numbers">
+    <div class="wrap">
+      <div class="score-panel">
+        <div class="score-cell"><span class="led" data-count="500" data-suffix="+">500+</span><p><b>Authentic</b>Sneakers in stock</p></div>
+        <div class="score-cell"><span class="led" data-count="40" data-suffix="K+">40K+</span><p><b>Orders</b>Completed</p></div>
+        <div class="score-cell"><span class="led" data-count="32" data-suffix="K+">32K+</span><p><b>5-Star</b>Rating customers</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRENDING ============ -->
+  <section class="section mat-maple" aria-labelledby="trend-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">On the floor now</p>
+          <h2 class="h-section" id="trend-title">Trending This Month</h2>
+        </div>
+        <a class="link-arrow" href="shop.html">Shop all sneakers <span data-arrow></span></a>
+      </div>
+      <div class="roster" data-trending></div>
+    </div>
+  </section>
+
+  <!-- ============ RIBBON BOARD ============ -->
+  <div class="ribbon" aria-label="Brands we carry: Nike, Adidas, Jordan, Puma, New Balance">
+    <div class="ribbon-track" aria-hidden="true">
+      <div class="ribbon-item led"><span>Nike</span><i class="dot"></i><span class="alt">Adidas</span><i class="dot"></i><span>Jordan</span><i class="dot"></i><span class="alt">Puma</span><i class="dot"></i><span>New Balance</span><i class="dot"></i></div>
+      <div class="ribbon-item led"><span>Nike</span><i class="dot"></i><span class="alt">Adidas</span><i class="dot"></i><span>Jordan</span><i class="dot"></i><span class="alt">Puma</span><i class="dot"></i><span>New Balance</span><i class="dot"></i></div>
+    </div>
+  </div>
+
+  <!-- ============ HOT OFFERS ============ -->
+  <section class="section mat-paint" aria-labelledby="offers-title" style="overflow:hidden">
+    <svg class="court-lines" viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M1440 90 H1320 A 440 440 0 0 0 1320 910 H1440"/>
+      <path d="M1440 360 H1150 V640 H1440"/>
+      <line x1="0" y1="40" x2="1440" y2="40"/>
+    </svg>
+    <div class="wrap" style="position:relative">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Fast break</p>
+          <h2 class="h-section" id="offers-title">Hot Offers</h2>
+        </div>
+        <p class="lede" style="max-width:40ch">Boost cushioning, cut prices. These pairs move fast — grab your size before the buzzer.</p>
+      </div>
+      <div class="offers-grid" data-offers></div>
+    </div>
+  </section>
+
+  <!-- ============ WHY CHOOSE US ============ -->
+  <section class="section mat-maple" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">The playbook</p>
+          <h2 class="h-section" id="why-title">Why Choose Us</h2>
+        </div>
+        <p class="lede" style="max-width:40ch">Three plays we run on every single order.</p>
+      </div>
+      <div class="board">
+        <div class="plays">
+          <article class="play" data-reveal>
+            <svg viewBox="0 0 320 200" aria-hidden="true">
+              <rect class="court" x="6" y="6" width="308" height="188" rx="6"/><line class="court" x1="160" y1="6" x2="160" y2="194"/><circle class="court" cx="160" cy="100" r="30"/>
+              <g class="pop" style="--d:.1s"><path class="mk" d="M38 118 l20 20 M58 118 l-20 20"/></g>
+              <path class="mk ink" style="--d:.3s" d="M60 120 C 110 40, 170 170, 236 92"/>
+              <path class="mk ink" style="--d:1.5s;--len:60" d="M222 84 l16 7 -9 15"/>
+              <g class="pop" style="--d:1.7s"><path class="mk" d="M250 96 l22 -18 22 18 v28 h-44 Z"/><path class="mk" d="M266 124 v-12 h12 v12"/></g>
+              <text x="36" y="176" font-size="22">Warehouse</text><text x="236" y="176" font-size="22">Your door</text>
+            </svg>
+            <h3>Free Shipping</h3>
+            <p>Every pair ships free, tracked from our shelf to your doorstep — no minimum spend.</p>
+          </article>
+          <article class="play" data-reveal>
+            <svg viewBox="0 0 320 200" aria-hidden="true">
+              <rect class="court" x="6" y="6" width="308" height="188" rx="6"/><path class="court" d="M110 6 V70 H210 V6"/>
+              <circle class="mk mk-red ink" style="--d:.2s;--len:500" cx="160" cy="108" r="74"/>
+              <path class="mk ink" style="--d:.5s;--len:400" d="M160 58 l40 14 v30 c0 26 -18 42 -40 50 c-22 -8 -40 -24 -40 -50 v-30 Z"/>
+              <g class="pop" style="--d:1.4s"><rect class="mk" x="146" y="100" width="28" height="22" rx="4"/><path class="mk" d="M152 100 v-8 a8 8 0 0 1 16 0 v8"/></g>
+              <g class="pop" style="--d:1.6s"><path class="mk mk-red" d="M62 60 l16 16 M78 60 l-16 16"/><path class="mk mk-red" d="M242 60 l16 16 M258 60 l-16 16"/><path class="mk mk-red" d="M62 150 l16 16 M78 150 l-16 16"/><path class="mk mk-red" d="M242 150 l16 16 M258 150 l-16 16"/></g>
+            </svg>
+            <h3>100% Secure Payment</h3>
+            <p>Encrypted checkout with a zone defence around your card details, start to finish.</p>
+          </article>
+          <article class="play" data-reveal>
+            <svg viewBox="0 0 320 200" aria-hidden="true">
+              <rect class="court" x="6" y="6" width="308" height="188" rx="6"/><circle class="court" cx="160" cy="100" r="30"/>
+              <circle class="mk ink" style="--d:.2s;--len:500" cx="160" cy="100" r="70"/>
+              <path class="mk ink" style="--d:1s;--len:120" d="M160 100 V52 M160 100 l30 18"/>
+              <g class="pop" style="--d:1.3s"><circle class="mk-fill" cx="160" cy="100" r="6"/></g>
+              <path class="mk mk-red ink" style="--d:1.2s;--len:400" d="M250 70 A 100 100 0 1 1 236 44"/>
+              <path class="mk mk-red ink" style="--d:2s;--len:60" d="M222 38 l16 5 -4 16"/>
+              <text class="pop" style="--d:1.6s" x="30" y="60" font-size="44">24</text><text class="pop" style="--d:1.8s" x="262" y="180" font-size="44">7</text>
+            </svg>
+            <h3>24/7 Dedicated Support</h3>
+            <p>Sizing question at 2am? Our team is on the court around the clock, every day of the week.</p>
+          </article>
+        </div>
+        <div class="board-tray" aria-hidden="true"><i></i><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMING SOON ============ -->
+  <section class="section tipoff mat-ink" aria-labelledby="soon-title">
+    <div class="tipoff-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker" style="color:var(--led)">Tip-off · 28 April</p>
+          <h2 class="h-section" id="soon-title">Coming Soon</h2>
+          <p class="lede" style="margin-top:16px;color:#c3cedc">Discover the world of sneakers redefined, where innovation, style, and comfort converge to create the ultimate footwear experience.</p>
+        </div>
+        <div class="countdown" data-countdown role="timer" aria-label="Time until release">
+          <div class="cd-unit"><span class="led" data-u="d">00</span><small>Days</small></div>
+          <div class="cd-unit"><span class="led" data-u="h">00</span><small>Hours</small></div>
+          <div class="cd-unit"><span class="led" data-u="m">00</span><small>Mins</small></div>
+          <div class="cd-unit"><span class="led" data-u="s">00</span><small>Secs</small></div>
+        </div>
+      </div>
+      <div class="drops" data-drops></div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="section stands" aria-labelledby="stands-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker" style="color:var(--navy)">From the stands</p>
+          <h2 class="h-section" id="stands-title" style="color:var(--navy)">Customer Testimonial</h2>
+        </div>
+        <p class="lede" style="max-width:52ch;color:var(--text-soft)">Customer testimonial pics speak volumes about our SneakersHub — see for yourself the genuine smiles and stylish strides of our satisfied customers, showcasing the perfect kicks they found to complete their unique fashion statement.</p>
+      </div>
+      <p style="margin:0 0 16px">Design concept: these reviews are sample content.</p>
+      <div class="carousel" data-carousel tabindex="0" aria-label="Sample customer testimonials, scroll horizontally">
+        <article class="quote">
+          <div class="quote-media"><img src="assets/img/t-1.jpg" alt="Customer's sneakers on the street" loading="lazy"></div>
+          <div class="quote-body">
+            <div class="stars" aria-label="5 out of 5 stars" data-stars></div>
+            <h3>My go-to daily pair</h3>
+            <blockquote>“I absolutely love my vans! They're my go-to shoes for daily use. Super comfortable and versatile. Vans never disappoint, whether I'm running errands or hanging out with friends. They're perfect for any casual occasion. Highly recommended!”</blockquote>
+            <div class="who"><span class="avatar" aria-hidden="true">CW</span><span><b>Cameron Williamson</b><small>8/2/19</small></span></div>
+          </div>
+        </article>
+        <article class="quote">
+          <div class="quote-media"><img src="assets/img/t-2.jpg" alt="Customer's sneakers on a box" loading="lazy"></div>
+          <div class="quote-body">
+            <div class="stars" aria-label="5 out of 5 stars" data-stars></div>
+            <h3>Support for long days</h3>
+            <blockquote>“New Balance has been a game-changer for my daily activities. The support and cushioning are top-notch, making them ideal for long walks or workouts. My feet feel great even after a full day of wear. I can confidently say that New Balance is the perfect choice.”</blockquote>
+            <div class="who"><span class="avatar" aria-hidden="true">MM</span><span><b>Marvin McKinney</b><small>8/2/19</small></span></div>
+          </div>
+        </article>
+        <article class="quote">
+          <div class="quote-media"><img src="assets/img/t-3.jpg" alt="Customer holding a white sneaker" loading="lazy"></div>
+          <div class="quote-body">
+            <div class="stars" aria-label="5 out of 5 stars" data-stars></div>
+            <h3>My top choice for years</h3>
+            <blockquote>“Adidas has been my top choice for years! Their shoes are stylish and durable, making them ideal for daily wear. The comfort level is unmatched, and I can wear them all day without any discomfort. From workouts to casual outings, Adidas always delivers.”</blockquote>
+            <div class="who"><span class="avatar" aria-hidden="true">SN</span><span><b>Savannah Nguyen</b><small>8/2/19</small></span></div>
+          </div>
+        </article>
+      </div>
+      <div class="carousel-ctrl">
+        <div class="progress" aria-hidden="true"><i></i></div>
+        <button class="round-btn" data-prev aria-label="Previous testimonial"></button>
+        <button class="round-btn" data-next aria-label="Next testimonial"></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/pages.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>

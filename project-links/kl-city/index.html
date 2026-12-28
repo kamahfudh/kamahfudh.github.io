@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset=utf8>
+<meta name="robots" content="noindex, nofollow"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>KL City App</title>
+
+<meta name="theme-color" content="#0D0D12">
+<!--
+THESIS: KL City is a hype machine for young fans: every screen plays like a matchday poster you can touch. It refuses the polite dark-card sports app and the earlier terrace/scarf world.
+OWN-WORLD: PRD red ramp turned into full-region gradients (Primary 0 -> 300 -> deep red from Gray 900), Urbanist black italic at poster scale, die-cut white-keyline stickers, marquee ticker, XP bar with moving stripes, streak flame, holo foil for top tiers, floating pill tab bar, springy pops and confetti.
+STORY: Fans see the next KL City match (real: Malaysia Cup v DPMM, 11 Oct 20:15) as a countdown poster, predict it in one tap, earn XP, follow real results, the real squad and real tables, and in a match tap to raise the stadium volume.
+FIRST VIEWPORT: XP strip; a red gradient hero with giant italic countdown, a die-cut player cutout breaking out of the frame, crests, Predict + Remind; a slanted ticker; the floating tab bar.
+FORM: user-steered "Loud & energetic" (after two re-rolls), comp A "Hype Hero"; seed e7524d83.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,400..900;1,700..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="icon" href="assets/badges/msl-kuala-lumpur-city.png">
+
+<main class="stage">
+  <aside class="rail" aria-label="Prototype screens">
+    <h1><img src="assets/badges/msl-kuala-lumpur-city.png" alt=""><span>KL City<small>iOS prototype · v2 Hype · real data</small></span></h1>
+    <div><h2>Screens</h2><nav class="flow"></nav></div>
+  </aside>
+
+  <div class="phone">
+    <div class="island" aria-hidden="true"></div>
+    <div class="app" data-theme="dark">
+      <div class="statusbar" aria-hidden="true"><span>9:41</span><span class="sb-r">
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .4 10.4 10.4 0 0 0 .8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4Zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.3-1.3A6.7 6.7 0 0 0 8 4a6.7 6.7 0 0 0-4.7 1.8l1.3 1.3A4.9 4.9 0 0 1 8 5.8Zm0 3.5a1.4 1.4 0 0 0-1 .4L8 11.6l1-1.9a1.4 1.4 0 0 0-1-.4Z"/></svg>
+        <svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="currentColor" opacity=".5"/></svg>
+      </span></div>
+      <div class="stack"></div>
+      <nav class="tabbar hidden" role="tablist" aria-label="Main"></nav>
+      <div class="homebar" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <aside class="rail" aria-label="Prototype controls">
+    <div class="ctl"><h2>Matchday clock</h2>
+      <div class="seg" data-rail-state style="margin:0"><button class="on" data-v="pre">Real</button><button data-v="live">Sim live</button><button data-v="post">Sim FT</button></div>
+      <p>Real = today (7 Oct). Sim live and Sim FT play out Sunday’s real fixture, KL City v DPMM, to show Tap-Tap and VR replays.</p></div>
+    <div class="ctl"><h2>Appearance</h2>
+      <div class="seg" data-rail-theme style="margin:0"><button data-v="light">Light</button><button class="on" data-v="dark">Dark</button><button data-v="system">System</button></div></div>
+    <div class="ctl"><h2>Session</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;color:#fff;font:600 14px/1 var(--font)">Guest mode <button class="switch theme-dark" role="switch" aria-checked="false" data-rail-guest aria-label="Guest mode"></button></div></div>
+    <div class="ctl"><h2>Real data sources</h2><div class="src">
+      <a href="https://en.wikipedia.org/wiki/2026%E2%80%9327_Malaysia_Super_League" target="_blank" rel="noopener">Liga Super 2026–27 table ↗</a>
+      <a href="https://en.wikipedia.org/wiki/Kuala_Lumpur_City_F.C." target="_blank" rel="noopener">KL City squad (12 Sep 2026) ↗</a>
+      <a href="https://www.thesportsdb.com/team/139324-kuala-lumpur-city" target="_blank" rel="noopener">Fixtures & badges · TheSportsDB ↗</a>
+      <a href="https://github.com/openfootball/football.json" target="_blank" rel="noopener">European leagues · openfootball ↗</a>
+      <a href="https://www.nst.com.my/sports/football/2026/08/1521388/josue-strikes-late-10-man-kl-city-beat-dpmm" target="_blank" rel="noopener">Match reports · NST, RTM, Molek FM ↗</a></div></div>
+    <p class="note">Football data is a real snapshot from 7 Oct 2026. Sample only: your account, XP, fan votes, comments, prices, Tap-Tap counts and the live/FT simulations. Player cutouts are AI-generated illustrations.</p>
+  </aside>
+</main>
+<script type="module" src="js/app.js"></script>
+
+</body></html>

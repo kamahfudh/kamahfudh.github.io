@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ommri Travel & Tours - Case Study - RiverLens</title>
+<meta name="description" content="How RiverLens built Ommri Travel & Tours, a B2B booking platform for Malaysian travel agencies to block-book Umrah and Hajj charter flights, manage deposits and balances, process Umrah eVisas, and power Badal Umrah inside the Alafasy app.">
+<script>(function(){try{var t=localStorage.getItem('rl-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="styles.css?v=40">
+<style>
+/* Scoped to this page only: colors sampled directly from the live ommri.co site (Tailwind's
+   red-500/red-600 buttons, emerald-600 positive figures, slate neutrals) - not RiverLens's
+   indigo/mint, and not used anywhere else on this site. Dark is this page's default canvas
+   (matching the sitewide v2 default - ommri.co itself has no dark mode, so only the accent
+   colors and the light-theme neutrals below are sampled from the real site; the dark canvas
+   stays this site's own v2 treatment). */
+:root, :root[data-theme="dark"] {
+  --bg: #0B1220 !important;
+  --bg-alt: #101A2C !important;
+  --surface: #131F33 !important;
+  --text: #F1F5F9 !important;
+  --text-rgb: 241,245,249 !important;
+  --text-body: #CBD5E1 !important;
+  --muted: rgba(241,245,249,0.64) !important;
+  --muted-2: rgba(241,245,249,0.5) !important;
+  --muted-3: rgba(241,245,249,0.38) !important;
+  --border: rgba(241,245,249,0.12) !important;
+  --border-2: rgba(241,245,249,0.18) !important;
+  --accent: #EF4444 !important;
+  --accent-rgb: 239,68,68 !important;
+  --accent-2: #059669 !important;
+  --accent-2-rgb: 5,150,105 !important;
+  --deep: #0F172A !important;
+  --shadow: 0 24px 60px -28px rgba(0,0,0,0.55) !important;
+}
+:root[data-theme="light"] {
+  --bg: #F8FAFC !important;
+  --bg-alt: #F1F5F9 !important;
+  --surface: #FFFFFF !important;
+  --text: #0F172A !important;
+  --text-rgb: 15,23,42 !important;
+  --text-body: #334155 !important;
+  --muted: rgba(15,23,42,0.6) !important;
+  --muted-2: rgba(15,23,42,0.46) !important;
+  --muted-3: rgba(15,23,42,0.34) !important;
+  --border: rgba(15,23,42,0.1) !important;
+  --border-2: rgba(15,23,42,0.15) !important;
+  --deep: #0F172A !important;
+  --shadow: 0 24px 60px -32px rgba(15,23,42,0.25) !important;
+}
+
+/* Ommri feature widgets: theme-aware mockup cards mirroring ommri.co's real product UI */
+.om-card { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--border-2); border-radius: 22px; padding: 22px; box-shadow: var(--shadow); }
+.om-card-alt { width: 100%; max-width: 420px; background: var(--bg-alt); border: 1px solid var(--border-2); border-radius: 22px; padding: 22px; box-shadow: var(--shadow); }
+.om-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 700; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border-2); color: var(--text); background: var(--surface); }
+.om-pill.accent { border-color: rgba(var(--accent-2-rgb),0.35); color: var(--accent-2); background: rgba(var(--accent-2-rgb),0.1); }
+.om-pill.warn { border-color: rgba(217,119,6,0.4); color: #D97706; background: rgba(217,119,6,0.12); }
+.om-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--border); }
+.om-row:first-child { border-top: none; padding-top: 0; }
+
+/* Shared moving/animated touches reused across every widget below */
+.om-bar-fill { display: block; transform-origin: left center; transform: scaleX(0); transition: transform 900ms var(--ease-out); }
+.reveal.in .om-bar-fill { transform: scaleX(1); }
+.om-hero-fill { display: block; transform-origin: left center; transform: scaleX(0); animation: om-hero-fill-in 900ms var(--ease-out) 900ms forwards; }
+@keyframes om-hero-fill-in { to { transform: scaleX(1); } }
+.om-cursor { display: inline-block; width: 6px; height: 0.95em; background: var(--accent); vertical-align: text-bottom; margin-left: 2px; animation: om-blink 1s steps(1) infinite; }
+@keyframes om-blink { 50% { opacity: 0; } }
+.om-shimmer { position: relative; overflow: hidden; }
+.om-shimmer::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%); animation: om-shine 2.4s ease-in-out infinite; }
+@keyframes om-shine { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+.om-seat { width: 100%; aspect-ratio: 1; border-radius: 8px; border: 2px solid var(--accent-2); background: var(--surface); }
+.om-seat.taken { background: var(--border); border-color: transparent; opacity: 0.5; }
+.om-seat.selected { background: var(--accent); border-color: var(--accent); animation: om-seat-pulse 1.6s ease-in-out infinite; }
+@keyframes om-seat-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb),0.5); } 50% { box-shadow: 0 0 0 6px rgba(var(--accent-rgb),0); } }
+.om-seat-gap { width: 100%; aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--border); position: relative; }
+.om-seat-gap::after { content: ''; position: absolute; left: 50%; top: 22%; bottom: 22%; width: 1px; background: var(--border-2); transform: rotate(25deg); }
+.om-seat-num { display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; color: var(--muted-3); }
+.om-col-label { text-align: center; font-size: 10px; font-weight: 800; letter-spacing: 0.03em; color: var(--accent); }
+.om-dots { display: inline-flex; align-items: center; gap: 3px; }
+.om-dots span { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); animation: om-bounce 1.1s ease-in-out infinite; }
+.om-dots span:nth-child(2) { animation-delay: 0.15s; }
+.om-dots span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes om-bounce { 0%, 60%, 100% { transform: translateY(0); opacity: 0.4; } 30% { transform: translateY(-4px); opacity: 1; } }
+.om-flight-path { position: relative; height: 2px; background: repeating-linear-gradient(90deg, var(--border-2) 0 6px, transparent 6px 11px); margin: 14px 0; }
+.om-plane { position: absolute; top: 50%; left: 0; width: 15px; height: 15px; margin-top: -8px; color: var(--accent); animation: om-fly 3.2s ease-in-out infinite; }
+@keyframes om-fly { 0% { left: 0%; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { left: calc(100% - 15px); opacity: 0; } }
+.om-check { width: 18px; height: 18px; border-radius: 50%; background: rgba(var(--accent-rgb),0.12); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.om-stage-dot { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.om-stage-dot.done { background: var(--accent-2); }
+.om-stage-dot.todo { background: var(--border-2); color: var(--muted); }
+.om-live-dot { position: relative; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--surface); flex-shrink: 0; }
+.om-live-dot::after { content: ''; position: absolute; inset: -9px; border-radius: 50%; background: rgba(var(--accent-rgb),0.35); animation: om-ping 1.8s cubic-bezier(0,0,0.2,1) infinite; }
+@keyframes om-ping { 0% { transform: scale(0.4); opacity: 1; } 100% { transform: scale(1.8); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .om-cursor, .om-shimmer::after, .om-seat.selected, .om-dots span, .om-plane, .om-live-dot::after { animation: none !important; }
+  .om-plane { left: calc(50% - 8px); opacity: 1; }
+  .om-live-dot::after { opacity: 0.25; }
+  .om-bar-fill { transition: none; transform: scaleX(1); }
+  .om-hero-fill { animation: none; transform: scaleX(1); }
+}
+
+/* Hero "live network" widget, fills the space beside the hero copy */
+.om-hero-widget { width: 320px; max-width: 100%; flex-shrink: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 22px; box-shadow: var(--shadow); }
+.om-hero-divider { height: 1px; background: var(--border); margin: 16px 0 14px; }
+@media (max-width: 720px) { .om-hero-widget { width: 100%; } }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo"><img src="images/logo.svg" alt="RiverLens"></a>
+  <div class="nav-links">
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" href="services.html">Services</a>
+    <a class="nav-link" aria-current="page" href="works.html">Works</a>
+    <a class="nav-link" href="about.html">About</a>
+    <a class="nav-link" href="contact.html">Contact</a>
+    <a class="btn btn-primary nav-cta" href="contact.html">Start a project</a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-inner">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="works.html">Works</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a class="btn btn-primary" href="contact.html">Start a project</a>
+    <button class="theme-toggle" id="themeToggleMobile" aria-label="Toggle dark mode">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="wrap" style="padding-top:28px;">
+  <a class="crumb-link" href="works.html">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+    All work
+  </a>
+</div>
+
+<header class="hero wrap grid-texture" style="padding-top:0;">
+  <div class="cs-hero">
+    <div class="cs-hero-text">
+      <span class="eyebrow hero-eyebrow hero-in" style="animation-delay:0ms;">Case study - Umrah &amp; Hajj travel · B2B SaaS platform</span>
+      <h1 style="margin-top:20px;">
+        <img src="images/ommri-logo.svg" alt="Ommri" class="hero-in" style="width:clamp(140px, 19vw, 220px); height:auto; animation-delay:0.6s;">
+      </h1>
+      <div class="cs-hero-tagline hero-in" style="animation-delay:0.9s;">Travel &amp; Tours &middot; Your journey begins here.</div>
+      <p class="sub hero-in" style="animation-delay:200ms;">Ommri Travel &amp; Tours is a booking platform built for Malaysian travel agencies to block-book seats on chartered Umrah and Hajj flights. RiverLens designed and built the web portal end to end - flight search and seat maps, deposit-and-balance payments, Umrah eVisa processing, and the admin console that runs the whole network - plus the Badal Umrah proxy-pilgrimage flow that Ommri powers inside the Alafasy app.</p>
+    </div>
+    <div class="om-hero-widget hero-in" style="animation-delay:150ms;">
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <span style="display:flex; align-items:center; gap:8px; font-size:14.5px; font-weight:800; color:var(--text);"><span style="width:22px; height:22px; border-radius:7px; background:var(--accent); display:inline-flex; align-items:center; justify-content:center; color:#fff; font-size:12px; font-weight:800; flex-shrink:0;">O</span>Ommri</span>
+        <span class="om-pill accent"><span class="ping-dot" style="background:var(--accent-2);"></span>Live</span>
+      </div>
+      <div class="om-row" style="margin-top:14px;"><span style="font-size:12px; color:var(--muted); font-weight:600;">Total bookings</span><span style="font-size:14px; font-weight:800; color:var(--text);">3</span></div>
+      <div class="om-row"><span style="font-size:12px; color:var(--muted); font-weight:600;">Seats reserved</span><span style="font-size:14px; font-weight:800; color:var(--text);">17</span></div>
+      <div class="om-row"><span style="font-size:12px; color:var(--muted); font-weight:600;">Collected</span><span style="font-size:14px; font-weight:800; color:var(--accent-2);">MYR 18,480</span></div>
+      <div class="om-hero-divider"></div>
+      <div style="display:flex; align-items:center; justify-content:space-between; font-size:11px; color:var(--muted); font-weight:600;"><span>Collected vs outstanding</span><span style="color:var(--text); font-weight:800;">30%</span></div>
+      <div style="height:8px; border-radius:5px; background:var(--border-2); overflow:hidden; margin-top:8px;"><span class="om-hero-fill" style="width:30%; height:100%; background:var(--accent-2);"></span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="meta-grid reveal">
+      <div class="meta-item">
+        <div class="meta-label">Project type</div>
+        <div class="meta-value">Umrah &amp; Hajj Booking Platform</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Client</div>
+        <div class="meta-value">Ommri Travel &amp; Tours</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Website</div>
+        <a class="meta-value link" href="https://ommri.co" target="_blank" rel="noopener noreferrer">
+          ommri.co
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+        </a>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Platform</div>
+        <div class="meta-value">Web &middot; Agency Portal</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Status</div>
+        <div class="meta-status"><span class="ping-dot"></span><span class="meta-value" style="margin-top:0;">Live</span></div>
+      </div>
+    </div>
+
+    <div class="banner-panel reveal">
+      <div>
+        <span class="eyebrow" style="color:var(--accent-2);">Get started</span>
+        <h3>Block-book seats on Ommri.</h3>
+      </div>
+      <div class="badge-row">
+        <a class="store-badge" href="https://ommri.co" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span class="sb-label"><span class="sb-sub">Partner sign-in at</span><span class="sb-main">ommri.co</span></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="feature-group reveal" style="border-top:none; margin-top:0; padding-top:0;">
+      <div class="feature-group-head">
+        <span class="feature-index" style="color:var(--accent);">01</span>
+        <div>
+          <h3>Search and block-book charter seats</h3>
+          <p>Every route runs on Ommri's own chartered aircraft, not resold public fares - agencies filter by departure window and cabin, then block a minimum of five seats in one booking.</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-phone-col">
+          <div class="feature-phone-wrap" style="padding:36px 20px;">
+            <div class="phone-fade-in" style="width:100%;">
+              <div class="om-card">
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                  <span style="font-size:14.5px; font-weight:800; color:var(--text);">OM1201 &middot; JHB &rarr; JED</span>
+                  <span class="om-pill accent"><span class="ping-dot" style="background:var(--accent-2);"></span>Live</span>
+                </div>
+                <p style="font-size:11px; color:var(--muted); margin-top:4px;">Round trip &middot; A330-300 &middot; Tue 14 Jul &ndash; Thu 23 Jul</p>
+                <div class="om-flight-path">
+                  <span class="om-plane"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9 22 2z"/></svg></span>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted-2); font-weight:700;"><span>JHB &middot; 23:40</span><span>JED &middot; 04:10 <span style="color:var(--accent);">+1</span></span></div>
+                <div class="om-row" style="margin-top:14px;"><span style="font-size:12px; color:var(--muted); font-weight:600;">Min seats per block</span><span style="font-size:13px; font-weight:800; color:var(--text);">5 seats</span></div>
+                <div class="om-row"><span style="font-size:12px; color:var(--muted); font-weight:600;">From / seat</span><span style="font-size:15px; font-weight:800; color:var(--text);">MYR 5,600</span></div>
+                <div style="text-align:center; margin-top:14px; background:var(--accent); color:#fff; font-size:12.5px; font-weight:800; padding:11px; border-radius:12px;">Select seats</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list-col" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; align-content:start;">
+          <div class="info-tile">
+            <div class="b-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9 22 2z"/></svg></div>
+            <h3>Charter-only inventory</h3>
+            <p>Every seat comes from Ommri's own chartered Umrah and Hajj flights.</p>
+          </div>
+          <div class="info-tile">
+            <div class="b-icon" style="background:rgba(var(--accent-2-rgb),0.15); color:var(--accent-2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg></div>
+            <h3>Filter by month and cabin</h3>
+            <p>Results narrow by departure window and cabin preference before they load.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Minimum-seat blocks</h3>
+            <p>Bookings start from five seats, built for agencies moving groups.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Baggage &amp; meals included</h3>
+            <p>Checked baggage, cabin allowance and meal counts sit right on the result.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-group reverse reveal">
+      <div class="feature-group-head">
+        <span class="feature-index" style="color:var(--accent-2);">02</span>
+        <div>
+          <h3>Hand-pick seats on a live map</h3>
+          <p>Agencies can auto-assign the best seats together with Quick block, or open the full seat map and choose exact rows for a group.</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-phone-col">
+          <div class="feature-phone-wrap" style="padding:36px 20px;">
+            <div class="phone-fade-in" style="width:100%;">
+              <div class="om-card">
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                  <span style="font-size:14.5px; font-weight:800; color:var(--text);">Economy &middot; Hand-pick</span>
+                  <span class="om-pill">345 open</span>
+                </div>
+                <div style="text-align:center; margin-top:14px;"><span class="om-pill" style="letter-spacing:0.06em; text-transform:uppercase; font-size:9.5px;">Economy class</span></div>
+                <div style="display:grid; grid-template-columns:repeat(2,1fr) 14px repeat(4,1fr) 14px repeat(2,1fr); gap:5px; margin-top:12px;">
+                  <span class="om-col-label">A</span><span class="om-col-label">C</span><span></span><span class="om-col-label">D</span><span class="om-col-label">E</span><span class="om-col-label">F</span><span class="om-col-label">G</span><span></span><span class="om-col-label">H</span><span class="om-col-label">K</span>
+
+                  <div class="om-seat"></div><div class="om-seat"></div><div class="om-seat-num">1</div><div class="om-seat"></div><div class="om-seat"></div><div class="om-seat"></div><div class="om-seat"></div><div class="om-seat-num">1</div><div class="om-seat"></div><div class="om-seat"></div>
+                  <div class="om-seat"></div><div class="om-seat"></div><div class="om-seat-num">2</div><div class="om-seat"></div><div class="om-seat"></div><div class="om-seat"></div><div class="om-seat"></div><div class="om-seat-num">2</div><div class="om-seat"></div><div class="om-seat"></div>
+                  <div class="om-seat selected"></div><div class="om-seat selected"></div><div class="om-seat-num">3</div><div class="om-seat selected"></div><div class="om-seat selected"></div><div class="om-seat"></div><div class="om-seat"></div><div class="om-seat-num">3</div><div class="om-seat"></div><div class="om-seat"></div>
+                  <div class="om-seat-gap"></div><div class="om-seat-gap"></div><div class="om-seat-num">4</div><div class="om-seat-gap"></div><div class="om-seat-gap"></div><div class="om-seat-gap"></div><div class="om-seat-gap"></div><div class="om-seat-num">4</div><div class="om-seat-gap"></div><div class="om-seat-gap"></div>
+                  <div class="om-seat"></div><div class="om-seat"></div><div class="om-seat-num">5</div><div class="om-seat"></div><div class="om-seat"></div><div class="om-seat"></div><div class="om-seat"></div><div class="om-seat-num">5</div><div class="om-seat"></div><div class="om-seat"></div>
+                </div>
+                <div style="text-align:center; margin-top:14px; padding-top:12px; border-top:1px solid var(--border); font-size:9px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:var(--muted-3);">Door 2 &middot; Galley / Lavatory</div>
+                <div class="om-row" style="margin-top:12px;"><span style="font-size:12px; color:var(--muted); font-weight:600;">Seats selected</span><span style="font-size:14px; font-weight:800; color:var(--text);">4</span></div>
+                <div class="om-row"><span style="font-size:12px; color:var(--muted); font-weight:600;">Subtotal</span><span style="font-size:15px; font-weight:800; color:var(--accent);">MYR 22,400</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list-col" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; align-content:start;">
+          <div class="info-tile">
+            <div class="b-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 4v16"/></svg></div>
+            <h3>Quick block or hand-pick</h3>
+            <p>Auto-assign the best seats together, or choose every row yourself.</p>
+          </div>
+          <div class="info-tile">
+            <div class="b-icon" style="background:rgba(var(--accent-2-rgb),0.15); color:var(--accent-2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <h3>Groups stay seated together</h3>
+            <p>Block bookings keep travelling parties in the same rows automatically.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">24-hour hold</h3>
+            <p>Selected seats are held for a full day once a booking is confirmed.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Real cabin layout</h3>
+            <p>The seat map mirrors the exact LOPA configured for that aircraft.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-group reveal">
+      <div class="feature-group-head">
+        <span class="feature-index" style="color:var(--accent);">03</span>
+        <div>
+          <h3>Deposit now, balance later</h3>
+          <p>Every booking splits into a deposit due immediately and a balance due closer to departure, so agencies can lock seats without paying the full fare upfront.</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-phone-col">
+          <div class="feature-phone-wrap" style="padding:36px 20px;">
+            <div class="phone-fade-in" style="width:100%;">
+              <div class="om-card">
+                <div style="font-size:14.5px; font-weight:800; color:var(--text);">Price breakdown</div>
+                <div class="om-row" style="margin-top:10px;"><span style="font-size:12px; color:var(--muted);">Economy &times; 11</span><span style="font-size:12.5px; font-weight:700; color:var(--text);">MYR 61,600</span></div>
+                <div class="om-row"><span style="font-size:12px; font-weight:700; color:var(--muted);">Total</span><span style="font-size:17px; font-weight:800; color:var(--text);">MYR 61,600</span></div>
+                <div style="height:9px; border-radius:5px; background:var(--border-2); overflow:hidden; margin-top:14px;"><span class="om-bar-fill" style="display:block; width:30%; height:100%; background:var(--accent);"></span></div>
+                <div style="display:flex; justify-content:space-between; font-size:10.5px; color:var(--muted-2); margin-top:6px;"><span>Deposit &middot; 30%</span><span>Balance &middot; 70%</span></div>
+                <div class="om-card-alt" style="max-width:none; margin-top:14px; padding:12px;">
+                  <div class="om-row" style="padding:6px 0;"><span style="font-size:11.5px; color:var(--muted);">Pay deposit now</span><span style="font-size:13px; font-weight:800; color:var(--accent);">MYR 18,480</span></div>
+                  <div class="om-row" style="padding:6px 0;"><span style="font-size:11.5px; color:var(--muted);">Balance &middot; due 30 May</span><span style="font-size:13px; font-weight:800; color:var(--text);">MYR 43,120</span></div>
+                </div>
+                <div style="text-align:center; margin-top:14px; background:var(--accent); color:#fff; font-size:12.5px; font-weight:800; padding:11px; border-radius:12px; display:flex; align-items:center; justify-content:center; gap:8px;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  Confirm &amp; hold seats
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list-col" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; align-content:start;">
+          <div class="info-tile">
+            <div class="b-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            <h3>30/70 deposit split</h3>
+            <p>Lock seats today, settle the rest as departure gets closer.</p>
+          </div>
+          <div class="info-tile">
+            <div class="b-icon" style="background:rgba(var(--accent-2-rgb),0.15); color:var(--accent-2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4M8 15h2M14 15h2"/></svg></div>
+            <h3>Configurable due dates</h3>
+            <p>Balance deadlines are set per booking, not hard-coded to a fixed date.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Card, FPX/Billplz &amp; transfer</h3>
+            <p>Agencies pay however suits them, with secure checkout on every method.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Auto-release safeguard</h3>
+            <p>Unpaid holds release automatically, so seats never sit locked forever.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-group reverse reveal">
+      <div class="feature-group-head">
+        <span class="feature-index" style="color:var(--accent-2);">04</span>
+        <div>
+          <h3>Track every booking and hold</h3>
+          <p>Once confirmed, every booking lives in My Bookings with its full itinerary, payment status and one-tap actions to pay the balance or release the hold.</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-phone-col">
+          <div class="feature-phone-wrap" style="padding:36px 20px;">
+            <div class="phone-fade-in" style="width:100%;">
+              <div class="om-card">
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                  <span style="font-size:14.5px; font-weight:800; color:var(--text);">OM1201 &middot; JHB &#8644; JED</span>
+                  <span class="om-pill warn"><span class="ping-dot" style="background:#D97706;"></span>On hold</span>
+                </div>
+                <p style="font-size:11px; color:var(--muted); margin-top:4px;">11 seats &middot; booked 31 Jul 2026</p>
+                <div class="om-row" style="margin-top:12px;"><span style="font-size:12px; color:var(--muted);">Total</span><span style="font-size:13px; font-weight:800; color:var(--text);">MYR 61,600</span></div>
+                <div class="om-row"><span style="font-size:12px; color:var(--muted);">Deposit paid</span><span style="font-size:13px; font-weight:800; color:var(--accent-2);">MYR 18,480</span></div>
+                <div class="om-row"><span style="font-size:12px; color:var(--muted);">Balance &middot; due 30 May</span><span style="font-size:13px; font-weight:800; color:#D97706;">MYR 43,120</span></div>
+                <div style="display:flex; flex-direction:column; gap:8px; margin-top:14px;">
+                  <span style="text-align:center; background:var(--accent); color:#fff; font-size:12px; font-weight:800; padding:10px; border-radius:12px;">Pay deposit now</span>
+                  <span class="om-pill" style="justify-content:center; padding:9px;">Cancel &amp; release seats</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list-col" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; align-content:start;">
+          <div class="info-tile">
+            <div class="b-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9 22 2z"/></svg></div>
+            <h3>Full itinerary at a glance</h3>
+            <p>Outbound, return, aircraft and baggage - all in one review screen.</p>
+          </div>
+          <div class="info-tile">
+            <div class="b-icon" style="background:rgba(var(--accent-2-rgb),0.15); color:var(--accent-2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/></svg></div>
+            <h3>Pay the balance in one tap</h3>
+            <p>No new form - the balance carries the same booking reference.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Cancel releases seats instantly</h3>
+            <p>Cancelling a hold returns the seats to live inventory right away.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Status covers the full lifecycle</h3>
+            <p>On hold, fully paid, cancelled or auto-released - always clear.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-group reveal">
+      <div class="feature-group-head">
+        <span class="feature-index" style="color:var(--accent);">05</span>
+        <div>
+          <h3>Bundle Umrah eVisas with the manifest</h3>
+          <p>Visa orders can pull applicants straight from a flight's passenger manifest, or add pilgrims who aren't flying with Ommri at all.</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-phone-col">
+          <div class="feature-phone-wrap" style="padding:36px 20px;">
+            <div class="phone-fade-in" style="width:100%;">
+              <div class="om-card">
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                  <span style="font-size:14.5px; font-weight:800; color:var(--text);">Umrah Visa</span>
+                  <span style="background:var(--accent); color:#fff; font-size:10.5px; font-weight:800; padding:7px 12px; border-radius:999px;">+ New</span>
+                </div>
+                <p style="font-size:11px; color:var(--muted); margin-top:4px;">MYR 620 per applicant</p>
+                <div style="display:flex; flex-direction:column; margin-top:10px;">
+                  <div class="om-row"><span><span style="font-size:12px; font-weight:700; color:var(--text); display:block;">OMV-9F2KQL</span><span style="font-size:10px; color:var(--muted);">4 applicants &middot; from manifest</span></span><span class="om-pill">Draft</span></div>
+                  <div class="om-row"><span><span style="font-size:12px; font-weight:700; color:var(--text); display:block;">OMV-7RT031</span><span style="font-size:10px; color:var(--muted);">1 applicant &middot; added manually</span></span><span class="om-pill warn">Unpaid</span></div>
+                  <div class="om-row"><span><span style="font-size:12px; font-weight:700; color:var(--text); display:block;">OMV-2XN884</span><span style="font-size:10px; color:var(--muted);">6 applicants &middot; sent to processor</span></span><span class="om-pill accent">Processing<span class="om-dots" style="margin-left:5px;"><span></span><span></span><span></span></span></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list-col" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; align-content:start;">
+          <div class="info-tile">
+            <div class="b-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg></div>
+            <h3>Import from any manifest</h3>
+            <p>Pull passenger details straight from a booked flight, no retyping.</p>
+          </div>
+          <div class="info-tile">
+            <div class="b-icon" style="background:rgba(var(--accent-2-rgb),0.15); color:var(--accent-2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg></div>
+            <h3>Add walk-in pilgrims</h3>
+            <p>Applicants who aren't flying with Ommri go through the same flow.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Priced per applicant</h3>
+            <p>A flat per-head fee keeps visa costs predictable for every order.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Draft to issued</h3>
+            <p>Status moves from draft through processing to a downloadable eVisa.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-group reverse reveal">
+      <div class="feature-group-head">
+        <span class="feature-index" style="color:var(--accent-2);">06</span>
+        <div>
+          <h3>Grow the network with built-in referrals</h3>
+          <p>Every agency gets its own referral code and link, with a live view of who signed up, verified and started booking through them.</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-phone-col">
+          <div class="feature-phone-wrap" style="padding:36px 20px;">
+            <div class="phone-fade-in" style="width:100%;">
+              <div class="om-card">
+                <div style="font-size:10px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:var(--muted-2);">Your referral code</div>
+                <div class="om-shimmer" style="display:flex; align-items:center; justify-content:space-between; margin-top:8px; background:var(--bg-alt); border:1px solid var(--border-2); border-radius:12px; padding:12px 14px;">
+                  <span style="font-size:18px; font-weight:800; color:var(--text); letter-spacing:0.04em;">A7F3K2</span>
+                  <span style="font-size:10.5px; font-weight:800; color:var(--accent);">Copy</span>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:14px;">
+                  <div class="om-card-alt" style="max-width:none; padding:10px;"><div style="font-size:16px; font-weight:800; color:var(--text);">6</div><div style="font-size:9px; color:var(--muted); margin-top:2px;">Referred</div></div>
+                  <div class="om-card-alt" style="max-width:none; padding:10px;"><div style="font-size:16px; font-weight:800; color:var(--accent-2);">5</div><div style="font-size:9px; color:var(--muted); margin-top:2px;">Verified</div></div>
+                  <div class="om-card-alt" style="max-width:none; padding:10px;"><div style="font-size:16px; font-weight:800; color:var(--text);">2</div><div style="font-size:9px; color:var(--muted); margin-top:2px;">Active</div></div>
+                </div>
+                <div class="om-row" style="margin-top:4px;"><span style="display:flex; align-items:center; gap:8px; font-size:11.5px; font-weight:700; color:var(--text);"><span class="ping-dot" style="background:var(--accent-2);"></span>Al-Hidayah Travel</span><span class="om-pill accent">Verified</span></div>
+                <div class="om-row"><span style="font-size:11.5px; font-weight:700; color:var(--text);">Nur Iman Tours</span><span class="om-pill accent">Verified</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list-col" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; align-content:start;">
+          <div class="info-tile">
+            <div class="b-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></div>
+            <h3>Unique code &amp; link per agency</h3>
+            <p>Every agency gets a shareable code and link tied to their own account.</p>
+          </div>
+          <div class="info-tile">
+            <div class="b-icon" style="background:rgba(var(--accent-2-rgb),0.15); color:var(--accent-2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/></svg></div>
+            <h3>Tracked to first paid booking</h3>
+            <p>Signups, email verification and active bookings, all in one funnel.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Verified the moment it counts</h3>
+            <p>Referred agencies flip to Verified as soon as their email confirms.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Rewards growth, not just signups</h3>
+            <p>Built to recognise the agencies actually bringing paying business.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-group reveal">
+      <div class="feature-group-head">
+        <span class="feature-index" style="color:var(--accent);">07</span>
+        <div>
+          <h3>One dashboard for every agency, flight and ringgit</h3>
+          <p>Admin Overview rolls every agency's bookings, payments and flights into one screen, backed by a full ledger, a travel-company directory and aircraft configs that drive every seat map.</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-phone-col">
+          <div class="feature-phone-wrap" style="padding:36px 20px;">
+            <div class="phone-fade-in" style="width:100%;">
+              <div class="om-card">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                  <div class="om-card-alt" style="max-width:none; padding:12px;"><div style="font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted-2);">Registered agents</div><div style="font-size:18px; font-weight:800; color:var(--text); margin-top:3px;">52</div></div>
+                  <div class="om-card-alt" style="max-width:none; padding:12px;"><div style="font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted-2);">Active flights</div><div style="font-size:18px; font-weight:800; color:var(--text); margin-top:3px;">4</div></div>
+                </div>
+                <div class="om-pill accent" style="margin-top:14px;">Revenue by flight</div>
+                <div style="display:flex; flex-direction:column; gap:9px; margin-top:12px;">
+                  <div style="display:flex; align-items:center; gap:10px;"><span style="font-size:11px; color:var(--muted); width:62px; flex-shrink:0;">OM1201</span><div style="flex:1; height:7px; border-radius:4px; background:var(--border-2); overflow:hidden;"><span class="om-bar-fill" style="width:100%; height:100%; background:var(--accent);"></span></div></div>
+                  <div style="display:flex; align-items:center; gap:10px;"><span style="font-size:11px; color:var(--muted); width:62px; flex-shrink:0;">OM0108</span><div style="flex:1; height:7px; border-radius:4px; background:var(--border-2); overflow:hidden;"><span class="om-bar-fill" style="width:78%; height:100%; background:var(--accent); transition-delay:100ms;"></span></div></div>
+                  <div style="display:flex; align-items:center; gap:10px;"><span style="font-size:11px; color:var(--muted); width:62px; flex-shrink:0;">OM1202</span><div style="flex:1; height:7px; border-radius:4px; background:var(--border-2); overflow:hidden;"><span class="om-bar-fill" style="width:22%; height:100%; background:var(--accent); transition-delay:200ms;"></span></div></div>
+                </div>
+                <div class="om-row" style="margin-top:14px;"><span style="font-size:11px; color:var(--muted);">Balance due &middot; OMFD-A1BC77</span><span class="om-pill warn"><span class="ping-dot" style="background:#D97706;"></span>On hold</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list-col" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; align-content:start;">
+          <div class="info-tile">
+            <div class="b-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
+            <h3>Cross-agency revenue at a glance</h3>
+            <p>Bookings, collected revenue and outstanding balances, across every agency.</p>
+          </div>
+          <div class="info-tile">
+            <div class="b-icon" style="background:rgba(var(--accent-2-rgb),0.15); color:var(--accent-2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3v5h5M9 13h6M9 17h6"/><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/></svg></div>
+            <h3>Full ledger with slip review</h3>
+            <p>Every deposit, balance and transfer slip, filterable by status.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Every travel company, one directory</h3>
+            <p>Agency profiles, tiers and booking history in a single searchable list.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Aircraft config drives every seat map</h3>
+            <p>Define a LOPA once - capacity and seat maps follow on every flight.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" style="color:var(--accent-2);">Badal Umrah &middot; Powered by Ommri</span>
+      <h2 style="margin-top:14px;">A pilgrimage performed on your behalf.</h2>
+      <p>Alongside the agency booking platform, Ommri also powers Badal Umrah - a proxy Umrah pilgrimage sold and tracked natively inside the <a href="case-study-alafasy.html" style="color:var(--accent-2); text-decoration:underline;">Alafasy app</a> - from package selection through a live-tracked ritual and a completion certificate.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="feature-group reveal" style="border-top:none; margin-top:0; padding-top:0;">
+      <div class="feature-group-head">
+        <span class="feature-index" style="color:var(--accent);">01</span>
+        <div>
+          <h3>Browse and book Badal Umrah packages</h3>
+          <p>Badal Umrah - a proxy pilgrimage performed on someone's behalf - is powered by Ommri and sold natively inside the <a href="case-study-alafasy.html" style="color:var(--accent-2); text-decoration:underline;">Alafasy app</a>, from tiered packages through a guided checkout.</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-phone-col">
+          <div class="feature-phone-wrap" style="padding:36px 20px;">
+            <div class="phone-fade-in" style="width:100%;">
+              <div class="om-card">
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                  <span style="font-size:14.5px; font-weight:800; color:var(--text);">Badal Umrah</span>
+                  <span class="om-pill accent">Powered by Ommri</span>
+                </div>
+                <div style="display:flex; gap:8px; margin-top:12px;">
+                  <span style="flex:1; text-align:center; background:var(--accent); color:#fff; font-size:11.5px; font-weight:800; padding:9px; border-radius:999px;">Standard</span>
+                  <span class="om-pill" style="flex:1; justify-content:center; padding:9px;">Premium</span>
+                </div>
+                <div class="om-card-alt" style="max-width:none; margin-top:14px; padding:14px;">
+                  <div style="font-size:13px; font-weight:800; color:var(--text);">Umrah Al-Khair</div>
+                  <p style="font-size:10.5px; color:var(--muted); margin-top:3px;">Performed on schedule with complete documentation</p>
+                  <div style="margin-top:12px; display:flex; align-items:baseline; gap:8px;">
+                    <span class="om-shimmer" style="display:inline-block; border-radius:6px;"><span style="font-size:20px; font-weight:800; color:var(--accent);">MYR 550</span></span>
+                    <span style="font-size:11px; color:var(--muted-3); text-decoration:line-through;">MYR 1,090</span>
+                  </div>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:9px; margin-top:12px;">
+                  <div style="display:flex; align-items:center; gap:8px;"><span class="om-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span style="font-size:11px; color:var(--muted);">Complete rituals according to Islamic law</span></div>
+                  <div style="display:flex; align-items:center; gap:8px;"><span class="om-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span style="font-size:11px; color:var(--muted);">Video call verification before Badal starts</span></div>
+                  <div style="display:flex; align-items:center; gap:8px;"><span class="om-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span style="font-size:11px; color:var(--muted);">Live track &amp; trace for every ritual stage</span></div>
+                </div>
+                <div style="text-align:center; margin-top:14px; background:var(--accent); color:#fff; font-size:12.5px; font-weight:800; padding:11px; border-radius:12px;">Select package</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list-col" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; align-content:start;">
+          <div class="info-tile">
+            <div class="b-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="8.5" y="14" width="7" height="7" rx="1.5"/></svg></div>
+            <h3>Standard &amp; Premium tiers</h3>
+            <p>Two service tiers, each with its own performers and inclusions.</p>
+          </div>
+          <div class="info-tile">
+            <div class="b-icon" style="background:rgba(var(--accent-2-rgb),0.15); color:var(--accent-2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            <h3>Transparent, time-boxed pricing</h3>
+            <p>Original and discounted pricing shown together, no hidden fees.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Shariah-complete documentation</h3>
+            <p>Every ritual performed and documented according to Islamic law.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Saudi-partner certified</h3>
+            <p>Endorsed by an official Saudi Badal partner on every package.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-group reverse reveal">
+      <div class="feature-group-head">
+        <span class="feature-index" style="color:var(--accent-2);">02</span>
+        <div>
+          <h3>Guided checkout, on behalf of someone else</h3>
+          <p>Badal Umrah is booked for someone else as often as for yourself, so checkout walks through who's performing it, who it's for, and how they'll pay.</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-phone-col">
+          <div class="feature-phone-wrap" style="padding:36px 20px;">
+            <div class="phone-fade-in" style="width:100%;">
+              <div class="om-card">
+                <div style="font-size:14.5px; font-weight:800; color:var(--text); text-align:center;">Checkout</div>
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-top:16px;">
+                  <span class="om-stage-dot done"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  <div style="flex:1; height:2px; background:var(--accent-2);"></div>
+                  <span class="om-stage-dot done"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  <div style="flex:1; height:2px; background:var(--border-2);"></div>
+                  <span class="om-stage-dot todo">3</span>
+                  <div style="flex:1; height:2px; background:var(--border-2);"></div>
+                  <span class="om-stage-dot todo">4</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:8.5px; color:var(--muted-2); margin-top:6px; font-weight:700;"><span>Basic Info</span><span>On Behalf</span><span>Payment</span><span>Confirm</span></div>
+                <div class="om-card-alt" style="max-width:none; margin-top:16px; padding:12px;">
+                  <div style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted-2);">On behalf of</div>
+                  <div class="om-row" style="padding:8px 0;"><span style="font-size:11px; color:var(--muted);">Status</span><span style="font-size:11.5px; font-weight:700; color:var(--text);">Alive</span></div>
+                  <div class="om-row" style="padding:8px 0;"><span style="font-size:11px; color:var(--muted);">Relationship</span><span style="font-size:11.5px; font-weight:700; color:var(--text);">Sibling</span></div>
+                  <div class="om-row" style="padding:8px 0;"><span style="font-size:11px; color:var(--muted);">Require video call</span><span class="om-pill accent" style="padding:4px 10px;"><span class="ping-dot" style="background:var(--accent-2);"></span>On</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list-col" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; align-content:start;">
+          <div class="info-tile">
+            <div class="b-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/></svg></div>
+            <h3>A four-step guided flow</h3>
+            <p>Basic info, on behalf of, payment, then confirm - nothing skipped.</p>
+          </div>
+          <div class="info-tile">
+            <div class="b-icon" style="background:rgba(var(--accent-2-rgb),0.15); color:var(--accent-2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg></div>
+            <h3>Book it for someone else</h3>
+            <p>Mark whether the person is alive or deceased, and your relationship.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Optional video verification</h3>
+            <p>Toggle a video call to confirm the performer's location before starting.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Multiple payment rails</h3>
+            <p>FPX, card, or installment through a partner for eligible customers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-group reveal">
+      <div class="feature-group-head">
+        <span class="feature-index" style="color:var(--accent);">03</span>
+        <div>
+          <h3>Track the ritual live, from Tawaf to certificate</h3>
+          <p>Once Badal Umrah begins, customers watch their performer's live location and ritual progress in real time, then download an official completion certificate.</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-phone-col">
+          <div class="feature-phone-wrap" style="padding:36px 20px;">
+            <div class="phone-fade-in" style="width:100%;">
+              <div class="om-card" id="ommriBadalCard">
+                <div id="ommriBadalProgress">
+                  <div style="display:flex; align-items:center; justify-content:space-between;">
+                    <span style="display:flex; align-items:center; gap:10px;"><span class="om-live-dot"></span><span style="font-size:12px; font-weight:700; color:var(--text);">Badal in progress</span></span>
+                    <span style="font-size:11px; font-weight:800; color:var(--accent);" id="ommriBadalPct">22%</span>
+                  </div>
+                  <div style="height:7px; border-radius:4px; background:var(--border-2); overflow:hidden; margin-top:10px;"><span class="om-bar-fill" id="ommriBadalBar" style="display:block; width:22%; height:100%; background:var(--accent); transition:width 500ms var(--ease-out);"></span></div>
+                  <div class="om-card-alt" style="max-width:none; margin-top:14px; padding:12px;">
+                    <div class="om-row" style="padding:6px 0;"><span style="font-size:11px; color:var(--muted);">Performer</span><span style="font-size:11.5px; font-weight:700; color:var(--text);">Ismail Hakim (Enabat)</span></div>
+                    <div class="om-row" style="padding:6px 0;"><span style="font-size:11px; color:var(--muted);">Badal for</span><span style="font-size:11.5px; font-weight:700; color:var(--text);">Nur Aisyah binti Yusof</span></div>
+                  </div>
+                  <div style="display:flex; flex-direction:column; margin-top:4px;">
+                    <div class="om-row" style="padding:9px 0;" data-stage>
+                      <span style="display:flex; align-items:center; gap:8px; font-size:11.5px; font-weight:700;" data-label><span class="om-stage-dot" style="width:18px; height:18px; font-size:9px;" data-dot>1</span>Tawaf</span>
+                      <span style="font-size:10.5px;" data-status>In progress</span>
+                    </div>
+                    <div class="om-row" style="padding:9px 0;" data-stage>
+                      <span style="display:flex; align-items:center; gap:8px; font-size:11.5px; font-weight:700;" data-label><span class="om-stage-dot todo" style="width:18px; height:18px; font-size:9px;" data-dot>2</span>Sa'i</span>
+                      <span style="font-size:10.5px;" data-status>Pending</span>
+                    </div>
+                    <div class="om-row" style="padding:9px 0;" data-stage>
+                      <span style="display:flex; align-items:center; gap:8px; font-size:11.5px; font-weight:700;" data-label><span class="om-stage-dot todo" style="width:18px; height:18px; font-size:9px;" data-dot>3</span>Tahalul</span>
+                      <span style="font-size:10.5px;" data-status>Pending</span>
+                    </div>
+                  </div>
+                </div>
+                <div id="ommriBadalCert" style="display:none; text-align:center;">
+                  <div style="width:44px; height:44px; border-radius:50%; background:rgba(var(--accent-2-rgb),0.15); color:var(--accent-2); display:flex; align-items:center; justify-content:center; margin:0 auto;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/></svg>
+                  </div>
+                  <div style="font-size:14.5px; font-weight:800; color:var(--text); margin-top:12px;">Badal Umrah completed</div>
+                  <p style="font-size:11px; color:var(--muted); margin-top:4px;">On behalf of Nur Aisyah binti Yusof &middot; Umrah Al-Khair</p>
+                  <div class="om-card-alt" style="max-width:none; margin-top:16px; padding:12px; text-align:left;">
+                    <div class="om-row" style="padding:7px 0;"><span style="font-size:11px; color:var(--muted);">Tawaf</span><span style="font-size:11.5px; font-weight:700; color:var(--text);">78m 23s</span></div>
+                    <div class="om-row" style="padding:7px 0;"><span style="font-size:11px; color:var(--muted);">Sa'i</span><span style="font-size:11.5px; font-weight:700; color:var(--text);">64m 51s</span></div>
+                    <div class="om-row" style="padding:7px 0;"><span style="font-size:11px; color:var(--muted);">Tahalul</span><span style="font-size:11.5px; font-weight:700; color:var(--accent-2);">Completed</span></div>
+                  </div>
+                  <div style="text-align:center; margin-top:14px; background:var(--accent); color:#fff; font-size:12.5px; font-weight:800; padding:11px; border-radius:12px; display:flex; align-items:center; justify-content:center; gap:8px;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+                    Download certificate
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list-col" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; align-content:start;">
+          <div class="info-tile">
+            <div class="b-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+            <h3>Live location tracking</h3>
+            <p>Watch the performer's real-time location as the ritual happens.</p>
+          </div>
+          <div class="info-tile">
+            <div class="b-icon" style="background:rgba(var(--accent-2-rgb),0.15); color:var(--accent-2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
+            <h3>Step-by-step ritual breakdown</h3>
+            <p>Tawaf, Sa'i and Tahalul, each tracked with lap times and averages.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">On-behalf details, always visible</h3>
+            <p>Who's performing, who it's for, and their status - one glance away.</p>
+          </div>
+          <div class="info-tile">
+            <h3 style="margin-top:0;">Certificate on completion</h3>
+            <p>An official, downloadable certificate closes out every booking.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt reveal">
+  <div class="wrap">
+    <span class="eyebrow">More work</span>
+    <h2 style="margin-top:14px;">Other projects worth a look.</h2>
+    <div class="cs-more-grid" style="margin-top:40px;">
+      <a class="work-card" href="case-study-gajee.html" style="text-decoration:none;">
+        <div class="work-card-img"><span class="work-tag">SaaS</span><img src="images/works/gajee.png" alt="Gajee.co" loading="lazy"></div>
+        <div class="work-card-body">
+          <h3>Gajee.co</h3>
+          <p>Modern HR and payroll software built for Malaysian SMEs.</p>
+        </div>
+      </a>
+      <a class="work-card" href="case-study-dockpilot.html" style="text-decoration:none;">
+        <div class="work-card-img"><span class="work-tag">Developer Tools</span><img src="images/works/dockpilot.png" alt="Dockpilot" loading="lazy"></div>
+        <div class="work-card-body">
+          <h3>Dockpilot</h3>
+          <p>An AI-powered SSH agent that manages remote servers from your pocket.</p>
+        </div>
+      </a>
+      <a class="work-card" href="case-study-alafasy.html" style="text-decoration:none;">
+        <div class="work-card-img"><span class="work-tag">Lifestyle</span><img src="images/works/alafasy.png" alt="Alafasy" loading="lazy"></div>
+        <div class="work-card-body">
+          <h3>Alafasy</h3>
+          <p>A prayer-times and lifestyle companion app for daily use across Malaysia.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta-panel reveal grid-texture">
+      <span class="eyebrow">Like what you see?</span>
+      <h2>Want a project like this?</h2>
+      <p>Tell us what you're building. We'll come back with a clear plan and estimate.</p>
+      <div class="hero-ctas">
+        <a href="contact.html" class="btn btn-primary btn-on-dark">Start a project</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html"><img src="images/logo.svg" alt="RiverLens" style="height:28px;"></a>
+        <p class="footer-desc">A Kuala Lumpur software house building apps, web platforms and enterprise systems for brands across Malaysia and the region.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="works.html">Works</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <div class="footer-links">
+          <span>Mobile Apps</span>
+          <span>Web &amp; Enterprise Software</span>
+          <span>UI/UX &amp; Product Design</span>
+          <span>Consulting &amp; Strategy</span>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-links">
+          <span>C-02-27, DM Mall, Persiaran Kewajipan, USJ 1, 47600 Subang Jaya, Selangor</span>
+          <a href="mailto:hello@riverlens.co">hello@riverlens.co</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 RiverLens Sdn Bhd</span>
+      <span>202401046847 (1592693-W)</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js?v=10"></script>
+</body>
+</html>
